@@ -261,7 +261,7 @@ models:
 # Balance sheet ----------------------------------------------------
   - name: stg_financial__balance_sheets_quarterly
     description: >
-      TODO
+      Quarterly balance sheet line items per ticker, one row per line item per fiscal quarter. Covers Q1 to Q3 only, because the year-end balance sheet is in the yearly model.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -329,7 +329,7 @@ models:
 
   - name: stg_financial__balance_sheets_yearly
     description: >
-      TODO
+      Annual balance sheet line items per ticker, taken at fiscal year end. Used as the Q4 balance sheet in the quarterly series.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:

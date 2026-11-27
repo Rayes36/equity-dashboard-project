@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.15"
 dependencies = [
-    "dbt>=2.0.11",
+    "dbt>=2.0.13",
     "edgartools>=6.1.0",
     "pandas>=3.1.1",
 ]

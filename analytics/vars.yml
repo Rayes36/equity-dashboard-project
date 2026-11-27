@@ -107,3 +107,43 @@ vars:
       - Deferred Tax Liabilities, Net
       - Deferred Income Tax Liabilities, Net
     # total_non_current_liabilities_labels__liabilities_parent: DERIVED (Liabilities - Liabilities, Current)
+
+
+# Revenue expenses breakdown --------------------------------------------------------------------
+  int__efficiency_overview:
+    # from income statements
+    revenue_labels: Total Revenue
+    gross_profit_labels: # PRIORITY
+      - Gross Profit
+      - Gross Profit (Calculated)
+    operating_income_labels: Operating Income (Loss)
+    net_income_labels: # PRIORITY
+      - Net Income (Loss) Attributable to Parent
+      - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
+      - Net Income (Loss), Including Portion Attributable to NCI
+      - Net Income (Loss) Available to Common Stockholders, Basic
+    pretax_income_labels: Income (Loss) from Continuing Operations before Income Taxes, Noncontrolling Interest
+    income_tax_labels: Income Tax Expense (Benefit)
+
+    # from balance sheets
+    assets_labels: Assets
+    current_liabilities_labels: Liabilities, Current
+    stockholders_equity_labels: Stockholders' Equity Attributable to Parent
+    short_term_debt_labels: # PRIORITY
+      - Short-term Debt
+      - Debt, Current
+      - Long-term Debt, Current Maturities
+      - Long-term Debt and Lease Obligation, Current
+    long_term_debt_labels: # PRIORITY
+      - Long-term Debt, Excluding Current Maturities
+      - Long Term Debt
+
+    # from cash flows
+    operating_cash_flow_labels: Net Cash Provided by (Used in) Operating Activities
+    capital_expenditures_labels: # PRIORITY
+      - Payments to Acquire Property, Plant, and Equipment
+      - Payments to Acquire Productive Assets 
+      - Payments to Acquire and Develop Real Estate
+      - Payments to Acquire Commercial Real Estate
+      - Payments to Acquire Equipment on Lease
+      - Finance Lease, Principal Payments
