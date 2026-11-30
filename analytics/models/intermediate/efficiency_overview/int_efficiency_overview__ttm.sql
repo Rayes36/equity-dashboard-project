@@ -16,7 +16,7 @@ balance_sheet AS(
   SELECT
     *
   FROM
-    {{ ref('stg_financial__balance_sheets_quarterly') }}
+    {{ ref('int_balance_sheet_decomposition__merging') }}
 ),
 
 -- label extract ------------------------------------------------------------------------------------------
@@ -349,14 +349,14 @@ invested_capital_calculation AS(
     sel.period,
     sel.quarter,
     sel.year,
-    sel.value + stdl.value + ltdl.value AS value,
-    GREATEST(sel.data_updated_at, stdl.data_updated_at, ltdl.data_updated_at) AS data_updated_at
+    sel.value + COALESCE(stdl.value, 0) + COALESCE(ltdl.value, 0) AS value,
+    GREATEST(sel.data_updated_at, COALESCE(stdl.data_updated_at, sel.data_updated_at), COALESCE(ltdl.data_updated_at, sel.data_updated_at)) AS data_updated_at
   FROM
     stockholders_equity_labels AS sel
-  INNER JOIN short_term_debt_labels AS stdl
+  LEFT JOIN short_term_debt_labels AS stdl
     ON sel.ticker = stdl.ticker
     AND sel.period = stdl.period
-  INNER JOIN long_term_debt_labels AS ltdl
+  LEFT JOIN long_term_debt_labels AS ltdl
     ON sel.ticker = ltdl.ticker
     AND sel.period = ltdl.period
 ),

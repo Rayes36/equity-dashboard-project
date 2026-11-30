@@ -1,29 +1,46 @@
 {{ config(materialized='ephemeral') }}
 WITH quarterly AS(
   SELECT
-    *
+    DISTINCT
+    ticker,
+    label,
+    period,
+    quarter,
+    year,
+    value,
+    data_updated_at
   FROM
     {{ ref('stg_financial__balance_sheets_quarterly') }}
 ),
 
 yearly AS(
   SELECT
-    *
+    DISTINCT
+    ticker,
+    label,
+    year,
+    value,
+    data_updated_at
   FROM
     {{ ref('stg_financial__balance_sheets_yearly') }}
 ),
 
 get_q4 AS(
   SELECT
-    ticker,
-    label,
-    CONCAT('Q4 ', year) AS period,
+    y.ticker,
+    y.label,
+    CONCAT('Q4 ', y.year) AS period,
     4 AS quarter,
-    year,
-    value,
-    data_updated_at
+    y.year,
+    y.value,
+    y.data_updated_at
   FROM
-    yearly
+    yearly AS y
+  LEFT ANTI JOIN quarterly AS q
+    ON q.ticker = y.ticker
+    AND q.label = y.label
+    AND q.year = y.year
+    AND q.quarter = 4
 ),
 
 combined AS(
