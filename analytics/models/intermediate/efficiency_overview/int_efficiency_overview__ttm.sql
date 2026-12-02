@@ -22,20 +22,7 @@ balance_sheet AS(
 -- label extract ------------------------------------------------------------------------------------------
 
 revenue_labels AS(
-  SELECT
-    ticker,
-    'Revenue' AS label,
-    period,
-    quarter,
-    year,
-    CAST(value AS BIGINT) AS value,
-    data_updated_at
-  FROM
-    income_statement
-  WHERE
-    label IN(
-      '{{ var('int__efficiency_overview')['revenue_labels'] }}'
-    )
+  {{ label_bucket('income_statement', var('int__efficiency_overview')['revenue_labels'], 'Revenue', mode='priority') }}
 ),
 
 gross_profit_labels AS(
@@ -119,18 +106,7 @@ capital_expenditures_labels AS(
 ),
 
 stockholders_equity_labels AS(
-  SELECT
-    ticker,
-    'Stockholders Equity' AS label,
-    period,
-    quarter,
-    year,
-    CAST(value AS BIGINT) AS value,
-    data_updated_at
-  FROM
-    balance_sheet
-  WHERE
-    label = "Stockholders' Equity Attributable to Parent"
+  {{ label_bucket('balance_sheet', var("int__efficiency_overview")["stockholders_equity_labels"] | map('replace', "'", "\\'") | list, 'Stockholders Equity', mode='priority') }}
 ),
 
 assets_labels AS(

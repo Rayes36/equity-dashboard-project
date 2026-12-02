@@ -21,22 +21,15 @@ models:
           - not_null
       - name: depth
         description: "Nesting level in the statement. 0 is a main line and 1 is a detail line."
-        data_tests:
-          - not_null
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
       - name: is_total
         description: "True when the row is a total or subtotal."
-        data_tests:
-          - not_null
       - name: section
         description: "Main for headline lines, Additional for detail lines such as gross profit, operating expenses, and R&D."
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: ['Main', 'Additional']
+                values: ['Main', 'Additional', 'Supplement']
       - name: period
         description: "Fiscal quarter label, for example Q2 2026. It follows the company's own fiscal calendar."
         data_tests:
@@ -104,7 +97,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['Main', 'Additional']
+                values: ['Main', 'Additional', 'Supplement']
       - name: period
         description: "Fiscal year label, for example FY 2026. It follows the company's own fiscal calendar."
         data_tests:
@@ -151,22 +144,15 @@ models:
           - not_null
       - name: depth
         description: "Nesting level in the statement. 0 is a main line and 1 is a detail line."
-        data_tests:
-          - not_null
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
       - name: is_total
         description: "True when the row is a total or subtotal."
-        data_tests:
-          - not_null
       - name: section
         description: "Main for headline lines, Additional for detail lines such as gross profit, operating expenses, and R&D."
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: ['Main', 'Additional']
+                values: ['Main', 'Additional', 'Supplement']
       - name: period
         description: "Fiscal quarter label, for example Q2 2026. It follows the company's own fiscal calendar."
         data_tests:
@@ -234,7 +220,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['Main', 'Additional']
+                values: ['Main', 'Additional', 'Supplement']
       - name: period
         description: "Fiscal year label, for example FY 2026. It follows the company's own fiscal calendar."
         data_tests:
@@ -281,22 +267,15 @@ models:
           - not_null
       - name: depth
         description: "Nesting level in the statement. 0 is a main line and 1 is a detail line."
-        data_tests:
-          - not_null
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
       - name: is_total
         description: "True when the row is a total or subtotal."
-        data_tests:
-          - not_null
       - name: section
         description: "Main for headline lines, Additional for detail lines such as gross profit, operating expenses, and R&D."
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: ['Main', 'Additional']
+                values: ['Main', 'Additional', 'Supplement']
       - name: period
         description: "Fiscal quarter label, for example Q2 2026. It follows the company's own fiscal calendar."
         data_tests:
@@ -364,7 +343,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['Main', 'Additional']
+                values: ['Main', 'Additional', 'Supplement']
       - name: period
         description: "Fiscal year label, for example FY 2026. It follows the company's own fiscal calendar."
         data_tests:

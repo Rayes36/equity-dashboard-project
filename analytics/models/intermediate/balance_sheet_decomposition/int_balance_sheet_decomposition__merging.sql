@@ -38,9 +38,9 @@ get_q4 AS(
     yearly AS y
   LEFT ANTI JOIN quarterly AS q
     ON q.ticker = y.ticker
-    AND q.label = y.label
     AND q.year = y.year
     AND q.quarter = 4
+    AND q.label = y.label
 ),
 
 combined AS(

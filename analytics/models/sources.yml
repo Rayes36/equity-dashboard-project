@@ -52,3 +52,7 @@ sources:
         description: >
           Annual income statement line items per ticker from SEC EDGAR,
           in long format with one row per line item per fiscal year.
+      - name: raw_supplemental_facts
+        description: >
+          Universal concepts pulled straight from SEC company facts, bypassing the edgartools
+          statement renderer, which silently drops them for some filers.

@@ -1,8 +1,23 @@
 vars:
+# Staging ---------------------------------------------------------------------------------------
+  stg__cash_flows:
+    property_plant_equipment_labels:
+      - Payments to Acquire Property, Plant, and Equipment
+      - Payments to Acquire Productive Assets
+      - Payments to Acquire Oil and Gas Property and Equipment
+      - Payments to Acquire Other Property, Plant, and Equipment
+      - Payments to Acquire and Develop Real Estate
+      - Payments to Acquire Commercial Real Estate
+      - Payments to Acquire Equipment on Lease
+      - Finance Lease, Principal Payments
+# intermediate ----------------------------------------------------------------------------------
 # Financial overview ----------------------------------------------------------------------------
   int__financial_overview:
     # from income statement
-    revenue_labels: Total Revenue
+    revenue_labels: # PRIORITY
+      - Total Revenue
+      - Revenue from Contract with Customer, Including Assessed Tax
+      - Revenues, Net of Interest Expense
     operating_income_labels: Operating Income (Loss)
     net_income_labels: Net Income (Loss) Attributable to Parent
     eps_labels: Earnings Per Share, Diluted
@@ -11,6 +26,8 @@ vars:
     property_plant_equipment_labels: # PRIORITY
       - Payments to Acquire Property, Plant, and Equipment
       - Payments to Acquire Productive Assets 
+      - Payments to Acquire Oil and Gas Property and Equipment
+      - Payments to Acquire Other Property, Plant, and Equipment
       - Payments to Acquire and Develop Real Estate
       - Payments to Acquire Commercial Real Estate
       - Payments to Acquire Equipment on Lease
@@ -22,6 +39,7 @@ vars:
     revenue_labels: # PRIORITY
       - Total Revenue
       - Revenue from Contract with Customer, Including Assessed Tax
+      - Revenues, Net of Interest Expense
     cost_of_revenue_labels: # SUM
       - Cost of Revenue
       - Other Cost of Operating Revenue
@@ -109,10 +127,13 @@ vars:
     # total_non_current_liabilities_labels__liabilities_parent: DERIVED (Liabilities - Liabilities, Current)
 
 
-# Revenue expenses breakdown --------------------------------------------------------------------
+# Efficiency overview ----------------------------------------------------------------------------
   int__efficiency_overview:
     # from income statements
-    revenue_labels: Total Revenue
+    revenue_labels: # PRIORITY
+      - Total Revenue
+      - Revenue from Contract with Customer, Including Assessed Tax
+      - Revenues, Net of Interest Expense
     gross_profit_labels: # PRIORITY
       - Gross Profit
       - Gross Profit (Calculated)
@@ -128,7 +149,9 @@ vars:
     # from balance sheets
     assets_labels: Assets
     current_liabilities_labels: Liabilities, Current
-    stockholders_equity_labels: Stockholders' Equity Attributable to Parent
+    stockholders_equity_labels: # PRIORITY
+      - Stockholders' Equity Attributable to Parent
+      - Stockholders' Equity, Including Portion Attributable to Noncontrolling Interest
     short_term_debt_labels: # PRIORITY
       - Short-term Debt
       - Debt, Current
@@ -143,6 +166,8 @@ vars:
     capital_expenditures_labels: # PRIORITY
       - Payments to Acquire Property, Plant, and Equipment
       - Payments to Acquire Productive Assets 
+      - Payments to Acquire Oil and Gas Property and Equipment
+      - Payments to Acquire Other Property, Plant, and Equipment
       - Payments to Acquire and Develop Real Estate
       - Payments to Acquire Commercial Real Estate
       - Payments to Acquire Equipment on Lease

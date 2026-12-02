@@ -13,20 +13,7 @@ cash_flow AS(
 ),
 
 revenue_labels AS(
-  SELECT
-    ticker,
-    'Revenue' AS label,
-    period,
-    quarter,
-    year,
-    CAST(value AS BIGINT) AS value,
-    data_updated_at
-  FROM
-    income_statement
-  WHERE
-    label IN(
-      '{{ var('int__financial_overview')['revenue_labels'] }}'
-    )
+  {{ label_bucket('income_statement', var('int__financial_overview')['revenue_labels'], 'Revenue', mode='priority') }}
 ),
 
 operating_income_labels AS(
