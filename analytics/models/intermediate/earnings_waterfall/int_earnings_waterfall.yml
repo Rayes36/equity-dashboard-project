@@ -1,0 +1,95 @@
+models:
+  - name: int_earnings_waterfall__quarterly
+    description: >
+      "Quarterly earnings waterfall per ticker: revenue, cost of revenue, gross profit,
+      operating expenses, operating income, other expenses, and net income.
+      One row per line item per fiscal quarter."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, label, period]
+    columns:
+      - name: ticker
+        description: "Stock ticker symbol."
+        data_tests:
+          - not_null
+      - name: label
+        description: "Earnings waterfall line item, for example Revenue or Operating Expenses."
+        data_tests:
+          - not_null
+      - name: period
+        description: "Fiscal quarter label, for example Q2 2026. It follows the company's own fiscal calendar."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^Q[1-4] [0-9]{4}$'"
+      - name: quarter
+        description: "Extracted quarter from the period column."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^[1-4]{1}$'"
+      - name: year
+        description: "Extracted year from the period column."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^[0-9]{4}$'"
+      - name: value
+        description: "Reported or calculated amount for the line item, in currency units."
+        data_tests:
+          - not_null
+      - name: data_updated_at
+        description: "UTC time the extract run loaded the data."
+        data_tests:
+          - not_null
+
+  - name: int_earnings_waterfall__ttm
+    description: >
+      "Trailing twelve month earnings waterfall per ticker, summed over the latest
+      four consecutive fiscal quarters for each line item."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, label, period]
+    columns:
+      - name: ticker
+        description: "Stock ticker symbol."
+        data_tests:
+          - not_null
+      - name: label
+        description: "Earnings waterfall line item, for example Revenue or Operating Expenses."
+        data_tests:
+          - not_null
+      - name: period
+        description: "Fiscal quarter label, for example Q2 2026. It follows the company's own fiscal calendar."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^Q[1-4] [0-9]{4}$'"
+      - name: quarter
+        description: "Extracted quarter from the period column."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^[1-4]{1}$'"
+      - name: year
+        description: "Extracted year from the period column."
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^[0-9]{4}$'"
+      - name: value
+        description: "Trailing twelve month amount for the line item, in currency units."
+        data_tests:
+          - not_null
+      - name: data_updated_at
+        description: "UTC time the extract run loaded the data."
+        data_tests:
+          - not_null

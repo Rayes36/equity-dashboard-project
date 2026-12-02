@@ -5,12 +5,10 @@ WITH income_statement AS(
     {{ ref('stg_financial__income_statements_quarterly') }}
 ),
 
--- For buckets built with mode='priority', the order of labels is the priority: the first label found wins.
 revenue_labels AS(
   {{ label_bucket('income_statement', var('int__revenue_expenses')['revenue_labels'], 'Revenue', mode='priority') }}
 ),
 
--- parts that are summed are left as full CTE's for readability
 cost_of_revenue_labels AS(
   SELECT
     ticker,

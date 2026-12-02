@@ -172,3 +172,20 @@ vars:
       - Payments to Acquire Commercial Real Estate
       - Payments to Acquire Equipment on Lease
       - Finance Lease, Principal Payments
+
+# Earnings waterfall ----------------------------------------------------------------------------
+  int__earnings_waterfall:
+    revenue_labels: # PRIORITY
+      - Total Revenue
+      - Revenue from Contract with Customer, Including Assessed Tax
+      - Revenues, Net of Interest Expense
+    cost_of_revenue_labels: # SUM
+      - Cost of Revenue
+      - Other Cost of Operating Revenue
+      - Direct Costs of Leased and Rented Property or Equipment
+      - Cost, Depreciation and Amortization
+    gross_profit_labels: # PRIORITY
+      - Gross Profit
+      - Gross Profit (Calculated)
+    operating_income_labels: Operating Income (Loss)
+    net_income_labels: Net Income (Loss) Attributable to Parent
