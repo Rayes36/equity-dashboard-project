@@ -19,7 +19,11 @@ vars:
       - Revenue from Contract with Customer, Including Assessed Tax
       - Revenues, Net of Interest Expense
     operating_income_labels: Operating Income (Loss)
-    net_income_labels: Net Income (Loss) Attributable to Parent
+    net_income_labels: # PRIORITY
+      - Net Income (Loss) Attributable to Parent
+      - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
+      - Net Income (Loss), Including Portion Attributable to NCI
+      - Net Income (Loss) Available to Common Stockholders, Basic
     eps_labels: Earnings Per Share, Diluted
     # from cash flow
     operating_cash_flow_labels: Net Cash Provided by (Used in) Operating Activities
@@ -45,6 +49,8 @@ vars:
       - Other Cost of Operating Revenue
       - Direct Costs of Leased and Rented Property or Equipment
       - Cost, Depreciation and Amortization
+      - Cost of Goods and Service, Excluding Depreciation, Depletion, and Amortization
+      - Cost of Goods and Services Sold
     gross_profit_labels: # PRIORITY
       - Gross Profit
       - Gross Profit (Calculated)
@@ -184,8 +190,14 @@ vars:
       - Other Cost of Operating Revenue
       - Direct Costs of Leased and Rented Property or Equipment
       - Cost, Depreciation and Amortization
+      - Cost of Goods and Service, Excluding Depreciation, Depletion, and Amortization
+      - Cost of Goods and Services Sold
     gross_profit_labels: # PRIORITY
       - Gross Profit
       - Gross Profit (Calculated)
     operating_income_labels: Operating Income (Loss)
-    net_income_labels: Net Income (Loss) Attributable to Parent
+    net_income_labels: # PRIORITY
+      - Net Income (Loss) Attributable to Parent
+      - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
+      - Net Income (Loss), Including Portion Attributable to NCI
+      - Net Income (Loss) Available to Common Stockholders, Basic

@@ -55,20 +55,7 @@ operating_income_labels AS(
 ),
 
 net_income_labels AS(
-  SELECT
-    ticker,
-    'Net Income' AS label,
-    period,
-    quarter,
-    year,
-    CAST(value AS BIGINT) AS value,
-    data_updated_at
-  FROM
-    income_statement
-  WHERE
-    label IN(
-      '{{ var('int__earnings_waterfall')['net_income_labels'] }}'
-    )
+  {{ label_bucket('income_statement', var('int__earnings_waterfall')['net_income_labels'], 'Net Income', mode='priority') }}
 ),
 
 -- Calculations ----------------------------------------------------------------------------
@@ -145,6 +132,26 @@ combined AS(
     *
   FROM
     net_income_labels
+),
+
+reconciled AS(
+  SELECT
+    c.* EXCEPT(value),
+    CASE
+      WHEN c.label = 'Cost of Revenue'
+        AND rl.value IS NOT NULL
+        AND gpl.value IS NOT NULL
+        AND ABS(rl.value - c.value - gpl.value) > 1000000
+        THEN rl.value - gpl.value
+      ELSE c.value
+    END AS value
+  FROM combined AS c
+  LEFT JOIN revenue_labels AS rl
+    ON rl.ticker = c.ticker
+    AND rl.period = c.period
+  LEFT JOIN gross_profit_labels AS gpl
+    ON gpl.ticker = c.ticker
+    AND gpl.period = c.period
 )
 
-SELECT * FROM combined
+SELECT * FROM reconciled

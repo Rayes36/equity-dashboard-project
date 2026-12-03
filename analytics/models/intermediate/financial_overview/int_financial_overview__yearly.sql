@@ -33,19 +33,7 @@ operating_income_labels AS(
 ),
 
 net_income_labels AS(
-  SELECT
-    ticker,
-    'Net Income' AS label,
-    period,
-    year,
-    CAST(value AS BIGINT) AS value,
-    data_updated_at
-  FROM
-    income_statement
-  WHERE
-    label IN(
-      '{{ var('int__financial_overview')['net_income_labels'] }}'
-    )
+  {{ label_bucket('income_statement', var('int__financial_overview')['net_income_labels'], 'Net Income', mode='priority', has_quarter=false) }}
 ),
 
 eps_labels AS(
