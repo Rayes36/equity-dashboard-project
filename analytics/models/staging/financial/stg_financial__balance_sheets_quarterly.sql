@@ -249,16 +249,7 @@ supplement_for_output AS(
 ),
 
 combined AS(
-  SELECT
-    *
-  FROM
-    cleaned
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    supplement_for_output
+  {{ combine_ctes(['cleaned', 'supplement_for_output']) }}
 )
 
 SELECT

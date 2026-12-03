@@ -235,16 +235,7 @@ supplement_without_statement_match AS(
 ),
 
 combined AS(
-  SELECT
-    *
-  FROM
-    cleaned
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    supplement_without_statement_match
+  {{ combine_ctes(['cleaned', 'supplement_without_statement_match']) }}
 )
 
 SELECT

@@ -92,46 +92,15 @@ other_expenses_calculation AS(
 ),
 
 combined AS(
-  SELECT
-    *
-  FROM
-    revenue_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    cost_of_revenue_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    gross_profit_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    operating_expenses_calculation
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    operating_income_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    other_expenses_calculation
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    net_income_labels
+  {{ combine_ctes([
+    'revenue_labels',
+    'cost_of_revenue_labels',
+    'gross_profit_labels',
+    'operating_expenses_calculation',
+    'operating_income_labels',
+    'other_expenses_calculation',
+    'net_income_labels'
+  ]) }}
 ),
 
 reconciled AS(

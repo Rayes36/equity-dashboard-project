@@ -118,45 +118,16 @@ other_labels AS(
 ),
 
 combined AS(
-  SELECT
-    *
-  FROM
-    revenue_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM cost_of_revenue_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM gross_profit_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM net_income_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM operating_expenses_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM sgna_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM rnd_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM other_labels
+  {{ combine_ctes([
+    'revenue_labels',
+    'cost_of_revenue_labels',
+    'gross_profit_labels',
+    'net_income_labels',
+    'operating_expenses_labels',
+    'sgna_labels',
+    'rnd_labels',
+    'other_labels'
+  ]) }}
 )
 
 SELECT * FROM combined

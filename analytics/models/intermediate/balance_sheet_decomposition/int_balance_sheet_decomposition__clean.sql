@@ -302,106 +302,25 @@ deferred_tax_liabilities_labels__liabilities AS(
 ),
 
 combined AS(
-  SELECT
-    *
-  FROM
-    current_assets_labels__assets_parent
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    cash_short_term_investments_labels__assets
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    receivables_labels__assets
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    other_current_assets_labels__assets
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    non_current_assets_labels__assets_parent
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    ppe_labels__assets
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    intangibles_labels__assets
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    other_non_current_assets_labels__assets
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    total_current_liabilities_labels__liabilities_parent
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    accounts_payable_labels__liabilities
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    accrued_liabilities_labels__liabilities
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    other_current_liabilities_labels__liabilities
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    total_non_current_liabilities_labels__liabilities_parent
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    long_term_debt_labels__liabilities
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    long_term_operating_lease_liabilities_labels__liabilities
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    other_long_term_liabilities_labels__liabilities
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    deferred_tax_liabilities_labels__liabilities
+  {{ combine_ctes([
+    'current_assets_labels__assets_parent',
+    'cash_short_term_investments_labels__assets',
+    'receivables_labels__assets',
+    'other_current_assets_labels__assets',
+    'non_current_assets_labels__assets_parent',
+    'ppe_labels__assets',
+    'intangibles_labels__assets',
+    'other_non_current_assets_labels__assets',
+    'total_current_liabilities_labels__liabilities_parent',
+    'accounts_payable_labels__liabilities',
+    'accrued_liabilities_labels__liabilities',
+    'other_current_liabilities_labels__liabilities',
+    'total_non_current_liabilities_labels__liabilities_parent',
+    'long_term_debt_labels__liabilities',
+    'long_term_operating_lease_liabilities_labels__liabilities',
+    'other_long_term_liabilities_labels__liabilities',
+    'deferred_tax_liabilities_labels__liabilities'
+  ]) }}
 )
 
 SELECT * FROM combined

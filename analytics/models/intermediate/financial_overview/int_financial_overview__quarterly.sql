@@ -93,40 +93,14 @@ free_cash_flow_labels AS(
 ),
 
 combined AS(
-  SELECT
-    *
-  FROM
-    revenue_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    operating_income_labels
-
-  UNION ALL
-  SELECT
-    *
-  FROM
-    net_income_labels
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    eps_labels
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    operating_cash_flow_labels
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    free_cash_flow_labels
+  {{ combine_ctes([
+    'revenue_labels',
+    'operating_income_labels',
+    'net_income_labels',
+    'eps_labels',
+    'operating_cash_flow_labels',
+    'free_cash_flow_labels'
+  ]) }}
 )
 
 SELECT * FROM combined

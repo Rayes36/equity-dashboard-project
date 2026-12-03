@@ -358,64 +358,18 @@ roic_calculation AS(
 ),
 
 combined AS(
-  SELECT
-    *
-  FROM
-    gross_margin_calculation
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    operating_margin_calculation
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    net_margin_calculation
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    free_cash_flow_margin_calculation
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    roe_calculation
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    roa_calculation
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    roce_calculation
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    nopat_calculation
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    invested_capital_calculation
-  
-  UNION ALL
-  SELECT
-    *
-  FROM
-    roic_calculation
+  {{ combine_ctes([
+    'gross_margin_calculation',
+    'operating_margin_calculation',
+    'net_margin_calculation',
+    'free_cash_flow_margin_calculation',
+    'roe_calculation',
+    'roa_calculation',
+    'roce_calculation',
+    'nopat_calculation',
+    'invested_capital_calculation',
+    'roic_calculation'
+  ]) }}
 )
 
 SELECT * FROM combined WHERE value IS NOT NULL

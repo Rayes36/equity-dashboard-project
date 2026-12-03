@@ -44,28 +44,10 @@ get_q4 AS(
 ),
 
 combined AS(
-  SELECT
-    ticker,
-    label,
-    period,
-    quarter,
-    year,
-    CAST(value AS BIGINT) AS value,
-    data_updated_at
-  FROM
-    quarterly
-
-  UNION ALL
-    SELECT
-    ticker,
-    label,
-    period,
-    quarter,
-    year,
-    CAST(value AS BIGINT) AS value,
-    data_updated_at
-  FROM
-    get_q4
+  {{ combine_ctes(
+    ['quarterly', 'get_q4'],
+    ['ticker', 'label', 'period', 'quarter', 'year', 'CAST(value AS BIGINT) AS value', 'data_updated_at']
+  ) }}
 )
 
 SELECT * FROM combined
