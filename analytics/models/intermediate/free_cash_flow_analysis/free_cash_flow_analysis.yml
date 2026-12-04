@@ -1,0 +1,78 @@
+models:
+  - name: free_cash_flow_analysis__quarterly
+    description: >
+      Quarterly free cash flow analysis metrics per ticker: net income, D&A,
+      share-based compensation, working capital, operating cash flow,
+      capital expenditures, Others, and free cash flow.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, label, period]
+    columns:
+      - name: ticker
+        description: Stock ticker symbol.
+        data_tests:
+          - not_null
+      - name: label
+        description: Display name of the free cash flow line item.
+        data_tests:
+          - not_null
+      - name: period
+        description: Fiscal quarter label, for example Q2 2026.
+        data_tests:
+          - not_null
+      - name: quarter
+        description: Extracted quarter number.
+        data_tests:
+          - not_null
+      - name: year
+        description: Extracted year.
+        data_tests:
+          - not_null
+      - name: value
+        description: Reported or calculated amount for the line item.
+        data_tests:
+          - not_null
+      - name: data_updated_at
+        description: UTC time the source data was loaded.
+        data_tests:
+          - not_null
+
+  - name: free_cash_flow_analysis__ttm
+    description: >
+      Trailing twelve month values for Net Income, Operating Cash Flow,
+      Capital Expenditures, and Free Cash Flow, summed over the latest
+      four fiscal quarters.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, label, period]
+    columns:
+      - name: ticker
+        description: Stock ticker symbol.
+        data_tests:
+          - not_null
+      - name: label
+        description: TTM free cash flow line item name.
+        data_tests:
+          - not_null
+      - name: period
+        description: Fiscal quarter label, for example Q2 2026.
+        data_tests:
+          - not_null
+      - name: quarter
+        description: Extracted quarter number.
+        data_tests:
+          - not_null
+      - name: year
+        description: Extracted year.
+        data_tests:
+          - not_null
+      - name: value
+        description: Trailing twelve month amount for the line item.
+        data_tests:
+          - not_null
+      - name: data_updated_at
+        description: UTC time the source data was loaded.
+        data_tests:
+          - not_null

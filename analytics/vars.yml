@@ -179,6 +179,7 @@ vars:
       - Payments to Acquire Equipment on Lease
       - Finance Lease, Principal Payments
 
+
 # Earnings waterfall ----------------------------------------------------------------------------
   int__earnings_waterfall:
     revenue_labels: # PRIORITY
@@ -201,3 +202,30 @@ vars:
       - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
       - Net Income (Loss), Including Portion Attributable to NCI
       - Net Income (Loss) Available to Common Stockholders, Basic
+
+
+# FCF analysis ----------------------------------------------------------------------------
+  int__fcf_analysis:
+    net_income_labels: # PRIORITY
+      - Net Income (Loss) Attributable to Parent
+      - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
+      - Net Income (Loss), Including Portion Attributable to NCI
+      - Net Income (Loss) Available to Common Stockholders, Basic
+    dna_labels: Depreciation, Depletion and Amortization
+    sbc_labels: # PRIORITY
+      - Share-based Payment Arrangement, Noncash Expense
+      - Share-based Payment Arrangement, Expense
+    working_capital_labels: # SUM
+      - Increase (Decrease) in Accounts Receivable
+      - Increase (Decrease) in Accounts Payable
+      - Increase (Decrease) in Inventories
+    operating_cash_flow_labels: Net Cash Provided by (Used in) Operating Activities
+    capital_expenditures_labels: # PRIORITY
+      - Payments to Acquire Property, Plant, and Equipment
+      - Payments to Acquire Productive Assets 
+      - Payments to Acquire Oil and Gas Property and Equipment
+      - Payments to Acquire Other Property, Plant, and Equipment
+      - Payments to Acquire and Develop Real Estate
+      - Payments to Acquire Commercial Real Estate
+      - Payments to Acquire Equipment on Lease
+      - Finance Lease, Principal Payments

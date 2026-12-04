@@ -1,0 +1,95 @@
+models:
+  - name: free_cash_flow_analysis_quarterly_fact
+    description: >
+      Quarterly fact table for free cash flow analysis charts.
+      One row per line item per ticker per fiscal quarter.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, label, period]
+    columns:
+      - name: ticker
+        description: Stock ticker symbol.
+        data_tests:
+          - not_null
+      - name: label
+        description: Free cash flow line item name.
+        data_tests:
+          - not_null
+      - name: period
+        description: Fiscal quarter label, for example Q2 2026.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^Q[1-4] [0-9]{4}$'"
+      - name: quarter
+        description: Extracted quarter from the period column.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^[1-4]{1}$'"
+      - name: year
+        description: Extracted year from the period column.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^[0-9]{4}$'"
+      - name: value
+        description: Reported or calculated amount for the line item, in currency units.
+        data_tests:
+          - not_null
+      - name: data_updated_at
+        description: UTC time the extract run loaded the data.
+        data_tests:
+          - not_null
+
+  - name: free_cash_flow_analysis_ttm_fact
+    description: >
+      Trailing twelve month fact table for free cash flow analysis charts.
+      Includes Net Income, Operating Cash Flow, Capital Expenditures,
+      and Free Cash Flow.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, label, period]
+    columns:
+      - name: ticker
+        description: Stock ticker symbol.
+        data_tests:
+          - not_null
+      - name: label
+        description: TTM free cash flow line item name.
+        data_tests:
+          - not_null
+      - name: period
+        description: Fiscal quarter label for the final quarter in the trailing twelve month period.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^Q[1-4] [0-9]{4}$'"
+      - name: quarter
+        description: Extracted quarter from the period column.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^[1-4]{1}$'"
+      - name: year
+        description: Extracted year from the period column.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "RLIKE '^[0-9]{4}$'"
+      - name: value
+        description: Trailing twelve month amount for the line item, in currency units.
+        data_tests:
+          - not_null
+      - name: data_updated_at
+        description: UTC time the extract run loaded the data.
+        data_tests:
+          - not_null
