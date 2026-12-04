@@ -1,6 +1,8 @@
 models:
-  - name: earnings_waterfall_quarterly_fact
-    description: Quarterly fact table for earnings waterfall charts. One row per line item per ticker per fiscal quarter.
+  - name: fct_free_cash_flow_analysis_quarterly
+    description: >
+      Quarterly fact table for free cash flow analysis charts.
+      One row per line item per ticker per fiscal quarter.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -11,11 +13,11 @@ models:
         data_tests:
           - not_null
       - name: label
-        description: Earnings waterfall line item, for example Revenue or Operating Expenses.
+        description: Free cash flow line item name.
         data_tests:
           - not_null
       - name: period
-        description: Fiscal quarter label, for example Q2 2026. It follows the company's own fiscal calendar.
+        description: Fiscal quarter label, for example Q2 2026.
         data_tests:
           - not_null
           - dbt_utils.expression_is_true:
@@ -44,8 +46,11 @@ models:
         data_tests:
           - not_null
 
-  - name: earnings_waterfall_ttm_fact
-    description: Trailing twelve month fact table for earnings waterfall charts. One row per line item per ticker and trailing period.
+  - name: fct_free_cash_flow_analysis_ttm
+    description: >
+      Trailing twelve month fact table for free cash flow analysis charts.
+      Includes Net Income, Operating Cash Flow, Capital Expenditures,
+      and Free Cash Flow.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -56,7 +61,7 @@ models:
         data_tests:
           - not_null
       - name: label
-        description: Earnings waterfall line item, for example Revenue or Operating Expenses.
+        description: TTM free cash flow line item name.
         data_tests:
           - not_null
       - name: period

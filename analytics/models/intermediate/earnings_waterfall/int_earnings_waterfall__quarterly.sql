@@ -6,7 +6,7 @@ WITH income_statement AS(
 ),
 
 revenue_labels AS(
-  {{ label_bucket('income_statement', var('int__earnings_waterfall')['revenue_labels'], 'Revenue', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['revenue'], 'Revenue', mode='priority') }}
 ),
 
 cost_of_revenue_labels AS(
@@ -22,7 +22,7 @@ cost_of_revenue_labels AS(
     income_statement
   WHERE
     label IN(
-      {%- for label in var('int__earnings_waterfall')['cost_of_revenue_labels'] %}
+      {%- for label in var('labels')['income_statement']['cost_of_revenue'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
     )
@@ -34,7 +34,7 @@ cost_of_revenue_labels AS(
 ),
 
 gross_profit_labels AS(
-  {{ label_bucket('income_statement', var('int__earnings_waterfall')['gross_profit_labels'], 'Gross Profit', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['gross_profit'], 'Gross Profit', mode='priority') }}
 ),
 
 operating_income_labels AS(
@@ -50,12 +50,12 @@ operating_income_labels AS(
     income_statement
   WHERE
     label IN(
-      '{{ var('int__earnings_waterfall')['operating_income_labels'] }}'
+      '{{ var('labels')['income_statement']['operating_income'] }}'
     )
 ),
 
 net_income_labels AS(
-  {{ label_bucket('income_statement', var('int__earnings_waterfall')['net_income_labels'], 'Net Income', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['net_income'], 'Net Income', mode='priority') }}
 ),
 
 -- Calculations ----------------------------------------------------------------------------

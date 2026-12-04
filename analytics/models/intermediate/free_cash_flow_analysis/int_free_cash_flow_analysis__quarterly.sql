@@ -13,7 +13,7 @@ cash_flow AS(
 ),
 
 net_income_labels AS(
-  {{ label_bucket('income_statement', var('int__fcf_analysis')['net_income_labels'], 'Net Income', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['net_income'], 'Net Income', mode='priority') }}
 ),
 
 dna_labels AS(
@@ -29,7 +29,7 @@ dna_labels AS(
     cash_flow
   WHERE
     label IN(
-      '{{ var('int__fcf_analysis')['dna_labels'] }}'
+      '{{ var('labels')['cash_flow']['dna'] }}'
     )
   GROUP BY
     ticker,
@@ -39,11 +39,11 @@ dna_labels AS(
 ),
 
 sbc_labels AS(
-  {{ label_bucket('cash_flow', var('int__fcf_analysis')['sbc_labels'], 'Share-Based Compensation', mode='priority') }}
+  {{ label_bucket('cash_flow', var('labels')['cash_flow']['sbc'], 'Share-Based Compensation', mode='priority') }}
 ),
 
 working_capital_labels AS(
-  {{ label_bucket('cash_flow', var('int__fcf_analysis')['working_capital_labels'], 'Working Capital', mode='sum') }}
+  {{ label_bucket('cash_flow', var('labels')['cash_flow']['working_capital'], 'Working Capital', mode='sum') }}
 ),
 
 operating_cash_flow_labels AS(
@@ -59,12 +59,12 @@ operating_cash_flow_labels AS(
     cash_flow
   WHERE
     label IN(
-      '{{ var('int__fcf_analysis')['operating_cash_flow_labels'] }}'
+      '{{ var('labels')['cash_flow']['operating_cash_flow'] }}'
     )
 ),
 
 capital_expenditures_labels AS(
-  {{ label_bucket('cash_flow', var('int__fcf_analysis')['capital_expenditures_labels'], 'Capital Expenditures', mode='priority') }}
+  {{ label_bucket('cash_flow', var('labels')['cash_flow']['capex'], 'Capital Expenditures', mode='priority') }}
 ),
 
 -- FCF Calculation --------------------------------------------------------------

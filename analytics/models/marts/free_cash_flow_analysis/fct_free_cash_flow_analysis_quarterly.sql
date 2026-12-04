@@ -1,7 +1,7 @@
 WITH quarterly_fact AS(
   SELECT
     *
-  FROM {{ ref('free_cash_flow_analysis__quarterly') }}
+  FROM {{ ref('int_free_cash_flow_analysis__quarterly') }}
 ),
 
 remove_extras AS(

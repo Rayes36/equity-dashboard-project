@@ -1,231 +1,126 @@
 vars:
-# Staging ---------------------------------------------------------------------------------------
-  stg__cash_flows:
-    property_plant_equipment_labels:
-      - Payments to Acquire Property, Plant, and Equipment
-      - Payments to Acquire Productive Assets
-      - Payments to Acquire Oil and Gas Property and Equipment
-      - Payments to Acquire Other Property, Plant, and Equipment
-      - Payments to Acquire and Develop Real Estate
-      - Payments to Acquire Commercial Real Estate
-      - Payments to Acquire Equipment on Lease
-      - Finance Lease, Principal Payments
-# intermediate ----------------------------------------------------------------------------------
-# Financial overview ----------------------------------------------------------------------------
-  int__financial_overview:
-    # from income statement
-    revenue_labels: # PRIORITY
-      - Total Revenue
-      - Revenue from Contract with Customer, Including Assessed Tax
-      - Revenues, Net of Interest Expense
-    operating_income_labels: Operating Income (Loss)
-    net_income_labels: # PRIORITY
-      - Net Income (Loss) Attributable to Parent
-      - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
-      - Net Income (Loss), Including Portion Attributable to NCI
-      - Net Income (Loss) Available to Common Stockholders, Basic
-    eps_labels: Earnings Per Share, Diluted
-    # from cash flow
-    operating_cash_flow_labels: Net Cash Provided by (Used in) Operating Activities
-    property_plant_equipment_labels: # PRIORITY
-      - Payments to Acquire Property, Plant, and Equipment
-      - Payments to Acquire Productive Assets 
-      - Payments to Acquire Oil and Gas Property and Equipment
-      - Payments to Acquire Other Property, Plant, and Equipment
-      - Payments to Acquire and Develop Real Estate
-      - Payments to Acquire Commercial Real Estate
-      - Payments to Acquire Equipment on Lease
-      - Finance Lease, Principal Payments
+  # Single source of truth for XBRL label mappings.
+  # Access pattern in models:  var('labels')['<statement>']['<key>']
+  # Value shape tells you how it is consumed:
+  #   EXACT    : plain string, one label            -> IN('{{ var(...) }}')
+  #   PRIORITY : list, first label present wins     (label_bucket mode='priority')
+  #   SUM      : list, all matching labels added up (label_bucket mode='sum' or a SUM loop)
+  #   HYBRID   : assembled in the model from the keys named in the comment
+  # Order inside PRIORITY lists matters. Do not sort them.
+  labels:
+    # ------------------------------------------------------------------------------------------
+    income_statement:
+      revenue: # PRIORITY
+        - Total Revenue
+        - Revenue from Contract with Customer, Including Assessed Tax
+        - Revenues, Net of Interest Expense
+      cost_of_revenue: # SUM
+        - Cost of Revenue
+        - Other Cost of Operating Revenue
+        - Direct Costs of Leased and Rented Property or Equipment
+        - Cost, Depreciation and Amortization
+        - Cost of Goods and Service, Excluding Depreciation, Depletion, and Amortization
+        - Cost of Goods and Services Sold
+      gross_profit: # PRIORITY
+        - Gross Profit
+        - Gross Profit (Calculated)
+      operating_income: Operating Income (Loss)
+      pretax_income: Income (Loss) from Continuing Operations before Income Taxes, Noncontrolling Interest
+      income_tax: Income Tax Expense (Benefit)
+      net_income: # PRIORITY
+        - Net Income (Loss) Attributable to Parent
+        - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
+        - Net Income (Loss), Including Portion Attributable to NCI
+        - Net Income (Loss) Available to Common Stockholders, Basic
+      eps_diluted: Earnings Per Share, Diluted
+      # Operating expense components.
+      # Total operating expenses = sgna + rnd + other_opex, concatenated in the model with Jinja.
+      sgna: # PRIORITY
+        - General and Administrative Expense
+        - Selling and Marketing
+        - Selling, General and Administrative Expense
+      rnd: # SUM
+        - Research and Development Expense
+      other_opex: # SUM
+        - Other Expenses
+        - Selling and Marketing Expense
+        - Amortization of Intangible Assets
 
+    # ------------------------------------------------------------------------------------------
+    cash_flow:
+      operating_cash_flow: Net Cash Provided by (Used in) Operating Activities
+      dna: Depreciation, Depletion and Amortization
+      sbc: # PRIORITY
+        - Share-based Payment Arrangement, Noncash Expense
+        - Share-based Payment Arrangement, Expense
+      working_capital: # SUM
+        - Increase (Decrease) in Accounts Receivable
+        - Increase (Decrease) in Accounts Payable
+        - Increase (Decrease) in Inventories
+      capex: # PRIORITY (property, plant and equipment payments)
+        - Payments to Acquire Property, Plant, and Equipment
+        - Payments to Acquire Productive Assets
+        - Payments to Acquire Oil and Gas Property and Equipment
+        - Payments to Acquire Other Property, Plant, and Equipment
+        - Payments to Acquire and Develop Real Estate
+        - Payments to Acquire Commercial Real Estate
+        - Payments to Acquire Equipment on Lease
+        - Finance Lease, Principal Payments
 
-# Revenue expenses breakdown --------------------------------------------------------------------
-  int__revenue_expenses:
-    revenue_labels: # PRIORITY
-      - Total Revenue
-      - Revenue from Contract with Customer, Including Assessed Tax
-      - Revenues, Net of Interest Expense
-    cost_of_revenue_labels: # SUM
-      - Cost of Revenue
-      - Other Cost of Operating Revenue
-      - Direct Costs of Leased and Rented Property or Equipment
-      - Cost, Depreciation and Amortization
-      - Cost of Goods and Service, Excluding Depreciation, Depletion, and Amortization
-      - Cost of Goods and Services Sold
-    gross_profit_labels: # PRIORITY
-      - Gross Profit
-      - Gross Profit (Calculated)
+    # ------------------------------------------------------------------------------------------
+    balance_sheet:
+      # Totals
+      assets_total: Assets
+      liabilities_total: Liabilities
+      current_assets_total: Assets, Current
+      current_liabilities_total: Liabilities, Current
+      # non_current_assets      : DERIVED (assets_total - current_assets_total)
+      # non_current_liabilities : DERIVED (liabilities_total - current_liabilities_total)
 
-    net_income_labels: # PRIORITY
-      - Net Income (Loss) Attributable to Parent
-      - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
-      - Net Income (Loss), Including Portion Attributable to NCI
-      - Net Income (Loss) Available to Common Stockholders, Basic
-    operating_expenses_labels:
-    # SG&A # PRIORITY
-      - General and Administrative Expense
-      - Selling and Marketing
-      - Selling, General and Administrative Expense
-    # R&D # SUM
-      - Research and Development Expense
-    # other # SUM
-      - Other Expenses
-      - Selling and Marketing Expense
-      - Amortization of Intangible Assets
+      # Current assets
+      cash_short_term_investments: # SUM
+        - Cash and Cash Equivalents, at Carrying Value
+        - Short-term Investments
+      receivables: # PRIORITY
+        - Accounts Receivable, after Allowance for Credit Loss, Current
+        - Accounts Receivable, after Allowance for Credit Loss
+      other_current_assets: # SUM
+        - Inventory, Net
+        - Prepaid Expense and Other Assets, Current
 
-    sgna_labels: # PRIORITY
-      - General and Administrative Expense
-      - Selling and Marketing
-      - Selling, General and Administrative Expense
-    rnd_labels: # SUM
-      - Research and Development Expense
-    other_labels: # SUM
-      - Other Expenses
-      - Selling and Marketing Expense
-      - Amortization of Intangible Assets
+      # Non-current assets
+      ppe: Property, Plant and Equipment, Net
+      intangibles: # SUM
+        - Goodwill
+        - Intangible Assets, Net (Excluding Goodwill)
+      other_non_current_assets: Other Assets, Noncurrent
 
-
-# Balance sheet decomposition ----------------------------------------------------------------------
-  int_balance_sheet_decomposition_assets:
-    # Current assets
-    cash_short_term_investments_labels__assets: # SUM
-      - Cash and Cash Equivalents, at Carrying Value
-      - Short-term Investments
-    receivables_labels__assets: # PRIORITY
-      - Accounts Receivable, after Allowance for Credit Loss, Current
-      - Accounts Receivable, after Allowance for Credit Loss
-    other_current_assets_labels__assets: # SUM
-      - Inventory, Net
-      - Prepaid Expense and Other Assets, Current
-    current_assets_labels__assets_parent: Assets, Current
-    # Non current assets
-    ppe_labels__assets: Property, Plant and Equipment, Net
-    intangibles_labels__assets: # SUM
-      - Goodwill
-      - Intangible Assets, Net (Excluding Goodwill)
-    other_non_current_assets_labels__assets: Other Assets, Noncurrent
-    # non_current_assets_labels__assets_parent: DERIVED (Assets - Assets, Current)
-
-  int_balance_sheet_decomposition_liabilities:
-    # Current liabilities
-    accounts_payable_labels__liabilities: Accounts Payable, Current
-    accrued_liabilities_labels__liabilities: Accrued Liabilities, Current
-    other_current_liabilities_labels__liabilities: # HYBRID - PRIORITY within each group, then SUM the groups
-      # debt variants: first present wins (same concept, 4 spellings)
-      - - Short-term Debt
+      # Current liabilities
+      accounts_payable: Accounts Payable, Current
+      accrued_liabilities: Accrued Liabilities, Current
+      short_term_debt: # PRIORITY (same concept, 4 spellings)
+        - Short-term Debt
         - Debt, Current
         - Long-term Debt, Current Maturities
         - Long-term Debt and Lease Obligation, Current
-      # additive component
-      - - Operating Lease, Liability, Current
-      # dividend variants: first present wins
-      - - Dividends Payable, Current
+      operating_lease_current: Operating Lease, Liability, Current
+      dividends_payable: # PRIORITY
+        - Dividends Payable, Current
         - Dividends Payable
-    total_current_liabilities_labels__liabilities_parent: Liabilities, Current
-    # Non current liabilities
-    long_term_debt_labels__liabilities: # PRIORITY
-      - Long-term Debt, Excluding Current Maturities
-      - Long Term Debt
-    long_term_operating_lease_liabilities_labels__liabilities: Operating Lease, Liability, Noncurrent
-    other_long_term_liabilities_labels__liabilities: Other Liabilities, Noncurrent
-    deferred_tax_liabilities_labels__liabilities: # PRIORITY
-      - Deferred Tax Liabilities, Net
-      - Deferred Income Tax Liabilities, Net
-    # total_non_current_liabilities_labels__liabilities_parent: DERIVED (Liabilities - Liabilities, Current)
+      # other_current_liabilities = HYBRID of [short_term_debt, operating_lease_current, dividends_payable],
+      # assembled in the model with Jinja.
 
+      # Non-current liabilities
+      long_term_debt: # PRIORITY
+        - Long-term Debt, Excluding Current Maturities
+        - Long Term Debt
+      long_term_operating_lease: Operating Lease, Liability, Noncurrent
+      other_long_term_liabilities: Other Liabilities, Noncurrent
+      deferred_tax_liabilities: # PRIORITY
+        - Deferred Tax Liabilities, Net
+        - Deferred Income Tax Liabilities, Net
 
-# Efficiency overview ----------------------------------------------------------------------------
-  int__efficiency_overview:
-    # from income statements
-    revenue_labels: # PRIORITY
-      - Total Revenue
-      - Revenue from Contract with Customer, Including Assessed Tax
-      - Revenues, Net of Interest Expense
-    gross_profit_labels: # PRIORITY
-      - Gross Profit
-      - Gross Profit (Calculated)
-    operating_income_labels: Operating Income (Loss)
-    net_income_labels: # PRIORITY
-      - Net Income (Loss) Attributable to Parent
-      - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
-      - Net Income (Loss), Including Portion Attributable to NCI
-      - Net Income (Loss) Available to Common Stockholders, Basic
-    pretax_income_labels: Income (Loss) from Continuing Operations before Income Taxes, Noncontrolling Interest
-    income_tax_labels: Income Tax Expense (Benefit)
-
-    # from balance sheets
-    assets_labels: Assets
-    current_liabilities_labels: Liabilities, Current
-    stockholders_equity_labels: # PRIORITY
-      - Stockholders' Equity Attributable to Parent
-      - Stockholders' Equity, Including Portion Attributable to Noncontrolling Interest
-    short_term_debt_labels: # PRIORITY
-      - Short-term Debt
-      - Debt, Current
-      - Long-term Debt, Current Maturities
-      - Long-term Debt and Lease Obligation, Current
-    long_term_debt_labels: # PRIORITY
-      - Long-term Debt, Excluding Current Maturities
-      - Long Term Debt
-
-    # from cash flows
-    operating_cash_flow_labels: Net Cash Provided by (Used in) Operating Activities
-    capital_expenditures_labels: # PRIORITY
-      - Payments to Acquire Property, Plant, and Equipment
-      - Payments to Acquire Productive Assets 
-      - Payments to Acquire Oil and Gas Property and Equipment
-      - Payments to Acquire Other Property, Plant, and Equipment
-      - Payments to Acquire and Develop Real Estate
-      - Payments to Acquire Commercial Real Estate
-      - Payments to Acquire Equipment on Lease
-      - Finance Lease, Principal Payments
-
-
-# Earnings waterfall ----------------------------------------------------------------------------
-  int__earnings_waterfall:
-    revenue_labels: # PRIORITY
-      - Total Revenue
-      - Revenue from Contract with Customer, Including Assessed Tax
-      - Revenues, Net of Interest Expense
-    cost_of_revenue_labels: # SUM
-      - Cost of Revenue
-      - Other Cost of Operating Revenue
-      - Direct Costs of Leased and Rented Property or Equipment
-      - Cost, Depreciation and Amortization
-      - Cost of Goods and Service, Excluding Depreciation, Depletion, and Amortization
-      - Cost of Goods and Services Sold
-    gross_profit_labels: # PRIORITY
-      - Gross Profit
-      - Gross Profit (Calculated)
-    operating_income_labels: Operating Income (Loss)
-    net_income_labels: # PRIORITY
-      - Net Income (Loss) Attributable to Parent
-      - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
-      - Net Income (Loss), Including Portion Attributable to NCI
-      - Net Income (Loss) Available to Common Stockholders, Basic
-
-
-# FCF analysis ----------------------------------------------------------------------------
-  int__fcf_analysis:
-    net_income_labels: # PRIORITY
-      - Net Income (Loss) Attributable to Parent
-      - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
-      - Net Income (Loss), Including Portion Attributable to NCI
-      - Net Income (Loss) Available to Common Stockholders, Basic
-    dna_labels: Depreciation, Depletion and Amortization
-    sbc_labels: # PRIORITY
-      - Share-based Payment Arrangement, Noncash Expense
-      - Share-based Payment Arrangement, Expense
-    working_capital_labels: # SUM
-      - Increase (Decrease) in Accounts Receivable
-      - Increase (Decrease) in Accounts Payable
-      - Increase (Decrease) in Inventories
-    operating_cash_flow_labels: Net Cash Provided by (Used in) Operating Activities
-    capital_expenditures_labels: # PRIORITY
-      - Payments to Acquire Property, Plant, and Equipment
-      - Payments to Acquire Productive Assets 
-      - Payments to Acquire Oil and Gas Property and Equipment
-      - Payments to Acquire Other Property, Plant, and Equipment
-      - Payments to Acquire and Develop Real Estate
-      - Payments to Acquire Commercial Real Estate
-      - Payments to Acquire Equipment on Lease
-      - Finance Lease, Principal Payments
+      # Equity
+      stockholders_equity: # PRIORITY (apostrophes escaped by the label_bucket macro)
+        - Stockholders' Equity Attributable to Parent
+        - Stockholders' Equity, Including Portion Attributable to Noncontrolling Interest

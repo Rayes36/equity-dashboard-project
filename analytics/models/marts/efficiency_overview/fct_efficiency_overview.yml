@@ -1,6 +1,9 @@
 models:
-  - name: balance_sheet_decomposition_fact
-    description: Quarterly fact table for the financial overview charts. One row per metric per ticker per fiscal quarter.
+  - name: fct_efficiency_overview_ttm
+    description: >
+      Trailing twelve month fact table for the efficiency overview. One row
+      per metric per ticker per fiscal quarter. Margin and return metrics are
+      decimal ratios; NOPAT and invested capital are reported in currency units.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -11,7 +14,7 @@ models:
         data_tests:
           - not_null
       - name: label
-        description: Display name of the line item, for example Total Revenue.
+        description: Efficiency metric name, for example Gross Margin, ROE, Nopat, or Invested Capital.
         data_tests:
           - not_null
       - name: period
@@ -36,7 +39,7 @@ models:
               arguments:
                 expression: "RLIKE '^[0-9]{4}$'"
       - name: value
-        description: Reported amount for the line item. Per-share and share count rows are in their own units, not dollars.
+        description: Efficiency metric value. Margins and returns are decimal ratios; Nopat and Invested Capital are in currency units.
         data_tests:
           - not_null
       - name: data_updated_at

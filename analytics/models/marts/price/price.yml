@@ -1,5 +1,5 @@
 models:
-  - name: mart_price_daily
+  - name: fct_price_daily
     description: Daily price, indicators, and volume per ticker for the last 10 years. One row per ticker per trading day. Feeds the price, volume, RSI, and MACD charts.
     data_tests:
       - dbt_utils.unique_combination_of_columns:

@@ -128,7 +128,7 @@ models:
 
   - name: int_price__extract_latest_technical_indicator
     description: >
-      Newest trading day per ticker from the daily indicators, with previous close and daily change."
+      Newest trading day per ticker from the daily indicators, with previous close and daily change.
     columns:
       - name: ticker
         description: Stock ticker symbol.

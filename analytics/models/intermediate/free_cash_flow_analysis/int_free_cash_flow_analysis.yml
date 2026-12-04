@@ -1,5 +1,5 @@
 models:
-  - name: free_cash_flow_analysis__quarterly
+  - name: int_free_cash_flow_analysis__quarterly
     description: >
       Quarterly free cash flow analysis metrics per ticker: net income, D&A,
       share-based compensation, working capital, operating cash flow,
@@ -38,7 +38,7 @@ models:
         data_tests:
           - not_null
 
-  - name: free_cash_flow_analysis__ttm
+  - name: int_free_cash_flow_analysis__ttm
     description: >
       Trailing twelve month values for Net Income, Operating Cash Flow,
       Capital Expenditures, and Free Cash Flow, summed over the latest

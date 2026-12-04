@@ -57,12 +57,12 @@ wheels = [
 
 [[package]]
 name = "dbt"
-version = "2.0.13"
+version = "2.0.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "mashumaro", extra = ["msgpack"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/58/c3/9dec1603fb0ee2bbda80d65785448f48de0f9b916575ce91eca376570540/dbt-2.0.13.tar.gz", hash = "sha256:e874f7eef50ef7e5f5443e443ced2ce319987c780f838f9e4055d6b105d290f6", size = 3292, upload-time = "2026-11-24T19:29:26.536Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b9/2e/075512fb72ce59e1d7cb58ecd7d3308536112af516c581cd081621afd453/dbt-2.0.14.tar.gz", hash = "sha256:80f20bc6db0a46883d6cefd6b51c99633528e3acb14b4707c148c39b9b429883", size = 3337, upload-time = "2026-12-02T07:43:41.244Z" }
 
 [[package]]
 name = "edgartools"
@@ -105,7 +105,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "dbt", specifier = ">=2.0.13" },
+    { name = "dbt", specifier = ">=2.0.14" },
     { name = "edgartools", specifier = ">=6.1.0" },
     { name = "pandas", specifier = ">=3.1.1" },
 ]

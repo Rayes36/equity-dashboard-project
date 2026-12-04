@@ -1,7 +1,7 @@
 models:
   - name: stg_financial__income_statements_quarterly
     description: >
-      Quarterly income statement values per ticker, one row per line item per fiscal quarter."
+      Quarterly income statement values per ticker, one row per line item per fiscal quarter.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -62,7 +62,7 @@ models:
 
   - name: stg_financial__income_statements_yearly
     description: >
-      Yearly income statement values per ticker, one row per line item per fiscal year."
+      Yearly income statement values per ticker, one row per line item per fiscal year.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -124,7 +124,7 @@ models:
 # Cash flow ----------------------------------------------------
   - name: stg_financial__cash_flows_quarterly
     description: >
-      Quarterly income statement values per ticker, one row per line item per fiscal quarter."
+      Quarterly cash flow statement values per ticker, one row per line item per fiscal quarter.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -185,7 +185,7 @@ models:
 
   - name: stg_financial__cash_flows_yearly
     description: >
-      Yearly income statement values per ticker, one row per line item per fiscal year."
+      Yearly cash flow statement values per ticker, one row per line item per fiscal year.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -258,7 +258,7 @@ models:
         data_tests:
           - not_null
       - name: label
-        description: Display name of the line item, for example Total Revenue.
+        description: Display name of the line item, for example Total Assets.
         data_tests:
           - not_null
       - name: concept
@@ -319,7 +319,7 @@ models:
         data_tests:
           - not_null
       - name: label
-        description: Display name of the line item, for example Total Revenue.
+        description: Display name of the line item, for example Total Assets.
         data_tests:
           - not_null
       - name: concept

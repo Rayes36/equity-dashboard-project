@@ -106,7 +106,7 @@ capex_source AS(
     s.fact_kind = 'duration'
     AND s.value IS NOT NULL
     AND s.label IN(
-      {%- for label in var('stg__cash_flows')['property_plant_equipment_labels'] %}
+      {%- for label in var('labels')['cash_flow']['capex'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
     )

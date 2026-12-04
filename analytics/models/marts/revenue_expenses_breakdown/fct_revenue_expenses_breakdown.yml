@@ -1,5 +1,5 @@
 models:
-  - name: financial_overview_quarterly_fact
+  - name: fct_revenue_expenses_breakdown_quarterly
     description: Quarterly fact table for the financial overview charts. One row per metric per ticker per fiscal quarter.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
@@ -44,7 +44,7 @@ models:
         data_tests:
           - not_null
 
-  - name: financial_overview_ttm_fact
+  - name: fct_revenue_expenses_breakdown_ttm
     description: >
       Trailing twelve month fact table for the financial overview charts.
       Each value sums the latest four fiscal quarters, and EPS is an approximation.
@@ -75,46 +75,6 @@ models:
           - dbt_utils.expression_is_true:
               arguments:
                 expression: "RLIKE '^[1-4]{1}$'"
-      - name: year
-        description: Extracted year from the period column.
-        data_tests:
-          - not_null
-          - dbt_utils.expression_is_true:
-              arguments:
-                expression: "RLIKE '^[0-9]{4}$'"
-      - name: value
-        description: Reported amount for the line item. Per-share and share count rows are in their own units, not dollars.
-        data_tests:
-          - not_null
-      - name: data_updated_at
-        description: UTC time the extract run loaded the data.
-        data_tests:
-          - not_null
-
-  - name: financial_overview_yearly_fact
-    description: >
-      Annual fact table for the financial overview charts.
-      One row per metric per ticker per fiscal year, from reported annual figures.
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns: [ticker, label, period]
-    columns:
-      - name: ticker
-        description: Stock ticker symbol.
-        data_tests:
-          - not_null
-      - name: label
-        description: Display name of the line item, for example Total Revenue.
-        data_tests:
-          - not_null
-      - name: period
-        description: Fiscal year label, for example FY 2026. It follows the company's own fiscal calendar.
-        data_tests:
-          - not_null
-          - dbt_utils.expression_is_true:
-              arguments:
-                expression: "RLIKE '^FY [0-9]{4}$'"
       - name: year
         description: Extracted year from the period column.
         data_tests:

@@ -22,11 +22,11 @@ balance_sheet AS(
 -- label extract ------------------------------------------------------------------------------------------
 
 revenue_labels AS(
-  {{ label_bucket('income_statement', var('int__efficiency_overview')['revenue_labels'], 'Revenue', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['revenue'], 'Revenue', mode='priority') }}
 ),
 
 gross_profit_labels AS(
-  {{ label_bucket('income_statement', var('int__efficiency_overview')['gross_profit_labels'], 'Gross profit', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['gross_profit'], 'Gross profit', mode='priority') }}
 ),
 
 operating_income_labels AS(
@@ -42,12 +42,12 @@ operating_income_labels AS(
     income_statement
   WHERE
     label IN(
-      '{{ var('int__efficiency_overview')['operating_income_labels'] }}'
+      '{{ var('labels')['income_statement']['operating_income'] }}'
     )
 ),
 
 net_income_labels AS(
-  {{ label_bucket('income_statement', var('int__efficiency_overview')['net_income_labels'], 'Net Income', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['net_income'], 'Net Income', mode='priority') }}
 ),
 
 income_tax_labels AS(
@@ -63,7 +63,7 @@ income_tax_labels AS(
     income_statement
   WHERE
     label IN(
-      '{{ var('int__efficiency_overview')['income_tax_labels'] }}'
+      '{{ var('labels')['income_statement']['income_tax'] }}'
     )
 ),
 
@@ -80,7 +80,7 @@ pretax_income_labels AS(
     income_statement
   WHERE
     label IN(
-      '{{ var('int__efficiency_overview')['pretax_income_labels'] }}'
+      '{{ var('labels')['income_statement']['pretax_income'] }}'
     )
 ),
 
@@ -97,16 +97,16 @@ operating_cash_flow_labels AS(
     cash_flow
   WHERE
     label IN(
-      '{{ var('int__efficiency_overview')['operating_cash_flow_labels'] }}'
+      '{{ var('labels')['cash_flow']['operating_cash_flow'] }}'
     )
 ),
 
 capital_expenditures_labels AS(
-  {{ label_bucket('cash_flow', var('int__efficiency_overview')['capital_expenditures_labels'], 'Capital Expenditures', mode='priority') }}
+  {{ label_bucket('cash_flow', var('labels')['cash_flow']['capex'], 'Capital Expenditures', mode='priority') }}
 ),
 
 stockholders_equity_labels AS(
-  {{ label_bucket('balance_sheet', var("int__efficiency_overview")["stockholders_equity_labels"] | map('replace', "'", "\\'") | list, 'Stockholders Equity', mode='priority') }}
+  {{ label_bucket('balance_sheet', var("labels")["balance_sheet"]["stockholders_equity"] | map('replace', "'", "\\'") | list, 'Stockholders Equity', mode='priority') }}
 ),
 
 assets_labels AS(
@@ -122,7 +122,7 @@ assets_labels AS(
     balance_sheet
   WHERE
     label IN(
-      '{{ var('int__efficiency_overview')['assets_labels'] }}'
+      '{{ var('labels')['balance_sheet']['assets_total'] }}'
     )
 ),
 
@@ -139,16 +139,16 @@ current_liabilities_labels AS(
     balance_sheet
   WHERE
     label IN(
-      '{{ var('int__efficiency_overview')['current_liabilities_labels'] }}'
+      '{{ var('labels')['balance_sheet']['current_liabilities_total'] }}'
     )
 ),
 
 short_term_debt_labels AS(
-  {{ label_bucket('balance_sheet', var('int__efficiency_overview')['short_term_debt_labels'], 'Short Term Debt', mode='priority') }}
+  {{ label_bucket('balance_sheet', var('labels')['balance_sheet']['short_term_debt'], 'Short Term Debt', mode='priority') }}
 ),
 
 long_term_debt_labels AS(
-  {{ label_bucket('balance_sheet', var('int__efficiency_overview')['long_term_debt_labels'], 'Long Term Debt', mode='priority') }}
+  {{ label_bucket('balance_sheet', var('labels')['balance_sheet']['long_term_debt'], 'Long Term Debt', mode='priority') }}
 ),
 
 -- TTM of the flow items ----------------------------------------------------------------------------------

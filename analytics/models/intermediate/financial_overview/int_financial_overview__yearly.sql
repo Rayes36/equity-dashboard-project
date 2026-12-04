@@ -13,7 +13,7 @@ cash_flow AS(
 ),
 
 revenue_labels AS(
-  {{ label_bucket('income_statement', var('int__financial_overview')['revenue_labels'], 'Revenue', mode='priority', has_quarter=false) }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['revenue'], 'Revenue', mode='priority', has_quarter=false) }}
 ),
 
 operating_income_labels AS(
@@ -28,12 +28,12 @@ operating_income_labels AS(
     income_statement
   WHERE
     label IN(
-      '{{ var('int__financial_overview')['operating_income_labels'] }}'
+      '{{ var('labels')['income_statement']['operating_income'] }}'
     )
 ),
 
 net_income_labels AS(
-  {{ label_bucket('income_statement', var('int__financial_overview')['net_income_labels'], 'Net Income', mode='priority', has_quarter=false) }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['net_income'], 'Net Income', mode='priority', has_quarter=false) }}
 ),
 
 eps_labels AS(
@@ -48,7 +48,7 @@ eps_labels AS(
     income_statement
   WHERE
     label IN(
-      '{{ var('int__financial_overview')['eps_labels'] }}'
+      '{{ var('labels')['income_statement']['eps_diluted'] }}'
     )
 ),
 
@@ -64,12 +64,12 @@ operating_cash_flow_labels AS(
     cash_flow
   WHERE
     label IN(
-      '{{ var('int__financial_overview')['operating_cash_flow_labels'] }}'
+      '{{ var('labels')['cash_flow']['operating_cash_flow'] }}'
     )
 ),
 
 property_plant_equipment_labels AS(
-  {{ label_bucket('cash_flow', var('int__financial_overview')['property_plant_equipment_labels'], 'Property Plant and Equipment', mode='priority', has_quarter=false) }}
+  {{ label_bucket('cash_flow', var('labels')['cash_flow']['capex'], 'Property Plant and Equipment', mode='priority', has_quarter=false) }}
 ),
 
 -- fcf Calculation --------------------------------------------------------------

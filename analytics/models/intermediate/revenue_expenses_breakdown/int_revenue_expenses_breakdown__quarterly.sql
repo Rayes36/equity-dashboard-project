@@ -6,7 +6,7 @@ WITH income_statement AS(
 ),
 
 revenue_labels AS(
-  {{ label_bucket('income_statement', var('int__revenue_expenses')['revenue_labels'], 'Revenue', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['revenue'], 'Revenue', mode='priority') }}
 ),
 
 cost_of_revenue_labels AS(
@@ -22,7 +22,7 @@ cost_of_revenue_labels AS(
     income_statement
   WHERE
     label IN(
-      {%- for label in var('int__revenue_expenses')['cost_of_revenue_labels'] %}
+      {%- for label in var('labels')['income_statement']['cost_of_revenue'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
     )
@@ -34,11 +34,11 @@ cost_of_revenue_labels AS(
 ),
 
 gross_profit_labels AS(
-  {{ label_bucket('income_statement', var('int__revenue_expenses')['gross_profit_labels'], 'Gross Profit', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['gross_profit'], 'Gross Profit', mode='priority') }}
 ),
 
 net_income_labels AS(
-  {{ label_bucket('income_statement', var('int__revenue_expenses')['net_income_labels'], 'Net Income', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['net_income'], 'Net Income', mode='priority') }}
 ),
 
 operating_expenses_labels AS(
@@ -54,7 +54,7 @@ operating_expenses_labels AS(
     income_statement
   WHERE
     label IN(
-      {%- for label in var('int__revenue_expenses')['operating_expenses_labels'] %}
+      {%- for label in var('labels')['income_statement']['sgna'] + var('labels')['income_statement']['rnd'] + var('labels')['income_statement']['other_opex'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
     )
@@ -66,7 +66,7 @@ operating_expenses_labels AS(
 ),
 
 sgna_labels AS(
-  {{ label_bucket('income_statement', var('int__revenue_expenses')['sgna_labels'], 'SG&A', mode='priority') }}
+  {{ label_bucket('income_statement', var('labels')['income_statement']['sgna'], 'SG&A', mode='priority') }}
 ),
 
 rnd_labels AS(
@@ -82,7 +82,7 @@ rnd_labels AS(
     income_statement
   WHERE
     label IN(
-      {%- for label in var('int__revenue_expenses')['rnd_labels'] %}
+      {%- for label in var('labels')['income_statement']['rnd'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
     )
@@ -106,7 +106,7 @@ other_labels AS(
     income_statement
   WHERE
     label IN(
-      {%- for label in var('int__revenue_expenses')['other_labels'] %}
+      {%- for label in var('labels')['income_statement']['other_opex'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
     )

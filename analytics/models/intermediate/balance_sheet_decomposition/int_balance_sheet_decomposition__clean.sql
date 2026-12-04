@@ -19,7 +19,7 @@ current_assets_labels__assets_parent AS(
     latest
   WHERE
     label IN(
-      '{{ var('int_balance_sheet_decomposition_assets')['current_assets_labels__assets_parent'] }}'
+      '{{ var('labels')['balance_sheet']['current_assets_total'] }}'
     )
 ),
 
@@ -36,7 +36,7 @@ cash_short_term_investments_labels__assets AS(
     latest
   WHERE
     label IN(
-      {%- for label in var('int_balance_sheet_decomposition_assets')['cash_short_term_investments_labels__assets'] %}
+      {%- for label in var('labels')['balance_sheet']['cash_short_term_investments'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
     )
@@ -48,7 +48,7 @@ cash_short_term_investments_labels__assets AS(
 ),
 
 receivables_labels__assets AS(
-  {{ label_bucket('latest', var('int_balance_sheet_decomposition_assets')['receivables_labels__assets'], 'Receivables', mode='priority') }}
+  {{ label_bucket('latest', var('labels')['balance_sheet']['receivables'], 'Receivables', mode='priority') }}
 ),
 
 other_current_assets_labels__assets AS(
@@ -64,7 +64,7 @@ other_current_assets_labels__assets AS(
     latest
   WHERE
     label IN(
-      {%- for label in var('int_balance_sheet_decomposition_assets')['other_current_assets_labels__assets'] %}
+      {%- for label in var('labels')['balance_sheet']['other_current_assets'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
     )
@@ -123,7 +123,7 @@ ppe_labels__assets AS(
     latest
   WHERE
     label IN(
-      '{{ var('int_balance_sheet_decomposition_assets')['ppe_labels__assets'] }}'
+      '{{ var('labels')['balance_sheet']['ppe'] }}'
     )
 ),
 
@@ -140,7 +140,7 @@ intangibles_labels__assets AS(
     latest
   WHERE
     label IN(
-      {%- for label in var('int_balance_sheet_decomposition_assets')['intangibles_labels__assets'] %}
+      {%- for label in var('labels')['balance_sheet']['intangibles'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
     )
@@ -164,7 +164,7 @@ other_non_current_assets_labels__assets AS(
     latest
   WHERE
     label IN(
-      '{{ var('int_balance_sheet_decomposition_assets')['other_non_current_assets_labels__assets'] }}'
+      '{{ var('labels')['balance_sheet']['other_non_current_assets'] }}'
     )
 ),
 
@@ -182,7 +182,7 @@ total_current_liabilities_labels__liabilities_parent AS(
     latest
   WHERE
     label IN(
-      '{{ var('int_balance_sheet_decomposition_liabilities')['total_current_liabilities_labels__liabilities_parent'] }}'
+      '{{ var('labels')['balance_sheet']['current_liabilities_total'] }}'
     )
 ),
 
@@ -199,7 +199,7 @@ accounts_payable_labels__liabilities AS(
     latest
   WHERE
     label IN(
-      '{{ var('int_balance_sheet_decomposition_liabilities')['accounts_payable_labels__liabilities'] }}'
+      '{{ var('labels')['balance_sheet']['accounts_payable'] }}'
     )
 ),
 
@@ -216,12 +216,12 @@ accrued_liabilities_labels__liabilities AS(
     latest
   WHERE
     label IN(
-      '{{ var('int_balance_sheet_decomposition_liabilities')['accrued_liabilities_labels__liabilities'] }}'
+      '{{ var('labels')['balance_sheet']['accrued_liabilities'] }}'
     )
 ),
 
 other_current_liabilities_labels__liabilities AS(
-  {{ label_bucket('latest', var('int_balance_sheet_decomposition_liabilities')['other_current_liabilities_labels__liabilities'], 'Other Current Liabilities', mode='hybrid') }}
+  {{ label_bucket('latest', [var('labels')['balance_sheet']['short_term_debt'], [var('labels')['balance_sheet']['operating_lease_current']], var('labels')['balance_sheet']['dividends_payable']], 'Other Current Liabilities', mode='hybrid') }}
 ),
 
 -- Non-current liabilities -----------------------------------------------------------------------------------------
@@ -260,7 +260,7 @@ total_non_current_liabilities_labels__liabilities_parent AS(
 ),
 
 long_term_debt_labels__liabilities AS(
-  {{ label_bucket('latest', var('int_balance_sheet_decomposition_liabilities')['long_term_debt_labels__liabilities'], 'Long Term Debt', mode='priority') }}
+  {{ label_bucket('latest', var('labels')['balance_sheet']['long_term_debt'], 'Long Term Debt', mode='priority') }}
 ),
 
 long_term_operating_lease_liabilities_labels__liabilities AS(
@@ -276,7 +276,7 @@ long_term_operating_lease_liabilities_labels__liabilities AS(
     latest
   WHERE
     label IN(
-      '{{ var('int_balance_sheet_decomposition_liabilities')['long_term_operating_lease_liabilities_labels__liabilities'] }}'
+      '{{ var('labels')['balance_sheet']['long_term_operating_lease'] }}'
     )
 ),
 
@@ -293,12 +293,12 @@ other_long_term_liabilities_labels__liabilities AS(
     latest
   WHERE
     label IN(
-      '{{ var('int_balance_sheet_decomposition_liabilities')['other_long_term_liabilities_labels__liabilities'] }}'
+      '{{ var('labels')['balance_sheet']['other_long_term_liabilities'] }}'
     )
 ),
 
 deferred_tax_liabilities_labels__liabilities AS(
-  {{ label_bucket('latest', var('int_balance_sheet_decomposition_liabilities')['deferred_tax_liabilities_labels__liabilities'], 'Deferred Tax Liabilities', mode='priority') }}
+  {{ label_bucket('latest', var('labels')['balance_sheet']['deferred_tax_liabilities'], 'Deferred Tax Liabilities', mode='priority') }}
 ),
 
 combined AS(
