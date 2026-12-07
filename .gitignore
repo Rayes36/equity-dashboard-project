@@ -16,4 +16,5 @@ logs/
 # files
 *.parquet
 *.csv
+!scripts/tickers.csv
 other/
