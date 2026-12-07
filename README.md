@@ -1,6 +1,6 @@
 # 📈 Equity Dashboard Project
 
-> **Explore the data lineage:** [View the full equity dashboard DAG](https://rayes36.github.io/equity-dashboard-project/lineage/DAG_equity_dashboard_full_lineage.html)
+> **Explore the data lineage:** [View the full lineage DAG](https://rayes36.github.io/equity-dashboard-project/lineage/DAG_equity_dashboard_full_lineage.html)
 
 This project builds an equity analytics data pipeline using company filings from the SEC and market data from Yahoo Finance. It extracts the data in Databricks, then uses dbt to shape it into analysis-ready models.
 

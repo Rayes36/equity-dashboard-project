@@ -48,6 +48,7 @@
         html:not(.dark) .text-slate-400{color:#8c8c8c!important}
         html:not(.dark) .bg-slate-900{background-color:#2a2a2a!important}
         html:not(.dark) ::-webkit-scrollbar-thumb{background:#c9c6c0}
+        #transformContainer{will-change:auto!important;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
         .inspector-collapsed{width:0!important;min-width:0!important;border-left-width:0!important;overflow:hidden!important;box-shadow:none!important;transform:translateX(100%)!important}
         body {
             font-family: 'Inter', sans-serif;
@@ -159,7 +160,7 @@
         <main id="viewport" class="flex-1 relative canvas-grid overflow-hidden cursor-grab active:cursor-grabbing">
             
             <!-- Stage Column Headers (Sticky Overlay inside canvas transform or top bar) -->
-            <div id="transformContainer" class="origin-top-left absolute top-0 left-0 will-change-transform">
+            <div id="transformContainer" class="origin-top-left absolute top-0 left-0">
                 <!-- Stage Swimlane Labels -->
                 <div id="swimlaneHeaders" class="flex pointer-events-none select-none"></div>
                 
