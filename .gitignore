@@ -18,3 +18,6 @@ logs/
 *.csv
 !scripts/tickers.csv
 other/
+
+#docs
+!docs/**
