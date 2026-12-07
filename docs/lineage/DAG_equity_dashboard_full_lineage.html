@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equity Dashboard Project — Full Data Lineage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>try{var t=localStorage.getItem('lineageTheme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+    <style>
+        .dark body{background:#171717;color:#dcdcdc}
+        .dark .bg-white,.dark .bg-white\/95,.dark .bg-white\/90{background-color:#242424!important}
+        .dark .bg-slate-50,.dark .bg-slate-50\/60{background-color:#1c1c1c!important}
+        .dark .bg-slate-100{background-color:#2d2d2d!important}
+        .dark .layer-btn.active{background-color:#3f3f3f!important;color:#fff!important}
+        .dark .hover\:bg-slate-100:hover,.dark .hover\:bg-slate-50:hover,.dark .hover\:bg-slate-200\/60:hover{background-color:#2d2d2d!important}
+        .dark .border-slate-200,.dark .border-slate-200\/80,.dark .border-slate-200\/90,.dark .border-slate-100,.dark .border-slate-300{border-color:#3b3b3b!important}
+        .dark .divide-slate-100>:not([hidden])~:not([hidden]){border-color:#2d2d2d!important}
+        .dark .text-slate-900,.dark .text-slate-800{color:#ececec!important}
+        .dark .text-slate-700{color:#dcdcdc!important}
+        .dark .text-slate-600{color:#bcbcbc!important}
+        .dark .text-slate-500{color:#9b9b9b!important}
+        .dark .text-sky-800,.dark .text-sky-700{color:#7dd3fc!important}
+        .dark .text-purple-800,.dark .text-purple-700{color:#d8b4fe!important}
+        .dark .text-indigo-700{color:#a5b4fc!important}
+        .dark .bg-emerald-50{background-color:rgba(16,185,129,.15)!important}
+        .dark .text-emerald-700{color:#6ee7b7!important}
+        .dark .border-emerald-200{border-color:rgba(16,185,129,.4)!important}
+        .dark .bg-indigo-50{background-color:rgba(99,102,241,.2)!important}
+        .dark input,.dark select{color:#dcdcdc}
+        .dark ::-webkit-scrollbar-thumb{background:#3f3f3f}
+        .dark .band-label{filter:none!important}
+        #themeSun{display:none}.dark #themeSun{display:block}.dark #themeMoon{display:none}
+        .dark .bg-slate-900{background-color:#111!important}
+        .dark .canvas-grid{background-color:#171717;background-image:radial-gradient(#2e2e2e 1px,transparent 1px)}
+        html:not(.dark) body{background:#f0efec;color:#2e2e2e}
+        html:not(.dark) .canvas-grid{background-color:#efeeea;background-image:radial-gradient(#d8d5cf 1px,transparent 1px)}
+        html:not(.dark) .bg-white,html:not(.dark) .bg-white\/95,html:not(.dark) .bg-white\/90{background-color:#f9f8f6!important}
+        html:not(.dark) .bg-slate-50,html:not(.dark) .bg-slate-50\/60{background-color:#f3f2ef!important}
+        html:not(.dark) .bg-slate-100,html:not(.dark) .hover\:bg-slate-100:hover,html:not(.dark) .hover\:bg-slate-50:hover{background-color:#e9e7e3!important}
+        html:not(.dark) .border-slate-200,html:not(.dark) .border-slate-200\/80,html:not(.dark) .border-slate-200\/90,html:not(.dark) .border-slate-100,html:not(.dark) .border-slate-300{border-color:#dbd8d2!important}
+        html:not(.dark) .text-slate-900,html:not(.dark) .text-slate-800{color:#2b2b2b!important}
+        html:not(.dark) .text-slate-700{color:#404040!important}
+        html:not(.dark) .text-slate-600{color:#565656!important}
+        html:not(.dark) .text-slate-500{color:#707070!important}
+        html:not(.dark) .text-slate-400{color:#8c8c8c!important}
+        html:not(.dark) .bg-slate-900{background-color:#2a2a2a!important}
+        html:not(.dark) ::-webkit-scrollbar-thumb{background:#c9c6c0}
+        .inspector-collapsed{width:0!important;min-width:0!important;border-left-width:0!important;overflow:hidden!important;box-shadow:none!important;transform:translateX(100%)!important}
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+        code, pre, .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Subtle dot grid background for the DAG canvas */
+        .canvas-grid {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        /* Custom scrollbar for inspector */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .node-card {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease, border-color 0.2s ease;
+        }
+        .node-card:hover {
+            transform: translateY(-2px);
+        }
+        .edge-path {
+            transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 flex flex-col h-screen w-screen">
+
+    <!-- Top Navigation & Controls Header -->
+    <header class="bg-white border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 z-20 shadow-sm">
+        <!-- Brand & Project Info -->
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">Equity Dashboard Project</h1>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Up to date
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 hidden sm:block">End-to-End dbt Lineage • Sources → Staging → Intermediate → Marts</p>
+            </div>
+        </div>
+
+        <!-- Search & Layer Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2 flex-1 max-w-2xl justify-end">
+            <!-- Search Box -->
+            <div class="relative flex-1 min-w-[180px] max-w-xs">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Filter models, sources, columns..." 
+                    class="w-full pl-9 pr-7 py-1.5 text-xs bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all">
+                <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Layer Filter Pills -->
+            <select id="groupFilter" class="text-xs bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:border-indigo-500"><option value="all">All</option><option value="price">Prices</option><option value="financial">Financials (all)</option><option value="balance_sheet_decomposition">&nbsp;&nbsp;Balance sheet decomposition</option><option value="earnings_waterfall">&nbsp;&nbsp;Earnings waterfall</option><option value="efficiency_overview">&nbsp;&nbsp;Efficiency overview</option><option value="financial_overview">&nbsp;&nbsp;Financial overview</option><option value="free_cash_flow_analysis">&nbsp;&nbsp;Free cash flow analysis</option><option value="revenue_expenses_breakdown">&nbsp;&nbsp;Revenue & expenses breakdown</option></select>
+            <div class="hidden md:flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs font-medium" id="layerFilters">
+                <button data-layer="all" class="layer-btn active px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">All</button>
+                <button data-layer="source" class="layer-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Sources</button>
+                <button data-layer="staging" class="layer-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Staging</button>
+                <button data-layer="intermediate" class="layer-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Intermediate</button>
+                <button data-layer="mart" class="layer-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Marts</button>
+                <button data-layer="exposure" class="layer-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Visualization</button>
+            </div>
+
+            <button id="themeBtn" title="Toggle dark mode" class="p-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg border border-slate-200 bg-white transition">
+                <svg id="themeMoon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                <svg id="themeSun" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            </button>
+            <!-- Export / Copy JSON button -->
+            <button id="exportJsonBtn" title="Copy Lineage JSON" class="p-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg border border-slate-200 bg-white transition flex items-center gap-1.5 text-xs font-medium">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+                <span class="hidden lg:inline">Copy DAG</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area: Interactive DAG Canvas + Right Inspector Drawer -->
+    <div class="flex-1 flex relative overflow-hidden">
+        
+        <!-- Interactive Pan/Zoom DAG Viewport -->
+        <main id="viewport" class="flex-1 relative canvas-grid overflow-hidden cursor-grab active:cursor-grabbing">
+            
+            <!-- Stage Column Headers (Sticky Overlay inside canvas transform or top bar) -->
+            <div id="transformContainer" class="origin-top-left absolute top-0 left-0 will-change-transform">
+                <!-- Stage Swimlane Labels -->
+                <div id="swimlaneHeaders" class="flex pointer-events-none select-none"></div>
+                
+                <!-- SVG Layer for Bezier Edges -->
+                <svg id="edgesSvg" class="absolute top-0 left-0 pointer-events-none overflow-visible">
+                    <defs>
+                        <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
+                        </marker>
+                        <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4f46e5" />
+                        </marker>
+                        <marker id="arrow-upstream" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0ea5e9" />
+                        </marker>
+                        <marker id="arrow-downstream" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8b5cf6" />
+                        </marker>
+                    </defs>
+                    <g id="edgesGroup"></g>
+                </svg>
+
+                <!-- HTML Nodes Container -->
+                <div id="nodesContainer" class="relative"></div>
+            </div>
+
+            <!-- Floating Legend & Stats Pill (Bottom Left) -->
+            <div class="absolute bottom-4 left-4 z-10 bg-white/95 backdrop-blur border border-slate-200 rounded-xl shadow-md px-3.5 py-2.5 flex flex-wrap items-center gap-4 text-xs">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>
+                    <span class="font-medium text-slate-700" id="legend-source">Sources</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span>
+                    <span class="font-medium text-slate-700" id="legend-staging">Staging</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span>
+                    <span class="font-medium text-slate-700" id="legend-intermediate">Intermediate</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-purple-600"></span>
+                    <span class="font-medium text-slate-700" id="legend-mart">Marts</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>
+                    <span class="font-medium text-slate-700" id="legend-exposure">Exposure</span>
+                </div>
+                <div class="h-3.5 w-[1px] bg-slate-200 hidden sm:block"></div>
+                <span id="legend-total" class="text-slate-500 hidden sm:inline"></span>
+            </div>
+
+            <!-- Floating Zoom & Fit Controls (Bottom Right of Canvas) -->
+            <div class="absolute bottom-4 right-4 z-10 flex items-center gap-1.5 bg-white/95 backdrop-blur border border-slate-200 rounded-xl shadow-md p-1">
+                <button id="zoomOutBtn" title="Zoom Out" class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                </button>
+                <span id="zoomLevelDisplay" class="text-xs font-mono font-medium text-slate-600 w-12 text-center">100%</span>
+                <button id="zoomInBtn" title="Zoom In" class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                </button>
+                <div class="h-4 w-[1px] bg-slate-200 mx-0.5"></div>
+                <button id="fitViewBtn" title="Fit Entire Lineage to Screen" class="px-2.5 py-1.5 hover:bg-slate-100 rounded-lg text-xs font-medium text-slate-700 transition flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                    Fit
+                </button>
+                <button id="resetSelectionBtn" title="Clear Selection" class="hidden px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-medium transition">
+                    Clear Focus
+                </button>
+            </div>
+
+            <button id="inspectorTab" title="Show / hide inspector" class="absolute right-0 top-24 z-10 hidden sm:flex items-center gap-1 pl-2 pr-1.5 py-3 bg-white/95 border border-r-0 border-slate-200 rounded-l-xl shadow-md text-slate-600 hover:text-indigo-600 transition">
+                <svg id="tabChevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+            <!-- Toast Notification -->
+            <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+                Copied lineage JSON to clipboard!
+            </div>
+        </main>
+
+        <!-- Right Sidebar: Node Details & Lineage Inspector -->
+        <aside id="inspectorPanel" class="w-full sm:w-96 bg-white border-l border-slate-200 flex flex-col z-20 shadow-xl transition-transform duration-200 translate-x-full sm:translate-x-0 fixed sm:static inset-y-0 right-0">
+            <!-- Empty State when no node selected -->
+            <div id="inspectorEmpty" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-slate-800 text-sm">Inspect Any Model or Source</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                    Click any node in the DAG to highlight its full upstream &amp; downstream lineage path, inspect column schemas, and view transformation logic.
+                </p>
+                <div class="mt-6 w-full bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 text-left">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Pipeline Summary</div>
+                    <ul class="space-y-2 text-xs text-slate-600">
+                        <li class="flex justify-between"><span>Total Active Nodes:</span> <strong id="sumNodes" class="text-slate-900">0</strong></li>
+                        <li class="flex justify-between"><span>Lineage Edges:</span> <strong id="sumEdges" class="text-slate-900">0</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Active Node Details -->
+            <div id="inspectorContent" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+                <!-- Inspector Header -->
+                <div class="p-4 border-b border-slate-200 flex items-start justify-between gap-2 bg-slate-50/60">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="inspBadge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">MODEL</span>
+                            <span id="inspMaterialization" class="text-[11px] font-mono text-slate-500">table</span>
+                        </div>
+                        <h2 id="inspTitle" class="font-mono font-bold text-sm text-slate-900 truncate" title="">model_name</h2>
+                        <p id="inspPath" class="text-[11px] font-mono text-slate-400 truncate mt-0.5">models/marts/...</p>
+                    </div>
+                    <button id="closeInspectorBtn" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-lg transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Scrollable Inspector Body -->
+                <div class="flex-1 overflow-y-auto p-4 space-y-5">
+                    <!-- Description -->
+                    <div>
+                        <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Description</h4>
+                        <p id="inspDesc" class="text-xs text-slate-700 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Upstream & Downstream Dependencies -->
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-700 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg>
+                                    Direct Upstream (<span id="inspUpCount">0</span>)
+                                </span>
+                            </div>
+                            <div id="inspUpstreamList" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-purple-700 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                                    Direct Downstream (<span id="inspDownCount">0</span>)
+                                </span>
+                            </div>
+                            <div id="inspDownstreamList" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Columns Schema -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Output Columns</h4>
+                            <span id="inspColCount" class="text-[11px] font-mono text-slate-400">0 cols</span>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100" id="inspColumnsList">
+                        </div>
+                    </div>
+
+                    <!-- Compiled SQL / Logic Snippet -->
+                    <div>
+                        <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Transformation Logic (SQL)</h4>
+                        <pre class="bg-slate-900 text-slate-100 rounded-xl p-3 text-[11px] overflow-x-auto leading-relaxed"><code id="inspSql"></code></pre>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        /**
+         * Equity Dashboard Project — Complete Test-Free dbt Lineage Data
+         * Excludes all dbt schema tests, singular tests, generic tests (unique, not_null, accepted_values, relationships),
+         * and unit test nodes so only true data flow nodes and edges are represented.
+         */
+        const STAGES = [
+            { id: 'source',       label: '1. Raw Sources',       x: 60,   color: 'emerald' },
+            { id: 'staging',      label: '2. Staging Models',    x: 380,  color: 'sky' },
+            { id: 'intermediate', label: '3. Intermediate',      x: 700,  color: 'indigo' },
+            { id: 'mart',         label: '4. Analytics Marts',   x: 1020, color: 'purple' },
+            { id: 'exposure',     label: '5. Visualization',       x: 1340, color: 'amber' }
+        ];
+
+        const NODES = [{"id": "source.analytics.price.raw_dim_security", "name": "raw_dim_security", "shortName": "raw_dim_security", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_yfinance", "path": "models/sources.yml", "y": 108, "description": "Security details (name, exchange, sector, industry) from yfinance.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "company_name", "type": "STRING", "desc": "Short company name."}, {"name": "exchange", "type": "STRING", "desc": "Listing exchange."}, {"name": "type", "type": "STRING", "desc": "Security type."}, {"name": "sector", "type": "STRING", "desc": "Business sector."}, {"name": "industry", "type": "STRING", "desc": "Industry."}, {"name": "market", "type": "STRING", "desc": "Market."}, {"name": "currency", "type": "STRING", "desc": "Quote currency."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Security details (name, exchange, sector, industry) from yfinance.", "domain": "price", "topic": "", "topics": []}, {"id": "source.analytics.price.raw_dim_date", "name": "raw_dim_date", "shortName": "raw_dim_date", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_yfinance", "path": "models/sources.yml", "y": 204, "description": "Calendar table, 11 years, generated by the extract notebook.", "columns": [{"name": "date", "type": "DATE", "desc": "Trading date."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "month", "type": "DOUBLE", "desc": "Calendar month."}, {"name": "week_start", "type": "DATE", "desc": "Monday of the week."}], "sql": "-- Calendar table, 11 years, generated by the extract notebook.", "domain": "price", "topic": "", "topics": []}, {"id": "source.analytics.price.raw_fact_price_daily", "name": "raw_fact_price_daily", "shortName": "raw_fact_price_daily", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_yfinance", "path": "models/sources.yml", "y": 300, "description": "Daily OHLCV, dividends and splits, 11 years of history.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "date", "type": "DATE", "desc": "Trading date."}, {"name": "open", "type": "DOUBLE", "desc": "Open price."}, {"name": "high", "type": "DOUBLE", "desc": "Day high."}, {"name": "low", "type": "DOUBLE", "desc": "Day low."}, {"name": "close", "type": "DOUBLE", "desc": "Closing price (split-adjusted)."}, {"name": "adj_close", "type": "DOUBLE", "desc": "Close adjusted for splits and dividends."}, {"name": "volume", "type": "BIGINT", "desc": "Shares traded."}, {"name": "dividends", "type": "DOUBLE", "desc": "Dividend per share."}, {"name": "stock_splits", "type": "DOUBLE", "desc": "Split ratio."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Daily OHLCV, dividends and splits, 11 years of history.", "domain": "price", "topic": "", "topics": []}, {"id": "source.analytics.price.raw_fact_security_snapshot", "name": "raw_fact_security_snapshot", "shortName": "raw_fact_security_snapshot", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_yfinance", "path": "models/sources.yml", "y": 396, "description": "Valuation and trading metrics snapshot per extract run.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "snapshot_date", "type": "DATE", "desc": "Date snapshot was taken."}, {"name": "market_cap", "type": "BIGINT", "desc": "Total market value."}, {"name": "dividend_yield", "type": "DOUBLE", "desc": "Annual dividend as % of price."}, {"name": "volume", "type": "BIGINT", "desc": "Shares traded."}, {"name": "avg_volume", "type": "BIGINT", "desc": "Average daily volume (Yahoo)."}, {"name": "beta", "type": "DOUBLE", "desc": "Beta vs market."}, {"name": "pe", "type": "DOUBLE", "desc": "Trailing P/E."}, {"name": "forward_pe", "type": "DOUBLE", "desc": "Forward P/E."}, {"name": "eps", "type": "DOUBLE", "desc": "Trailing EPS."}, {"name": "forward_eps", "type": "DOUBLE", "desc": "Forecast EPS."}, {"name": "peg_ratio", "type": "DOUBLE", "desc": "P/E over expected growth."}, {"name": "shares_outstanding", "type": "BIGINT", "desc": "Shares outstanding."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Valuation and trading metrics snapshot per extract run.", "domain": "price", "topic": "", "topics": []}, {"id": "source.analytics.price.raw_fact_price_targets", "name": "raw_fact_price_targets", "shortName": "raw_fact_price_targets", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_yfinance", "path": "models/sources.yml", "y": 492, "description": "Analyst price targets and rating consensus.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "snapshot_date", "type": "DATE", "desc": "Date snapshot was taken."}, {"name": "current_price", "type": "DOUBLE", "desc": "Price when targets pulled."}, {"name": "target_high", "type": "DOUBLE", "desc": "Highest analyst target."}, {"name": "target_low", "type": "DOUBLE", "desc": "Lowest analyst target."}, {"name": "target_mean", "type": "DOUBLE", "desc": "Mean analyst target."}, {"name": "target_median", "type": "DOUBLE", "desc": "Median analyst target."}, {"name": "analyst_rating_mean", "type": "DOUBLE", "desc": "Mean rating 1 (strong buy) to 5 (sell)."}, {"name": "analyst_count", "type": "BIGINT", "desc": "Analysts behind targets."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Analyst price targets and rating consensus.", "domain": "price", "topic": "", "topics": []}, {"id": "source.analytics.financial.raw_income_statements_quarterly", "name": "raw_income_statements_quarterly", "shortName": "raw_income_statements_quarterly", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_edgar", "path": "models/sources.yml", "y": 774, "description": "Quarterly income statement lines (long format). From SEC EDGAR via edgartools.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_abstract", "type": "BOOLEAN", "desc": "Abstract (no-value) row."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "confidence", "type": "STRING", "desc": "edgartools mapping confidence."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Quarterly income statement lines (long format). From SEC EDGAR via edgartools.", "domain": "financial", "topic": "shared", "topics": ["earnings_waterfall", "efficiency_overview", "financial_overview", "free_cash_flow_analysis", "revenue_expenses_breakdown"]}, {"id": "source.analytics.financial.raw_income_statements_yearly", "name": "raw_income_statements_yearly", "shortName": "raw_income_statements_yearly", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_edgar", "path": "models/sources.yml", "y": 870, "description": "Annual income statement lines. From SEC EDGAR via edgartools.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_abstract", "type": "BOOLEAN", "desc": "Abstract (no-value) row."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "confidence", "type": "STRING", "desc": "edgartools mapping confidence."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Annual income statement lines. From SEC EDGAR via edgartools.", "domain": "financial", "topic": "shared", "topics": ["earnings_waterfall", "efficiency_overview", "financial_overview", "free_cash_flow_analysis", "revenue_expenses_breakdown"]}, {"id": "source.analytics.financial.raw_cash_flows_quarterly", "name": "raw_cash_flows_quarterly", "shortName": "raw_cash_flows_quarterly", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_edgar", "path": "models/sources.yml", "y": 966, "description": "Quarterly cash flow lines. From SEC EDGAR via edgartools.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_abstract", "type": "BOOLEAN", "desc": "Abstract (no-value) row."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "confidence", "type": "STRING", "desc": "edgartools mapping confidence."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Quarterly cash flow lines. From SEC EDGAR via edgartools.", "domain": "financial", "topic": "shared", "topics": ["efficiency_overview", "financial_overview", "free_cash_flow_analysis"]}, {"id": "source.analytics.financial.raw_cash_flows_yearly", "name": "raw_cash_flows_yearly", "shortName": "raw_cash_flows_yearly", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_edgar", "path": "models/sources.yml", "y": 1062, "description": "Annual cash flow lines. From SEC EDGAR via edgartools.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_abstract", "type": "BOOLEAN", "desc": "Abstract (no-value) row."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "confidence", "type": "STRING", "desc": "edgartools mapping confidence."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Annual cash flow lines. From SEC EDGAR via edgartools.", "domain": "financial", "topic": "shared", "topics": ["financial_overview"]}, {"id": "source.analytics.financial.raw_balance_sheets_quarterly", "name": "raw_balance_sheets_quarterly", "shortName": "raw_balance_sheets_quarterly", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_edgar", "path": "models/sources.yml", "y": 1158, "description": "Quarterly balance sheet lines (Q1-Q3 only). From SEC EDGAR via edgartools.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_abstract", "type": "BOOLEAN", "desc": "Abstract (no-value) row."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "confidence", "type": "STRING", "desc": "edgartools mapping confidence."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Quarterly balance sheet lines (Q1-Q3 only). From SEC EDGAR via edgartools.", "domain": "financial", "topic": "shared", "topics": ["balance_sheet_decomposition", "efficiency_overview"]}, {"id": "source.analytics.financial.raw_balance_sheets_yearly", "name": "raw_balance_sheets_yearly", "shortName": "raw_balance_sheets_yearly", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_edgar", "path": "models/sources.yml", "y": 1254, "description": "Annual balance sheet lines; stand in for Q4. From SEC EDGAR via edgartools.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_abstract", "type": "BOOLEAN", "desc": "Abstract (no-value) row."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "confidence", "type": "STRING", "desc": "edgartools mapping confidence."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Annual balance sheet lines; stand in for Q4. From SEC EDGAR via edgartools.", "domain": "financial", "topic": "shared", "topics": ["balance_sheet_decomposition", "efficiency_overview"]}, {"id": "source.analytics.financial.raw_supplemental_facts", "name": "raw_supplemental_facts", "shortName": "raw_supplemental_facts", "layer": "source", "materialization": "source table \u00b7 raw.equity_dashboard_edgar", "path": "models/sources.yml", "y": 1350, "description": "Universal concepts pulled straight from SEC company facts, bypassing the statement renderer.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "fact_kind", "type": "STRING", "desc": "instant or duration."}, {"name": "start", "type": "STRING", "desc": "Period start."}, {"name": "end", "type": "STRING", "desc": "Period end."}, {"name": "fy", "type": "INT", "desc": "Fiscal year."}, {"name": "fp", "type": "STRING", "desc": "Fiscal period."}, {"name": "form", "type": "STRING", "desc": "SEC form type."}, {"name": "filed", "type": "STRING", "desc": "Filing date."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "source", "type": "STRING", "desc": "Fact source."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- Universal concepts pulled straight from SEC company facts, bypassing the statement renderer.", "domain": "financial", "topic": "shared", "topics": ["balance_sheet_decomposition", "earnings_waterfall", "efficiency_overview", "financial_overview", "free_cash_flow_analysis", "revenue_expenses_breakdown"]}, {"id": "model.analytics.stg_price__security_info", "name": "stg_price__security_info", "shortName": "stg_price__security_info", "layer": "staging", "materialization": "view", "path": "models/staging/price/stg_price__security_info.sql", "y": 108, "description": "One row per ticker with company details; names trimmed.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "company_name", "type": "STRING", "desc": "Short company name."}, {"name": "exchange", "type": "STRING", "desc": "Listing exchange."}, {"name": "type", "type": "STRING", "desc": "Security type."}, {"name": "sector", "type": "STRING", "desc": "Business sector."}, {"name": "industry", "type": "STRING", "desc": "Industry."}, {"name": "market", "type": "STRING", "desc": "Market."}, {"name": "currency", "type": "STRING", "desc": "Quote currency."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- stg_price__security_info\n-- materialized: view\n-- depends on:\n--   raw_dim_security\n-- see models/staging/price/stg_price__security_info.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.stg_price__date", "name": "stg_price__date", "shortName": "stg_price__date", "layer": "staging", "materialization": "view", "path": "models/staging/price/stg_price__date.sql", "y": 204, "description": "Calendar table, one row per date.", "columns": [{"name": "date", "type": "DATE", "desc": "Trading date."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "month", "type": "DOUBLE", "desc": "Calendar month."}, {"name": "week_start", "type": "DATE", "desc": "Monday of the week."}], "sql": "-- stg_price__date\n-- materialized: view\n-- depends on:\n--   raw_dim_date\n-- see models/staging/price/stg_price__date.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.stg_price__price_daily", "name": "stg_price__price_daily", "shortName": "stg_price__price_daily", "layer": "staging", "materialization": "view", "path": "models/staging/price/stg_price__price_daily.sql", "y": 300, "description": "Daily prices per ticker; drops null closes from the last 3 days.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "date", "type": "DATE", "desc": "Trading date."}, {"name": "open", "type": "DOUBLE", "desc": "Open price."}, {"name": "high", "type": "DOUBLE", "desc": "Day high."}, {"name": "low", "type": "DOUBLE", "desc": "Day low."}, {"name": "close", "type": "DOUBLE", "desc": "Closing price (split-adjusted)."}, {"name": "adj_close", "type": "DOUBLE", "desc": "Close adjusted for splits and dividends."}, {"name": "volume", "type": "BIGINT", "desc": "Shares traded."}, {"name": "dividends", "type": "DOUBLE", "desc": "Dividend per share."}, {"name": "stock_splits", "type": "DOUBLE", "desc": "Split ratio."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- stg_price__price_daily\n-- materialized: view\n-- depends on:\n--   raw_fact_price_daily\n-- see models/staging/price/stg_price__price_daily.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.stg_price__security_snapshot", "name": "stg_price__security_snapshot", "shortName": "stg_price__security_snapshot", "layer": "staging", "materialization": "view", "path": "models/staging/price/stg_price__security_snapshot.sql", "y": 396, "description": "Valuation and trading metrics per ticker, cast to BIGINT where needed.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "snapshot_date", "type": "DATE", "desc": "Date snapshot was taken."}, {"name": "market_cap", "type": "BIGINT", "desc": "Total market value."}, {"name": "dividend_yield", "type": "DOUBLE", "desc": "Annual dividend as % of price."}, {"name": "volume", "type": "BIGINT", "desc": "Shares traded."}, {"name": "avg_volume", "type": "BIGINT", "desc": "Average daily volume (Yahoo)."}, {"name": "beta", "type": "DOUBLE", "desc": "Beta vs market."}, {"name": "pe", "type": "DOUBLE", "desc": "Trailing P/E."}, {"name": "forward_pe", "type": "DOUBLE", "desc": "Forward P/E."}, {"name": "eps", "type": "DOUBLE", "desc": "Trailing EPS."}, {"name": "forward_eps", "type": "DOUBLE", "desc": "Forecast EPS."}, {"name": "peg_ratio", "type": "DOUBLE", "desc": "P/E over expected growth."}, {"name": "shares_outstanding", "type": "BIGINT", "desc": "Shares outstanding."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- stg_price__security_snapshot\n-- materialized: view\n-- depends on:\n--   raw_fact_security_snapshot\n-- see models/staging/price/stg_price__security_snapshot.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.stg_price__price_targets", "name": "stg_price__price_targets", "shortName": "stg_price__price_targets", "layer": "staging", "materialization": "view", "path": "models/staging/price/stg_price__price_targets.sql", "y": 492, "description": "Analyst targets and consensus rating per ticker.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "snapshot_date", "type": "DATE", "desc": "Date snapshot was taken."}, {"name": "current_price", "type": "DOUBLE", "desc": "Price when targets pulled."}, {"name": "target_high", "type": "DOUBLE", "desc": "Highest analyst target."}, {"name": "target_low", "type": "DOUBLE", "desc": "Lowest analyst target."}, {"name": "target_mean", "type": "DOUBLE", "desc": "Mean analyst target."}, {"name": "target_median", "type": "DOUBLE", "desc": "Median analyst target."}, {"name": "analyst_rating_mean", "type": "DOUBLE", "desc": "Mean rating 1 (strong buy) to 5 (sell)."}, {"name": "analyst_rating", "type": "STRING", "desc": "Consensus rating label."}, {"name": "analyst_count", "type": "BIGINT", "desc": "Analysts behind targets."}, {"name": "ingested_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded this row."}], "sql": "-- stg_price__price_targets\n-- materialized: view\n-- depends on:\n--   raw_fact_price_targets\n-- see models/staging/price/stg_price__price_targets.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.stg_financial__income_statements_quarterly", "name": "stg_financial__income_statements_quarterly", "shortName": "stg_financial__income_statements_quarterly", "layer": "staging", "materialization": "view", "path": "models/staging/financial/stg_financial__income_statements_quarterly.sql", "y": 774, "description": "Quarterly income statement, with supplemental-fact rows mapped to fiscal periods.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- stg_financial__income_statements_quarterly\n-- materialized: view\n-- depends on:\n--   raw_income_statements_quarterly\n--   raw_income_statements_yearly\n--   raw_supplemental_facts\n-- see models/staging/financial/stg_financial__income_statements_quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "shared", "topics": ["earnings_waterfall", "efficiency_overview", "financial_overview", "free_cash_flow_analysis", "revenue_expenses_breakdown"]}, {"id": "model.analytics.stg_financial__income_statements_yearly", "name": "stg_financial__income_statements_yearly", "shortName": "stg_financial__income_statements_yearly", "layer": "staging", "materialization": "view", "path": "models/staging/financial/stg_financial__income_statements_yearly.sql", "y": 870, "description": "Annual income statement values per ticker.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- stg_financial__income_statements_yearly\n-- materialized: view\n-- depends on:\n--   raw_income_statements_yearly\n-- see models/staging/financial/stg_financial__income_statements_yearly.sql in the repo for the full SQL", "domain": "financial", "topic": "shared", "topics": ["financial_overview"]}, {"id": "model.analytics.stg_financial__cash_flows_quarterly", "name": "stg_financial__cash_flows_quarterly", "shortName": "stg_financial__cash_flows_quarterly", "layer": "staging", "materialization": "view", "path": "models/staging/financial/stg_financial__cash_flows_quarterly.sql", "y": 966, "description": "Quarterly cash flow; capex de-cumulated from YTD supplemental facts.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- stg_financial__cash_flows_quarterly\n-- materialized: view\n-- depends on:\n--   raw_cash_flows_quarterly\n--   raw_supplemental_facts\n-- see models/staging/financial/stg_financial__cash_flows_quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "shared", "topics": ["efficiency_overview", "financial_overview", "free_cash_flow_analysis"]}, {"id": "model.analytics.stg_financial__cash_flows_yearly", "name": "stg_financial__cash_flows_yearly", "shortName": "stg_financial__cash_flows_yearly", "layer": "staging", "materialization": "view", "path": "models/staging/financial/stg_financial__cash_flows_yearly.sql", "y": 1062, "description": "Annual cash flow values per ticker.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- stg_financial__cash_flows_yearly\n-- materialized: view\n-- depends on:\n--   raw_cash_flows_yearly\n-- see models/staging/financial/stg_financial__cash_flows_yearly.sql in the repo for the full SQL", "domain": "financial", "topic": "shared", "topics": ["financial_overview"]}, {"id": "model.analytics.stg_financial__balance_sheets_quarterly", "name": "stg_financial__balance_sheets_quarterly", "shortName": "stg_financial__balance_sheets_quarterly", "layer": "staging", "materialization": "view", "path": "models/staging/financial/stg_financial__balance_sheets_quarterly.sql", "y": 1158, "description": "Quarterly balance sheet (Q1-Q3), plus supplemental facts.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- stg_financial__balance_sheets_quarterly\n-- materialized: view\n-- depends on:\n--   raw_balance_sheets_quarterly\n--   raw_balance_sheets_yearly\n--   raw_supplemental_facts\n-- see models/staging/financial/stg_financial__balance_sheets_quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "shared", "topics": ["balance_sheet_decomposition", "efficiency_overview"]}, {"id": "model.analytics.stg_financial__balance_sheets_yearly", "name": "stg_financial__balance_sheets_yearly", "shortName": "stg_financial__balance_sheets_yearly", "layer": "staging", "materialization": "view", "path": "models/staging/financial/stg_financial__balance_sheets_yearly.sql", "y": 1254, "description": "Annual balance sheet at fiscal year end; used as Q4.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "concept", "type": "STRING", "desc": "XBRL concept name."}, {"name": "depth", "type": "BIGINT", "desc": "Nesting level in the statement."}, {"name": "is_total", "type": "BOOLEAN", "desc": "True for total/subtotal rows."}, {"name": "section", "type": "STRING", "desc": "Main, Additional or Supplement."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- stg_financial__balance_sheets_yearly\n-- materialized: view\n-- depends on:\n--   raw_balance_sheets_yearly\n-- see models/staging/financial/stg_financial__balance_sheets_yearly.sql in the repo for the full SQL", "domain": "financial", "topic": "shared", "topics": ["balance_sheet_decomposition", "efficiency_overview"]}, {"id": "model.analytics.int_price__rolling_indicators", "name": "int_price__rolling_indicators", "shortName": "int_price__rolling_indicators", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/price/int_price__rolling_indicators.sql", "y": 108, "description": "SQL window indicators: daily change, SMAs, volume average, 52-week range.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "date", "type": "DATE", "desc": "Trading date."}, {"name": "close", "type": "DOUBLE", "desc": "Closing price (split-adjusted)."}, {"name": "adj_close", "type": "DOUBLE", "desc": "Close adjusted for splits and dividends."}, {"name": "volume", "type": "BIGINT", "desc": "Shares traded."}, {"name": "daily_change_pct", "type": "DOUBLE", "desc": "% change vs previous close."}, {"name": "sma_50", "type": "DOUBLE", "desc": "50-day SMA of close."}, {"name": "sma_100", "type": "DOUBLE", "desc": "100-day SMA."}, {"name": "sma_200", "type": "DOUBLE", "desc": "200-day SMA."}, {"name": "pct_from_sma_200", "type": "DOUBLE", "desc": "% distance of close from 200-day SMA."}, {"name": "above_sma_200", "type": "BOOLEAN", "desc": "Close at/above 200-day SMA."}, {"name": "avg_vol_50", "type": "DOUBLE", "desc": "50-day average volume."}, {"name": "rel_vol", "type": "DOUBLE", "desc": "Volume / 50-day average volume."}, {"name": "high_52w", "type": "DOUBLE", "desc": "Highest close, 252 trading days."}, {"name": "low_52w", "type": "DOUBLE", "desc": "Lowest close, 252 trading days."}, {"name": "range_position_52w", "type": "DOUBLE", "desc": "Position in 52w range (0-1)."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_price__rolling_indicators\n-- materialized: view\n-- depends on:\n--   stg_price__price_daily\n-- see models/intermediate/price/int_price__rolling_indicators.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.int_price__technical_indicators_daily", "name": "int_price__technical_indicators_daily", "shortName": "int_price__technical_indicators_daily", "layer": "intermediate", "materialization": "table (python)", "path": "models/intermediate/price/int_price__technical_indicators_daily.py", "y": 204, "description": "Adds EMA, RSI and MACD in pandas; trimmed to the last 10 years.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "date", "type": "DATE", "desc": "Trading date."}, {"name": "close", "type": "DOUBLE", "desc": "Closing price (split-adjusted)."}, {"name": "adj_close", "type": "DOUBLE", "desc": "Close adjusted for splits and dividends."}, {"name": "volume", "type": "BIGINT", "desc": "Shares traded."}, {"name": "daily_change_pct", "type": "DOUBLE", "desc": "% change vs previous close."}, {"name": "sma_50", "type": "DOUBLE", "desc": "50-day SMA of close."}, {"name": "sma_100", "type": "DOUBLE", "desc": "100-day SMA."}, {"name": "sma_200", "type": "DOUBLE", "desc": "200-day SMA."}, {"name": "pct_from_sma_200", "type": "DOUBLE", "desc": "% distance of close from 200-day SMA."}, {"name": "above_sma_200", "type": "BOOLEAN", "desc": "Close at/above 200-day SMA."}, {"name": "avg_vol_50", "type": "DOUBLE", "desc": "50-day average volume."}, {"name": "rel_vol", "type": "DOUBLE", "desc": "Volume / 50-day average volume."}, {"name": "high_52w", "type": "DOUBLE", "desc": "Highest close, 252 trading days."}, {"name": "low_52w", "type": "DOUBLE", "desc": "Lowest close, 252 trading days."}, {"name": "range_position_52w", "type": "DOUBLE", "desc": "Position in 52w range (0-1)."}, {"name": "ema_50", "type": "DOUBLE", "desc": "50-day EMA."}, {"name": "ema_100", "type": "DOUBLE", "desc": "100-day EMA."}, {"name": "ema_200", "type": "DOUBLE", "desc": "200-day EMA."}, {"name": "rsi_14", "type": "DOUBLE", "desc": "14-day RSI (0-100)."}, {"name": "macd", "type": "DOUBLE", "desc": "MACD line (EMA12 - EMA26)."}, {"name": "macd_signal", "type": "DOUBLE", "desc": "9-day EMA of MACD."}, {"name": "macd_hist", "type": "DOUBLE", "desc": "MACD minus signal."}], "sql": "-- int_price__technical_indicators_daily\n-- materialized: table (python)\n-- depends on:\n--   int_price__rolling_indicators\n-- see models/intermediate/price/int_price__technical_indicators_daily.py in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.int_price__extract_latest_technical_indicator", "name": "int_price__extract_latest_technical_indicator", "shortName": "int_price__extract_latest_technical_indicator", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/price/int_price__extract_latest_technical_indicator.sql", "y": 300, "description": "Newest trading day per ticker with previous close and change.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "date", "type": "DATE", "desc": "Trading date."}, {"name": "close", "type": "DOUBLE", "desc": "Closing price (split-adjusted)."}, {"name": "prev_close", "type": "DOUBLE", "desc": "Previous trading day close."}, {"name": "change", "type": "DOUBLE", "desc": "Dollar change vs previous close."}, {"name": "change_pct", "type": "DOUBLE", "desc": "% change vs previous close."}, {"name": "high_52w", "type": "DOUBLE", "desc": "Highest close, 252 trading days."}, {"name": "low_52w", "type": "DOUBLE", "desc": "Lowest close, 252 trading days."}, {"name": "range_position_52w", "type": "DOUBLE", "desc": "Position in 52w range (0-1)."}, {"name": "sma_50", "type": "DOUBLE", "desc": "50-day SMA of close."}, {"name": "sma_100", "type": "DOUBLE", "desc": "100-day SMA."}, {"name": "sma_200", "type": "DOUBLE", "desc": "200-day SMA."}, {"name": "ema_50", "type": "DOUBLE", "desc": "50-day EMA."}, {"name": "ema_100", "type": "DOUBLE", "desc": "100-day EMA."}, {"name": "ema_200", "type": "DOUBLE", "desc": "200-day EMA."}, {"name": "pct_from_sma_200", "type": "DOUBLE", "desc": "% distance of close from 200-day SMA."}, {"name": "rsi_14", "type": "DOUBLE", "desc": "14-day RSI (0-100)."}, {"name": "rel_vol", "type": "DOUBLE", "desc": "Volume / 50-day average volume."}, {"name": "avg_vol_50", "type": "DOUBLE", "desc": "50-day average volume."}, {"name": "macd_hist", "type": "DOUBLE", "desc": "MACD minus signal."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_price__extract_latest_technical_indicator\n-- materialized: view\n-- depends on:\n--   int_price__technical_indicators_daily\n-- see models/intermediate/price/int_price__extract_latest_technical_indicator.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.int_price__extract_week", "name": "int_price__extract_week", "shortName": "int_price__extract_week", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/price/int_price__extract_week.sql", "y": 396, "description": "Daily closes tagged with their week start.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "date", "type": "DATE", "desc": "Trading date."}, {"name": "close", "type": "DOUBLE", "desc": "Closing price (split-adjusted)."}, {"name": "week_start", "type": "DATE", "desc": "Monday of the week."}], "sql": "-- int_price__extract_week\n-- materialized: view\n-- depends on:\n--   stg_price__price_daily\n--   stg_price__date\n-- see models/intermediate/price/int_price__extract_week.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.int_price__extract_security_snapshot", "name": "int_price__extract_security_snapshot", "shortName": "int_price__extract_security_snapshot", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/price/int_price__extract_security_snapshot.sql", "y": 492, "description": "Security details joined with snapshot metrics, one row per ticker.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "company_name", "type": "STRING", "desc": "Short company name."}, {"name": "exchange", "type": "STRING", "desc": "Listing exchange."}, {"name": "type", "type": "STRING", "desc": "Security type."}, {"name": "sector", "type": "STRING", "desc": "Business sector."}, {"name": "industry", "type": "STRING", "desc": "Industry."}, {"name": "market", "type": "STRING", "desc": "Market."}, {"name": "currency", "type": "STRING", "desc": "Quote currency."}, {"name": "market_cap", "type": "BIGINT", "desc": "Total market value."}, {"name": "avg_volume", "type": "BIGINT", "desc": "Average daily volume (Yahoo)."}, {"name": "shares_outstanding", "type": "BIGINT", "desc": "Shares outstanding."}, {"name": "dividend_yield", "type": "DOUBLE", "desc": "Annual dividend as % of price."}, {"name": "beta", "type": "DOUBLE", "desc": "Beta vs market."}, {"name": "pe", "type": "DOUBLE", "desc": "Trailing P/E."}, {"name": "forward_pe", "type": "DOUBLE", "desc": "Forward P/E."}, {"name": "eps", "type": "DOUBLE", "desc": "Trailing EPS."}, {"name": "forward_eps", "type": "DOUBLE", "desc": "Forecast EPS."}, {"name": "peg_ratio", "type": "DOUBLE", "desc": "P/E over expected growth."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_price__extract_security_snapshot\n-- materialized: view\n-- depends on:\n--   stg_price__security_info\n--   stg_price__security_snapshot\n-- see models/intermediate/price/int_price__extract_security_snapshot.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.int_price__technical_indicator_snapshot", "name": "int_price__technical_indicator_snapshot", "shortName": "int_price__technical_indicator_snapshot", "layer": "intermediate", "materialization": "table (python)", "path": "models/intermediate/price/int_price__technical_indicator_snapshot.py", "y": 588, "description": "Latest indicators plus 200-week SMA/EMA, one row per ticker.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "as_of_date", "type": "DATE", "desc": "Date of the latest close."}, {"name": "close", "type": "DOUBLE", "desc": "Closing price (split-adjusted)."}, {"name": "prev_close", "type": "DOUBLE", "desc": "Previous trading day close."}, {"name": "change", "type": "DOUBLE", "desc": "Dollar change vs previous close."}, {"name": "change_pct", "type": "DOUBLE", "desc": "% change vs previous close."}, {"name": "high_52w", "type": "DOUBLE", "desc": "Highest close, 252 trading days."}, {"name": "low_52w", "type": "DOUBLE", "desc": "Lowest close, 252 trading days."}, {"name": "range_position_52w", "type": "DOUBLE", "desc": "Position in 52w range (0-1)."}, {"name": "sma_50", "type": "DOUBLE", "desc": "50-day SMA of close."}, {"name": "sma_100", "type": "DOUBLE", "desc": "100-day SMA."}, {"name": "sma_200", "type": "DOUBLE", "desc": "200-day SMA."}, {"name": "ema_50", "type": "DOUBLE", "desc": "50-day EMA."}, {"name": "ema_100", "type": "DOUBLE", "desc": "100-day EMA."}, {"name": "ema_200", "type": "DOUBLE", "desc": "200-day EMA."}, {"name": "pct_from_sma_200", "type": "DOUBLE", "desc": "% distance of close from 200-day SMA."}, {"name": "rsi_14", "type": "DOUBLE", "desc": "14-day RSI (0-100)."}, {"name": "rel_vol", "type": "DOUBLE", "desc": "Volume / 50-day average volume."}, {"name": "avg_vol_50", "type": "DOUBLE", "desc": "50-day average volume."}, {"name": "macd_hist", "type": "DOUBLE", "desc": "MACD minus signal."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}, {"name": "sma_200w", "type": "DOUBLE", "desc": "Average of last 200 weekly closes."}, {"name": "ema_200w", "type": "DOUBLE", "desc": "200-week EMA."}, {"name": "pct_from_sma_200w", "type": "DOUBLE", "desc": "% distance from 200-week SMA."}], "sql": "-- int_price__technical_indicator_snapshot\n-- materialized: table (python)\n-- depends on:\n--   int_price__extract_latest_technical_indicator\n--   int_price__extract_week\n-- see models/intermediate/price/int_price__technical_indicator_snapshot.py in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.int_financial_overview__quarterly", "name": "int_financial_overview__quarterly", "shortName": "int_financial_overview__quarterly", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/financial_overview/int_financial_overview__quarterly.sql", "y": 1508, "description": "Quarterly Headline metrics: revenue, operating income, net income, EPS, OCF, FCF.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_financial_overview__quarterly\n-- materialized: view\n-- depends on:\n--   stg_financial__income_statements_quarterly\n--   stg_financial__cash_flows_quarterly\n-- see models/intermediate/financial_overview/int_financial_overview__quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "financial_overview", "topics": ["financial_overview"]}, {"id": "model.analytics.int_financial_overview__yearly", "name": "int_financial_overview__yearly", "shortName": "int_financial_overview__yearly", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/financial_overview/int_financial_overview__yearly.sql", "y": 1604, "description": "Annual headline metrics from reported fiscal-year figures.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_financial_overview__yearly\n-- materialized: view\n-- depends on:\n--   stg_financial__income_statements_yearly\n--   stg_financial__cash_flows_yearly\n-- see models/intermediate/financial_overview/int_financial_overview__yearly.sql in the repo for the full SQL", "domain": "financial", "topic": "financial_overview", "topics": ["financial_overview"]}, {"id": "model.analytics.int_financial_overview__ttm", "name": "int_financial_overview__ttm", "shortName": "int_financial_overview__ttm", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/financial_overview/int_financial_overview__ttm.sql", "y": 1700, "description": "Trailing twelve month Headline metrics: revenue, operating income, net income, EPS, OCF, FCF.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_financial_overview__ttm\n-- materialized: view\n-- depends on:\n--   int_financial_overview__quarterly\n-- see models/intermediate/financial_overview/int_financial_overview__ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "financial_overview", "topics": ["financial_overview"]}, {"id": "model.analytics.int_revenue_expenses_breakdown__quarterly", "name": "int_revenue_expenses_breakdown__quarterly", "shortName": "int_revenue_expenses_breakdown__quarterly", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/revenue_expenses_breakdown/int_revenue_expenses_breakdown__quarterly.sql", "y": 2076, "description": "Quarterly Revenue, cost of revenue, gross profit, net income, opex, SG&A, R&D.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_revenue_expenses_breakdown__quarterly\n-- materialized: view\n-- depends on:\n--   stg_financial__income_statements_quarterly\n-- see models/intermediate/revenue_expenses_breakdown/int_revenue_expenses_breakdown__quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "revenue_expenses_breakdown", "topics": ["revenue_expenses_breakdown"]}, {"id": "model.analytics.int_revenue_expenses_breakdown__ttm", "name": "int_revenue_expenses_breakdown__ttm", "shortName": "int_revenue_expenses_breakdown__ttm", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/revenue_expenses_breakdown/int_revenue_expenses_breakdown__ttm.sql", "y": 2172, "description": "Trailing twelve month Revenue, cost of revenue, gross profit, net income, opex, SG&A, R&D.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_revenue_expenses_breakdown__ttm\n-- materialized: view\n-- depends on:\n--   int_revenue_expenses_breakdown__quarterly\n-- see models/intermediate/revenue_expenses_breakdown/int_revenue_expenses_breakdown__ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "revenue_expenses_breakdown", "topics": ["revenue_expenses_breakdown"]}, {"id": "model.analytics.int_earnings_waterfall__quarterly", "name": "int_earnings_waterfall__quarterly", "shortName": "int_earnings_waterfall__quarterly", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/earnings_waterfall/int_earnings_waterfall__quarterly.sql", "y": 1132, "description": "Quarterly Revenue to net income waterfall with reconciliation.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_earnings_waterfall__quarterly\n-- materialized: view\n-- depends on:\n--   stg_financial__income_statements_quarterly\n-- see models/intermediate/earnings_waterfall/int_earnings_waterfall__quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "earnings_waterfall", "topics": ["earnings_waterfall"]}, {"id": "model.analytics.int_earnings_waterfall__ttm", "name": "int_earnings_waterfall__ttm", "shortName": "int_earnings_waterfall__ttm", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/earnings_waterfall/int_earnings_waterfall__ttm.sql", "y": 1228, "description": "Trailing twelve month Revenue to net income waterfall with reconciliation.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_earnings_waterfall__ttm\n-- materialized: view\n-- depends on:\n--   int_earnings_waterfall__quarterly\n-- see models/intermediate/earnings_waterfall/int_earnings_waterfall__ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "earnings_waterfall", "topics": ["earnings_waterfall"]}, {"id": "model.analytics.int_free_cash_flow_analysis__quarterly", "name": "int_free_cash_flow_analysis__quarterly", "shortName": "int_free_cash_flow_analysis__quarterly", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/free_cash_flow_analysis/int_free_cash_flow_analysis__quarterly.sql", "y": 1840, "description": "Quarterly Net income, D&A, SBC, working capital, OCF, capex, FCF.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_free_cash_flow_analysis__quarterly\n-- materialized: view\n-- depends on:\n--   stg_financial__income_statements_quarterly\n--   stg_financial__cash_flows_quarterly\n-- see models/intermediate/free_cash_flow_analysis/int_free_cash_flow_analysis__quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "free_cash_flow_analysis", "topics": ["free_cash_flow_analysis"]}, {"id": "model.analytics.int_free_cash_flow_analysis__ttm", "name": "int_free_cash_flow_analysis__ttm", "shortName": "int_free_cash_flow_analysis__ttm", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/free_cash_flow_analysis/int_free_cash_flow_analysis__ttm.sql", "y": 1936, "description": "Trailing twelve month Net income, D&A, SBC, working capital, OCF, capex, FCF.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_free_cash_flow_analysis__ttm\n-- materialized: view\n-- depends on:\n--   int_free_cash_flow_analysis__quarterly\n-- see models/intermediate/free_cash_flow_analysis/int_free_cash_flow_analysis__ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "free_cash_flow_analysis", "topics": ["free_cash_flow_analysis"]}, {"id": "model.analytics.int_balance_sheet_decomposition__merging", "name": "int_balance_sheet_decomposition__merging", "shortName": "int_balance_sheet_decomposition__merging", "layer": "intermediate", "materialization": "ephemeral", "path": "models/intermediate/balance_sheet_decomposition/int_balance_sheet_decomposition__merging.sql", "y": 800, "description": "Quarterly balance sheet plus Q4 rows taken from the yearly table.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_balance_sheet_decomposition__merging\n-- materialized: ephemeral\n-- depends on:\n--   stg_financial__balance_sheets_quarterly\n--   stg_financial__balance_sheets_yearly\n-- see models/intermediate/balance_sheet_decomposition/int_balance_sheet_decomposition__merging.sql in the repo for the full SQL", "domain": "financial", "topic": "balance_sheet_decomposition", "topics": ["balance_sheet_decomposition", "efficiency_overview"]}, {"id": "model.analytics.int_balance_sheet_decomposition__get_latest", "name": "int_balance_sheet_decomposition__get_latest", "shortName": "int_balance_sheet_decomposition__get_latest", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/balance_sheet_decomposition/int_balance_sheet_decomposition__get_latest.sql", "y": 896, "description": "Keeps only the latest fiscal quarter per ticker.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_balance_sheet_decomposition__get_latest\n-- materialized: view\n-- depends on:\n--   int_balance_sheet_decomposition__merging\n-- see models/intermediate/balance_sheet_decomposition/int_balance_sheet_decomposition__get_latest.sql in the repo for the full SQL", "domain": "financial", "topic": "balance_sheet_decomposition", "topics": ["balance_sheet_decomposition"]}, {"id": "model.analytics.int_balance_sheet_decomposition__clean", "name": "int_balance_sheet_decomposition__clean", "shortName": "int_balance_sheet_decomposition__clean", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/balance_sheet_decomposition/int_balance_sheet_decomposition__clean.sql", "y": 992, "description": "Buckets balance sheet lines into assets and liabilities groups.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_balance_sheet_decomposition__clean\n-- materialized: view\n-- depends on:\n--   int_balance_sheet_decomposition__get_latest\n-- see models/intermediate/balance_sheet_decomposition/int_balance_sheet_decomposition__clean.sql in the repo for the full SQL", "domain": "financial", "topic": "balance_sheet_decomposition", "topics": ["balance_sheet_decomposition"]}, {"id": "model.analytics.int_efficiency_overview__ttm", "name": "int_efficiency_overview__ttm", "shortName": "int_efficiency_overview__ttm", "layer": "intermediate", "materialization": "view", "path": "models/intermediate/efficiency_overview/int_efficiency_overview__ttm.sql", "y": 1368, "description": "TTM margins, ROE, ROA, ROCE, NOPAT, invested capital, ROIC.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- int_efficiency_overview__ttm\n-- materialized: view\n-- depends on:\n--   stg_financial__income_statements_quarterly\n--   stg_financial__cash_flows_quarterly\n--   int_balance_sheet_decomposition__merging\n-- see models/intermediate/efficiency_overview/int_efficiency_overview__ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "efficiency_overview", "topics": ["efficiency_overview"]}, {"id": "model.analytics.fct_financial_overview_quarterly", "name": "fct_financial_overview_quarterly", "shortName": "fct_financial_overview_quarterly", "layer": "mart", "materialization": "table", "path": "models/marts/financial_overview/fct_financial_overview_quarterly.sql", "y": 1508, "description": "Quarterly fact table for financial overview charts. First 3 quarters per ticker dropped.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_financial_overview_quarterly\n-- materialized: table\n-- depends on:\n--   int_financial_overview__quarterly\n-- see models/marts/financial_overview/fct_financial_overview_quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "financial_overview", "topics": ["financial_overview"]}, {"id": "model.analytics.fct_financial_overview_yearly", "name": "fct_financial_overview_yearly", "shortName": "fct_financial_overview_yearly", "layer": "mart", "materialization": "table", "path": "models/marts/financial_overview/fct_financial_overview_yearly.sql", "y": 1604, "description": "Yearly fact table for financial overview charts.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_financial_overview_yearly\n-- materialized: table\n-- depends on:\n--   int_financial_overview__yearly\n-- see models/marts/financial_overview/fct_financial_overview_yearly.sql in the repo for the full SQL", "domain": "financial", "topic": "financial_overview", "topics": ["financial_overview"]}, {"id": "model.analytics.fct_financial_overview_ttm", "name": "fct_financial_overview_ttm", "shortName": "fct_financial_overview_ttm", "layer": "mart", "materialization": "table", "path": "models/marts/financial_overview/fct_financial_overview_ttm.sql", "y": 1700, "description": "Trailing twelve month fact table for financial overview charts.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_financial_overview_ttm\n-- materialized: table\n-- depends on:\n--   int_financial_overview__ttm\n-- see models/marts/financial_overview/fct_financial_overview_ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "financial_overview", "topics": ["financial_overview"]}, {"id": "model.analytics.fct_revenue_expenses_breakdown_quarterly", "name": "fct_revenue_expenses_breakdown_quarterly", "shortName": "fct_revenue_expenses_breakdown_quarterly", "layer": "mart", "materialization": "table", "path": "models/marts/revenue_expenses_breakdown/fct_revenue_expenses_breakdown_quarterly.sql", "y": 2076, "description": "Quarterly fact table for revenue expenses breakdown charts. First 3 quarters per ticker dropped.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_revenue_expenses_breakdown_quarterly\n-- materialized: table\n-- depends on:\n--   int_revenue_expenses_breakdown__quarterly\n-- see models/marts/revenue_expenses_breakdown/fct_revenue_expenses_breakdown_quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "revenue_expenses_breakdown", "topics": ["revenue_expenses_breakdown"]}, {"id": "model.analytics.fct_revenue_expenses_breakdown_ttm", "name": "fct_revenue_expenses_breakdown_ttm", "shortName": "fct_revenue_expenses_breakdown_ttm", "layer": "mart", "materialization": "table", "path": "models/marts/revenue_expenses_breakdown/fct_revenue_expenses_breakdown_ttm.sql", "y": 2172, "description": "Trailing twelve month fact table for revenue expenses breakdown charts.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_revenue_expenses_breakdown_ttm\n-- materialized: table\n-- depends on:\n--   int_revenue_expenses_breakdown__ttm\n-- see models/marts/revenue_expenses_breakdown/fct_revenue_expenses_breakdown_ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "revenue_expenses_breakdown", "topics": ["revenue_expenses_breakdown"]}, {"id": "model.analytics.fct_earnings_waterfall_quarterly", "name": "fct_earnings_waterfall_quarterly", "shortName": "fct_earnings_waterfall_quarterly", "layer": "mart", "materialization": "table", "path": "models/marts/earnings_waterfall/fct_earnings_waterfall_quarterly.sql", "y": 1132, "description": "Quarterly fact table for earnings waterfall charts. First 3 quarters per ticker dropped.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_earnings_waterfall_quarterly\n-- materialized: table\n-- depends on:\n--   int_earnings_waterfall__quarterly\n-- see models/marts/earnings_waterfall/fct_earnings_waterfall_quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "earnings_waterfall", "topics": ["earnings_waterfall"]}, {"id": "model.analytics.fct_earnings_waterfall_ttm", "name": "fct_earnings_waterfall_ttm", "shortName": "fct_earnings_waterfall_ttm", "layer": "mart", "materialization": "table", "path": "models/marts/earnings_waterfall/fct_earnings_waterfall_ttm.sql", "y": 1228, "description": "Trailing twelve month fact table for earnings waterfall charts.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_earnings_waterfall_ttm\n-- materialized: table\n-- depends on:\n--   int_earnings_waterfall__ttm\n-- see models/marts/earnings_waterfall/fct_earnings_waterfall_ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "earnings_waterfall", "topics": ["earnings_waterfall"]}, {"id": "model.analytics.fct_free_cash_flow_analysis_quarterly", "name": "fct_free_cash_flow_analysis_quarterly", "shortName": "fct_free_cash_flow_analysis_quarterly", "layer": "mart", "materialization": "table", "path": "models/marts/free_cash_flow_analysis/fct_free_cash_flow_analysis_quarterly.sql", "y": 1840, "description": "Quarterly fact table for free cash flow analysis charts. First 3 quarters per ticker dropped.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_free_cash_flow_analysis_quarterly\n-- materialized: table\n-- depends on:\n--   int_free_cash_flow_analysis__quarterly\n-- see models/marts/free_cash_flow_analysis/fct_free_cash_flow_analysis_quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "free_cash_flow_analysis", "topics": ["free_cash_flow_analysis"]}, {"id": "model.analytics.fct_free_cash_flow_analysis_ttm", "name": "fct_free_cash_flow_analysis_ttm", "shortName": "fct_free_cash_flow_analysis_ttm", "layer": "mart", "materialization": "table", "path": "models/marts/free_cash_flow_analysis/fct_free_cash_flow_analysis_ttm.sql", "y": 1936, "description": "Trailing twelve month fact table for free cash flow analysis charts.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_free_cash_flow_analysis_ttm\n-- materialized: table\n-- depends on:\n--   int_free_cash_flow_analysis__ttm\n-- see models/marts/free_cash_flow_analysis/fct_free_cash_flow_analysis_ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "free_cash_flow_analysis", "topics": ["free_cash_flow_analysis"]}, {"id": "model.analytics.fct_balance_sheet_decomposition_quarterly", "name": "fct_balance_sheet_decomposition_quarterly", "shortName": "fct_balance_sheet_decomposition_quarterly", "layer": "mart", "materialization": "table", "path": "models/marts/balance_sheet_decomposition/fct_balance_sheet_decomposition_quarterly.sql", "y": 800, "description": "Latest-quarter balance sheet decomposition fact.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_balance_sheet_decomposition_quarterly\n-- materialized: table\n-- depends on:\n--   int_balance_sheet_decomposition__clean\n-- see models/marts/balance_sheet_decomposition/fct_balance_sheet_decomposition_quarterly.sql in the repo for the full SQL", "domain": "financial", "topic": "balance_sheet_decomposition", "topics": ["balance_sheet_decomposition"]}, {"id": "model.analytics.fct_efficiency_overview_ttm", "name": "fct_efficiency_overview_ttm", "shortName": "fct_efficiency_overview_ttm", "layer": "mart", "materialization": "table", "path": "models/marts/efficiency_overview/fct_efficiency_overview_ttm.sql", "y": 1368, "description": "TTM efficiency metrics per ticker and fiscal quarter.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "label", "type": "STRING", "desc": "Display name of the line item."}, {"name": "period", "type": "STRING", "desc": "Fiscal quarter label, e.g. Q2 2026 (company fiscal calendar)."}, {"name": "quarter", "type": "INT", "desc": "Quarter extracted from period."}, {"name": "year", "type": "INT", "desc": "Year extracted from period."}, {"name": "value", "type": "DOUBLE", "desc": "Reported or calculated amount for the line item."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}], "sql": "-- fct_efficiency_overview_ttm\n-- materialized: table\n-- depends on:\n--   int_efficiency_overview__ttm\n-- see models/marts/efficiency_overview/fct_efficiency_overview_ttm.sql in the repo for the full SQL", "domain": "financial", "topic": "efficiency_overview", "topics": ["efficiency_overview"]}, {"id": "model.analytics.fct_price_daily", "name": "fct_price_daily", "shortName": "fct_price_daily", "layer": "mart", "materialization": "table", "path": "models/marts/price/fct_price_daily.sql", "y": 108, "description": "Daily price, indicators and volume per ticker, 10 years.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "date", "type": "DATE", "desc": "Trading date."}, {"name": "close", "type": "DOUBLE", "desc": "Closing price (split-adjusted)."}, {"name": "adj_close", "type": "DOUBLE", "desc": "Close adjusted for splits and dividends."}, {"name": "daily_change_pct", "type": "DOUBLE", "desc": "% change vs previous close."}, {"name": "sma_50", "type": "DOUBLE", "desc": "50-day SMA of close."}, {"name": "sma_100", "type": "DOUBLE", "desc": "100-day SMA."}, {"name": "sma_200", "type": "DOUBLE", "desc": "200-day SMA."}, {"name": "pct_from_sma_200", "type": "DOUBLE", "desc": "% distance of close from 200-day SMA."}, {"name": "above_sma_200", "type": "BOOLEAN", "desc": "Close at/above 200-day SMA."}, {"name": "high_52w", "type": "DOUBLE", "desc": "Highest close, 252 trading days."}, {"name": "low_52w", "type": "DOUBLE", "desc": "Lowest close, 252 trading days."}, {"name": "range_position_52w", "type": "DOUBLE", "desc": "Position in 52w range (0-1)."}, {"name": "ema_50", "type": "DOUBLE", "desc": "50-day EMA."}, {"name": "ema_100", "type": "DOUBLE", "desc": "100-day EMA."}, {"name": "ema_200", "type": "DOUBLE", "desc": "200-day EMA."}, {"name": "rsi_14", "type": "DOUBLE", "desc": "14-day RSI (0-100)."}, {"name": "macd", "type": "DOUBLE", "desc": "MACD line (EMA12 - EMA26)."}, {"name": "macd_signal", "type": "DOUBLE", "desc": "9-day EMA of MACD."}, {"name": "macd_hist", "type": "DOUBLE", "desc": "MACD minus signal."}, {"name": "volume", "type": "BIGINT", "desc": "Shares traded."}, {"name": "avg_vol_50", "type": "DOUBLE", "desc": "50-day average volume."}, {"name": "rel_vol", "type": "DOUBLE", "desc": "Volume / 50-day average volume."}], "sql": "-- fct_price_daily\n-- materialized: table\n-- depends on:\n--   int_price__technical_indicators_daily\n-- see models/marts/price/fct_price_daily.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "model.analytics.mart_security_snapshot", "name": "mart_security_snapshot", "shortName": "mart_security_snapshot", "layer": "mart", "materialization": "table", "path": "models/marts/price/mart_security_snapshot.sql", "y": 204, "description": "One row per ticker: latest close, indicators, 200w averages, valuation and analyst targets.", "columns": [{"name": "ticker", "type": "STRING", "desc": "Stock ticker symbol."}, {"name": "company_name", "type": "STRING", "desc": "Short company name."}, {"name": "exchange", "type": "STRING", "desc": "Listing exchange."}, {"name": "type", "type": "STRING", "desc": "Security type."}, {"name": "sector", "type": "STRING", "desc": "Business sector."}, {"name": "industry", "type": "STRING", "desc": "Industry."}, {"name": "market", "type": "STRING", "desc": "Market."}, {"name": "currency", "type": "STRING", "desc": "Quote currency."}, {"name": "market_cap", "type": "BIGINT", "desc": "Total market value."}, {"name": "shares_outstanding", "type": "BIGINT", "desc": "Shares outstanding."}, {"name": "dividend_yield", "type": "DOUBLE", "desc": "Annual dividend as % of price."}, {"name": "beta", "type": "DOUBLE", "desc": "Beta vs market."}, {"name": "pe", "type": "DOUBLE", "desc": "Trailing P/E."}, {"name": "forward_pe", "type": "DOUBLE", "desc": "Forward P/E."}, {"name": "eps", "type": "DOUBLE", "desc": "Trailing EPS."}, {"name": "forward_eps", "type": "DOUBLE", "desc": "Forecast EPS."}, {"name": "peg_ratio", "type": "DOUBLE", "desc": "P/E over expected growth."}, {"name": "as_of_date", "type": "DATE", "desc": "Date of the latest close."}, {"name": "close", "type": "DOUBLE", "desc": "Closing price (split-adjusted)."}, {"name": "prev_close", "type": "DOUBLE", "desc": "Previous trading day close."}, {"name": "change", "type": "DOUBLE", "desc": "Dollar change vs previous close."}, {"name": "change_pct", "type": "DOUBLE", "desc": "% change vs previous close."}, {"name": "high_52w", "type": "DOUBLE", "desc": "Highest close, 252 trading days."}, {"name": "low_52w", "type": "DOUBLE", "desc": "Lowest close, 252 trading days."}, {"name": "range_position_52w", "type": "DOUBLE", "desc": "Position in 52w range (0-1)."}, {"name": "sma_50", "type": "DOUBLE", "desc": "50-day SMA of close."}, {"name": "sma_100", "type": "DOUBLE", "desc": "100-day SMA."}, {"name": "sma_200", "type": "DOUBLE", "desc": "200-day SMA."}, {"name": "pct_from_sma_200", "type": "DOUBLE", "desc": "% distance of close from 200-day SMA."}, {"name": "sma_200w", "type": "DOUBLE", "desc": "Average of last 200 weekly closes."}, {"name": "pct_from_sma_200w", "type": "DOUBLE", "desc": "% distance from 200-week SMA."}, {"name": "ema_50", "type": "DOUBLE", "desc": "50-day EMA."}, {"name": "ema_100", "type": "DOUBLE", "desc": "100-day EMA."}, {"name": "ema_200", "type": "DOUBLE", "desc": "200-day EMA."}, {"name": "ema_200w", "type": "DOUBLE", "desc": "200-week EMA."}, {"name": "rsi_14", "type": "DOUBLE", "desc": "14-day RSI (0-100)."}, {"name": "avg_vol_50", "type": "DOUBLE", "desc": "50-day average volume."}, {"name": "rel_vol", "type": "DOUBLE", "desc": "Volume / 50-day average volume."}, {"name": "macd_hist", "type": "DOUBLE", "desc": "MACD minus signal."}, {"name": "data_updated_at", "type": "TIMESTAMP", "desc": "UTC time the extract run loaded the data."}, {"name": "target_high", "type": "DOUBLE", "desc": "Highest analyst target."}, {"name": "target_low", "type": "DOUBLE", "desc": "Lowest analyst target."}, {"name": "target_mean", "type": "DOUBLE", "desc": "Mean analyst target."}, {"name": "target_median", "type": "DOUBLE", "desc": "Median analyst target."}, {"name": "analyst_rating", "type": "STRING", "desc": "Consensus rating label."}, {"name": "analyst_rating_mean", "type": "DOUBLE", "desc": "Mean rating 1 (strong buy) to 5 (sell)."}, {"name": "analyst_count", "type": "BIGINT", "desc": "Analysts behind targets."}], "sql": "-- mart_security_snapshot\n-- materialized: table\n-- depends on:\n--   int_price__extract_security_snapshot\n--   int_price__technical_indicator_snapshot\n--   stg_price__price_targets\n-- see models/marts/price/mart_security_snapshot.sql in the repo for the full SQL", "domain": "price", "topic": "", "topics": []}, {"id": "exposure.analytics.powerbi_price_analysis_page", "name": "powerbi_price_analysis_page", "shortName": "powerbi_price_analysis_page", "layer": "exposure", "materialization": "Power BI page (inferred)", "path": "README.md", "y": 150, "description": "Power BI price analysis page. Inferred from the README, not declared in dbt.", "columns": [], "sql": "-- Power BI price analysis page. Inferred from the README, not declared in dbt.", "domain": "both", "topic": "", "topics": []}, {"id": "exposure.analytics.powerbi_financial_analysis_page", "name": "powerbi_financial_analysis_page", "shortName": "powerbi_financial_analysis_page", "layer": "exposure", "materialization": "Power BI page (inferred)", "path": "README.md", "y": 1120, "description": "Power BI financial analysis page: financial overview, revenue & expenses breakdown and balance sheet decomposition.", "columns": [], "sql": "-- Power BI financial analysis page: financial overview, revenue & expenses breakdown and balance sheet decomposition.", "domain": "both", "topic": "", "topics": []}, {"id": "exposure.analytics.powerbi_efficiency_analysis_page", "name": "powerbi_efficiency_analysis_page", "shortName": "powerbi_efficiency_analysis_page", "layer": "exposure", "materialization": "Power BI page (inferred)", "path": "README.md", "y": 1823, "description": "Power BI efficiency analysis page: efficiency overview, earnings waterfall and free cash flow analysis.", "columns": [], "sql": "-- Power BI efficiency analysis page: efficiency overview, earnings waterfall and free cash flow analysis.", "domain": "both", "topic": "", "topics": []}];
+        const EDGES = [{"source": "source.analytics.price.raw_dim_security", "target": "model.analytics.stg_price__security_info"}, {"source": "source.analytics.price.raw_dim_date", "target": "model.analytics.stg_price__date"}, {"source": "source.analytics.price.raw_fact_price_daily", "target": "model.analytics.stg_price__price_daily"}, {"source": "source.analytics.price.raw_fact_security_snapshot", "target": "model.analytics.stg_price__security_snapshot"}, {"source": "source.analytics.price.raw_fact_price_targets", "target": "model.analytics.stg_price__price_targets"}, {"source": "source.analytics.financial.raw_income_statements_quarterly", "target": "model.analytics.stg_financial__income_statements_quarterly"}, {"source": "source.analytics.financial.raw_income_statements_yearly", "target": "model.analytics.stg_financial__income_statements_quarterly"}, {"source": "source.analytics.financial.raw_supplemental_facts", "target": "model.analytics.stg_financial__income_statements_quarterly"}, {"source": "source.analytics.financial.raw_income_statements_yearly", "target": "model.analytics.stg_financial__income_statements_yearly"}, {"source": "source.analytics.financial.raw_cash_flows_quarterly", "target": "model.analytics.stg_financial__cash_flows_quarterly"}, {"source": "source.analytics.financial.raw_supplemental_facts", "target": "model.analytics.stg_financial__cash_flows_quarterly"}, {"source": "source.analytics.financial.raw_cash_flows_yearly", "target": "model.analytics.stg_financial__cash_flows_yearly"}, {"source": "source.analytics.financial.raw_balance_sheets_quarterly", "target": "model.analytics.stg_financial__balance_sheets_quarterly"}, {"source": "source.analytics.financial.raw_balance_sheets_yearly", "target": "model.analytics.stg_financial__balance_sheets_quarterly"}, {"source": "source.analytics.financial.raw_supplemental_facts", "target": "model.analytics.stg_financial__balance_sheets_quarterly"}, {"source": "source.analytics.financial.raw_balance_sheets_yearly", "target": "model.analytics.stg_financial__balance_sheets_yearly"}, {"source": "model.analytics.stg_price__price_daily", "target": "model.analytics.int_price__rolling_indicators"}, {"source": "model.analytics.int_price__rolling_indicators", "target": "model.analytics.int_price__technical_indicators_daily"}, {"source": "model.analytics.int_price__technical_indicators_daily", "target": "model.analytics.int_price__extract_latest_technical_indicator"}, {"source": "model.analytics.stg_price__price_daily", "target": "model.analytics.int_price__extract_week"}, {"source": "model.analytics.stg_price__date", "target": "model.analytics.int_price__extract_week"}, {"source": "model.analytics.stg_price__security_info", "target": "model.analytics.int_price__extract_security_snapshot"}, {"source": "model.analytics.stg_price__security_snapshot", "target": "model.analytics.int_price__extract_security_snapshot"}, {"source": "model.analytics.int_price__extract_latest_technical_indicator", "target": "model.analytics.int_price__technical_indicator_snapshot"}, {"source": "model.analytics.int_price__extract_week", "target": "model.analytics.int_price__technical_indicator_snapshot"}, {"source": "model.analytics.stg_financial__income_statements_quarterly", "target": "model.analytics.int_financial_overview__quarterly"}, {"source": "model.analytics.stg_financial__cash_flows_quarterly", "target": "model.analytics.int_financial_overview__quarterly"}, {"source": "model.analytics.stg_financial__income_statements_yearly", "target": "model.analytics.int_financial_overview__yearly"}, {"source": "model.analytics.stg_financial__cash_flows_yearly", "target": "model.analytics.int_financial_overview__yearly"}, {"source": "model.analytics.int_financial_overview__quarterly", "target": "model.analytics.int_financial_overview__ttm"}, {"source": "model.analytics.stg_financial__income_statements_quarterly", "target": "model.analytics.int_revenue_expenses_breakdown__quarterly"}, {"source": "model.analytics.int_revenue_expenses_breakdown__quarterly", "target": "model.analytics.int_revenue_expenses_breakdown__ttm"}, {"source": "model.analytics.stg_financial__income_statements_quarterly", "target": "model.analytics.int_earnings_waterfall__quarterly"}, {"source": "model.analytics.int_earnings_waterfall__quarterly", "target": "model.analytics.int_earnings_waterfall__ttm"}, {"source": "model.analytics.stg_financial__income_statements_quarterly", "target": "model.analytics.int_free_cash_flow_analysis__quarterly"}, {"source": "model.analytics.stg_financial__cash_flows_quarterly", "target": "model.analytics.int_free_cash_flow_analysis__quarterly"}, {"source": "model.analytics.int_free_cash_flow_analysis__quarterly", "target": "model.analytics.int_free_cash_flow_analysis__ttm"}, {"source": "model.analytics.stg_financial__balance_sheets_quarterly", "target": "model.analytics.int_balance_sheet_decomposition__merging"}, {"source": "model.analytics.stg_financial__balance_sheets_yearly", "target": "model.analytics.int_balance_sheet_decomposition__merging"}, {"source": "model.analytics.int_balance_sheet_decomposition__merging", "target": "model.analytics.int_balance_sheet_decomposition__get_latest"}, {"source": "model.analytics.int_balance_sheet_decomposition__get_latest", "target": "model.analytics.int_balance_sheet_decomposition__clean"}, {"source": "model.analytics.stg_financial__income_statements_quarterly", "target": "model.analytics.int_efficiency_overview__ttm"}, {"source": "model.analytics.stg_financial__cash_flows_quarterly", "target": "model.analytics.int_efficiency_overview__ttm"}, {"source": "model.analytics.int_balance_sheet_decomposition__merging", "target": "model.analytics.int_efficiency_overview__ttm"}, {"source": "model.analytics.int_financial_overview__quarterly", "target": "model.analytics.fct_financial_overview_quarterly"}, {"source": "model.analytics.int_financial_overview__yearly", "target": "model.analytics.fct_financial_overview_yearly"}, {"source": "model.analytics.int_financial_overview__ttm", "target": "model.analytics.fct_financial_overview_ttm"}, {"source": "model.analytics.int_revenue_expenses_breakdown__quarterly", "target": "model.analytics.fct_revenue_expenses_breakdown_quarterly"}, {"source": "model.analytics.int_revenue_expenses_breakdown__ttm", "target": "model.analytics.fct_revenue_expenses_breakdown_ttm"}, {"source": "model.analytics.int_earnings_waterfall__quarterly", "target": "model.analytics.fct_earnings_waterfall_quarterly"}, {"source": "model.analytics.int_earnings_waterfall__ttm", "target": "model.analytics.fct_earnings_waterfall_ttm"}, {"source": "model.analytics.int_free_cash_flow_analysis__quarterly", "target": "model.analytics.fct_free_cash_flow_analysis_quarterly"}, {"source": "model.analytics.int_free_cash_flow_analysis__ttm", "target": "model.analytics.fct_free_cash_flow_analysis_ttm"}, {"source": "model.analytics.int_balance_sheet_decomposition__clean", "target": "model.analytics.fct_balance_sheet_decomposition_quarterly"}, {"source": "model.analytics.int_efficiency_overview__ttm", "target": "model.analytics.fct_efficiency_overview_ttm"}, {"source": "model.analytics.int_price__technical_indicators_daily", "target": "model.analytics.fct_price_daily"}, {"source": "model.analytics.int_price__extract_security_snapshot", "target": "model.analytics.mart_security_snapshot"}, {"source": "model.analytics.int_price__technical_indicator_snapshot", "target": "model.analytics.mart_security_snapshot"}, {"source": "model.analytics.stg_price__price_targets", "target": "model.analytics.mart_security_snapshot"}, {"source": "model.analytics.fct_price_daily", "target": "exposure.analytics.powerbi_price_analysis_page"}, {"source": "model.analytics.mart_security_snapshot", "target": "exposure.analytics.powerbi_price_analysis_page"}, {"source": "model.analytics.fct_financial_overview_quarterly", "target": "exposure.analytics.powerbi_financial_analysis_page"}, {"source": "model.analytics.fct_financial_overview_yearly", "target": "exposure.analytics.powerbi_financial_analysis_page"}, {"source": "model.analytics.fct_financial_overview_ttm", "target": "exposure.analytics.powerbi_financial_analysis_page"}, {"source": "model.analytics.fct_revenue_expenses_breakdown_quarterly", "target": "exposure.analytics.powerbi_financial_analysis_page"}, {"source": "model.analytics.fct_revenue_expenses_breakdown_ttm", "target": "exposure.analytics.powerbi_financial_analysis_page"}, {"source": "model.analytics.fct_balance_sheet_decomposition_quarterly", "target": "exposure.analytics.powerbi_financial_analysis_page"}, {"source": "model.analytics.fct_efficiency_overview_ttm", "target": "exposure.analytics.powerbi_efficiency_analysis_page"}, {"source": "model.analytics.fct_earnings_waterfall_quarterly", "target": "exposure.analytics.powerbi_efficiency_analysis_page"}, {"source": "model.analytics.fct_earnings_waterfall_ttm", "target": "exposure.analytics.powerbi_efficiency_analysis_page"}, {"source": "model.analytics.fct_free_cash_flow_analysis_quarterly", "target": "exposure.analytics.powerbi_efficiency_analysis_page"}, {"source": "model.analytics.fct_free_cash_flow_analysis_ttm", "target": "exposure.analytics.powerbi_efficiency_analysis_page"}];
+        const BANDS = [{"kind": "domain", "label": "PRICES  \u00b7  yfinance", "x": 30, "y": 64, "w": 1570, "h": 636, "c": "14,165,233"}, {"kind": "sub", "label": "Balance sheet decomposition", "x": 690, "y": 774, "w": 576, "h": 322, "c": "99,102,241"}, {"kind": "sub", "label": "Earnings waterfall", "x": 690, "y": 1106, "w": 576, "h": 226, "c": "99,102,241"}, {"kind": "sub", "label": "Efficiency overview", "x": 690, "y": 1342, "w": 576, "h": 130, "c": "99,102,241"}, {"kind": "sub", "label": "Financial overview", "x": 690, "y": 1482, "w": 576, "h": 322, "c": "99,102,241"}, {"kind": "sub", "label": "Free cash flow analysis", "x": 690, "y": 1814, "w": 576, "h": 226, "c": "99,102,241"}, {"kind": "sub", "label": "Revenue & expenses breakdown", "x": 690, "y": 2050, "w": 576, "h": 226, "c": "99,102,241"}, {"kind": "domain", "label": "FINANCIALS  \u00b7  SEC EDGAR", "x": 30, "y": 730, "w": 1570, "h": 1562, "c": "16,185,129"}];
+
+        // Node visual styling configurations by dbt resource layer
+        const LAYER_STYLES = {
+            source: {
+                badge: 'SOURCE',
+                badgeBg: 'bg-emerald-100 text-emerald-800',
+                border: 'border-emerald-300',
+                accent: 'bg-emerald-500',
+                icon: `<svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path></svg>`
+            },
+            staging: {
+                badge: 'STAGING',
+                badgeBg: 'bg-sky-100 text-sky-800',
+                border: 'border-sky-300',
+                accent: 'bg-sky-500',
+                icon: `<svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>`
+            },
+            intermediate: {
+                badge: 'INTERMEDIATE',
+                badgeBg: 'bg-indigo-100 text-indigo-800',
+                border: 'border-indigo-300',
+                accent: 'bg-indigo-500',
+                icon: `<svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>`
+            },
+            mart: {
+                badge: 'MART',
+                badgeBg: 'bg-purple-100 text-purple-800',
+                border: 'border-purple-300',
+                accent: 'bg-purple-600',
+                icon: `<svg class="w-3.5 h-3.5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>`
+            },
+            exposure: {
+                badge: 'VISUALIZATION',
+                badgeBg: 'bg-amber-100 text-amber-800',
+                border: 'border-amber-300',
+                accent: 'bg-amber-500',
+                icon: `<svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>`
+            }
+        };
+
+        const NODE_WIDTH = 236;
+        const NODE_HEIGHT = 76;
+
+        // Application State
+        let state = {
+            selectedNodeId: null,
+            activeLayerFilter: 'all',
+            activeGroup: 'all',
+            searchQuery: '',
+            panX: 30,
+            panY: 30,
+            scale: 0.85,
+            isDragging: false,
+            dragStartX: 0,
+            dragStartY: 0
+        };
+
+        // DOM References
+        const viewport = document.getElementById('viewport');
+        const transformContainer = document.getElementById('transformContainer');
+        const swimlaneHeaders = document.getElementById('swimlaneHeaders');
+        const nodesContainer = document.getElementById('nodesContainer');
+        const edgesGroup = document.getElementById('edgesGroup');
+        const zoomLevelDisplay = document.getElementById('zoomLevelDisplay');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const resetSelectionBtn = document.getElementById('resetSelectionBtn');
+
+        // Map node ID to object & stage X coordinate
+        const nodeMap = new Map();
+        NODES.forEach(node => {
+            const stage = STAGES.find(s => s.id === node.layer);
+            node.x = stage ? stage.x : 0;
+            nodeMap.set(node.id, node);
+        });
+
+        /**
+         * Recursively finds all upstream and downstream nodes for a given nodeId
+         */
+        function getConnectedSubgraph(rootId) {
+            const upstreamNodes = new Set();
+            const downstreamNodes = new Set();
+            const upstreamEdges = new Set();
+            const downstreamEdges = new Set();
+
+            function traverseUp(currId) {
+                EDGES.forEach((edge, idx) => {
+                    if (edge.target === currId) {
+                        upstreamEdges.add(idx);
+                        if (!upstreamNodes.has(edge.source)) {
+                            upstreamNodes.add(edge.source);
+                            traverseUp(edge.source);
+                        }
+                    }
+                });
+            }
+
+            function traverseDown(currId) {
+                EDGES.forEach((edge, idx) => {
+                    if (edge.source === currId) {
+                        downstreamEdges.add(idx);
+                        if (!downstreamNodes.has(edge.target)) {
+                            downstreamNodes.add(edge.target);
+                            traverseDown(edge.target);
+                        }
+                    }
+                });
+            }
+
+            traverseUp(rootId);
+            traverseDown(rootId);
+
+            return { upstreamNodes, downstreamNodes, upstreamEdges, downstreamEdges };
+        }
+
+        /**
+         * Renders Swimlane Column Headers
+         */
+        function renderSwimlaneHeaders() {
+            swimlaneHeaders.innerHTML = '';
+            BANDS.forEach(b => {
+                const d = document.createElement('div');
+                const dom = b.kind === 'domain';
+                d.style.cssText = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;background:rgba(${b.c},${dom ? 0.06 : 0.07});border:${dom ? '2px solid' : '1px dashed'} rgba(${b.c},${dom ? 0.35 : 0.45});border-radius:${dom ? 16 : 10}px;pointer-events:none;`;
+                d.innerHTML = `<span class="band-label" style="position:absolute;left:12px;top:${dom ? 10 : 5}px;font:${dom ? 700 : 600} ${dom ? 13 : 11}px Inter,sans-serif;letter-spacing:.04em;color:rgb(${b.c});filter:brightness(.7)">${b.label}</span>`;
+                swimlaneHeaders.appendChild(d);
+            });
+            STAGES.forEach(stage => {
+                const header = document.createElement('div');
+                header.style.position = 'absolute';
+                header.style.left = `${stage.x}px`;
+                header.style.top = '16px';
+                header.style.width = `${NODE_WIDTH}px`;
+                header.className = 'px-3 py-1.5 rounded-lg bg-white/90 border border-slate-200/90 shadow-sm text-xs font-bold text-slate-700 tracking-tight flex items-center justify-between';
+                header.innerHTML = `
+                    <span>${stage.label}</span>
+                    <span class="text-[10px] font-mono text-slate-400">${NODES.filter(n => n.layer === stage.id).length}</span>
+                `;
+                swimlaneHeaders.appendChild(header);
+            });
+        }
+
+        /**
+         * Renders all DAG nodes and SVG cubic bezier edges based on current filter & selection state
+         */
+        function renderGraph() {
+            nodesContainer.innerHTML = '';
+            edgesGroup.innerHTML = '';
+
+            const subgraph = state.selectedNodeId ? getConnectedSubgraph(state.selectedNodeId) : null;
+            const query = state.searchQuery.trim().toLowerCase();
+
+            // Determine matching nodes for search/layer filter
+            const matchingNodeIds = new Set();
+            NODES.forEach(node => {
+                const g = state.activeGroup;
+                const matchesGroup = g === 'all' || node.layer === 'exposure' || (g === 'price' ? node.domain === 'price' : g === 'financial' ? node.domain === 'financial' : (node.topics || []).includes(g));
+                const matchesLayer = matchesGroup && (state.activeLayerFilter === 'all' || node.layer === state.activeLayerFilter);
+                const matchesQuery = !query ||
+                    node.name.toLowerCase().includes(query) ||
+                    node.description.toLowerCase().includes(query) ||
+                    node.columns.some(c => c.name.toLowerCase().includes(query));
+                if (matchesLayer && matchesQuery) {
+                    matchingNodeIds.add(node.id);
+                }
+            });
+
+            // 1. Render Edges first (so they sit cleanly behind nodes)
+            EDGES.forEach((edge, idx) => {
+                const src = nodeMap.get(edge.source);
+                const tgt = nodeMap.get(edge.target);
+                if (!src || !tgt) return;
+
+                const startX = src.x + NODE_WIDTH;
+                const startY = src.y + NODE_HEIGHT / 2;
+                const endX = tgt.x;
+                const endY = tgt.y + NODE_HEIGHT / 2;
+                const deltaX = Math.abs(endX - startX) * 0.52;
+
+                const pathData = `M ${startX} ${startY} C ${startX + deltaX} ${startY}, ${endX - deltaX} ${endY}, ${endX} ${endY}`;
+
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', 'none');
+                path.classList.add('edge-path');
+
+                let stroke = document.documentElement.classList.contains('dark') ? '#5a5a5a' : '#c3bfb7';
+                let strokeWidth = '2';
+                let opacity = '0.85';
+                let marker = 'url(#arrow-default)';
+
+                if (subgraph) {
+                    if (subgraph.upstreamEdges.has(idx)) {
+                        stroke = '#0ea5e9';
+                        strokeWidth = '2.75';
+                        opacity = '1';
+                        marker = 'url(#arrow-upstream)';
+                    } else if (subgraph.downstreamEdges.has(idx)) {
+                        stroke = '#8b5cf6';
+                        strokeWidth = '2.75';
+                        opacity = '1';
+                        marker = 'url(#arrow-downstream)';
+                    } else {
+                        opacity = '0.14';
+                    }
+                } else if (state.activeLayerFilter !== 'all' || state.activeGroup !== 'all' || query) {
+                    if (matchingNodeIds.has(src.id) && matchingNodeIds.has(tgt.id)) {
+                        stroke = '#6366f1';
+                        strokeWidth = '2.25';
+                        opacity = '0.95';
+                        marker = 'url(#arrow-active)';
+                    } else {
+                        opacity = '0.15';
+                    }
+                }
+
+                path.setAttribute('stroke', stroke);
+                path.setAttribute('stroke-width', strokeWidth);
+                path.setAttribute('opacity', opacity);
+                path.setAttribute('marker-end', marker);
+
+                edgesGroup.appendChild(path);
+            });
+
+            // 2. Render Node Cards
+            NODES.forEach(node => {
+                const style = LAYER_STYLES[node.layer];
+                const isSelected = state.selectedNodeId === node.id;
+                const isUpstream = subgraph && subgraph.upstreamNodes.has(node.id);
+                const isDownstream = subgraph && subgraph.downstreamNodes.has(node.id);
+                const isDimmedBySelection = subgraph && !isSelected && !isUpstream && !isDownstream;
+                const isDimmedByFilter = !subgraph && !matchingNodeIds.has(node.id);
+
+                const card = document.createElement('div');
+                card.style.position = 'absolute';
+                card.style.left = `${node.x}px`;
+                card.style.top = `${node.y}px`;
+                card.style.width = `${NODE_WIDTH}px`;
+                card.style.height = `${NODE_HEIGHT}px`;
+
+                let ringClass = 'border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-md';
+                if (isSelected) {
+                    ringClass = 'border-indigo-600 ring-4 ring-indigo-500/20 shadow-lg';
+                } else if (isUpstream) {
+                    ringClass = 'border-sky-400 ring-2 ring-sky-400/20 shadow-md';
+                } else if (isDownstream) {
+                    ringClass = 'border-purple-400 ring-2 ring-purple-400/20 shadow-md';
+                }
+
+                const opacityClass = (isDimmedBySelection || isDimmedByFilter) ? 'opacity-25' : 'opacity-100';
+
+                card.className = `node-card bg-white rounded-xl border ${ringClass} ${opacityClass} p-2.5 cursor-pointer flex flex-col justify-between overflow-hidden`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-1.5">
+                        <div class="flex items-center gap-1.5">
+                            ${style.icon}
+                            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold tracking-wider ${style.badgeBg}">${style.badge}</span>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400">${node.columns.length} cols</span>
+                    </div>
+                    <div class="font-mono font-semibold text-xs text-slate-800 truncate" title="${node.name}">
+                        ${node.shortName}
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] text-slate-400">
+                        <span class="truncate">${node.materialization}</span>
+                        ${isUpstream ? '<span class="text-sky-600 font-semibold">Upstream</span>' : ''}
+                        ${isDownstream ? '<span class="text-purple-600 font-semibold">Downstream</span>' : ''}
+                        ${isSelected ? '<span class="text-indigo-600 font-semibold">Selected</span>' : ''}
+                    </div>
+                `;
+
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectNode(node.id);
+                });
+
+                nodesContainer.appendChild(card);
+            });
+        }
+
+        /**
+         * Selects a node, highlights its lineage subgraph, and populates the right inspector drawer
+         */
+        function selectNode(nodeId) {
+            state.selectedNodeId = nodeId;
+            resetSelectionBtn.classList.remove('hidden');
+            renderGraph();
+
+            const node = nodeMap.get(nodeId);
+            if (!node) return;
+
+            const inspectorPanel = document.getElementById('inspectorPanel');
+            const inspectorEmpty = document.getElementById('inspectorEmpty');
+            const inspectorContent = document.getElementById('inspectorContent');
+
+            // Mobile slide-in
+            inspectorPanel.classList.remove('translate-x-full');
+            inspectorEmpty.classList.add('hidden');
+            inspectorContent.classList.remove('hidden');
+
+            const style = LAYER_STYLES[node.layer];
+            const badge = document.getElementById('inspBadge');
+            badge.textContent = style.badge;
+            badge.className = `px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${style.badgeBg}`;
+
+            document.getElementById('inspMaterialization').textContent = node.materialization;
+            const titleEl = document.getElementById('inspTitle');
+            titleEl.textContent = node.name;
+            titleEl.title = node.name;
+            document.getElementById('inspPath').textContent = node.path;
+            document.getElementById('inspDesc').textContent = node.description;
+
+            // Direct Upstream & Downstream chips
+            const directUp = EDGES.filter(e => e.target === node.id).map(e => nodeMap.get(e.source));
+            const directDown = EDGES.filter(e => e.source === node.id).map(e => nodeMap.get(e.target));
+
+            document.getElementById('inspUpCount').textContent = directUp.length;
+            document.getElementById('inspDownCount').textContent = directDown.length;
+
+            const upList = document.getElementById('inspUpstreamList');
+            upList.innerHTML = directUp.length
+                ? directUp.map(u => `<button onclick="selectNode('${u.id}')" class="px-2 py-1 rounded-md bg-white border border-sky-200 hover:border-sky-400 text-[11px] font-mono text-sky-800 transition shadow-2xs truncate max-w-full">${u.shortName}</button>`).join('')
+                : `<span class="text-xs text-slate-400 italic">Root source node (no upstream)</span>`;
+
+            const downList = document.getElementById('inspDownstreamList');
+            downList.innerHTML = directDown.length
+                ? directDown.map(d => `<button onclick="selectNode('${d.id}')" class="px-2 py-1 rounded-md bg-white border border-purple-200 hover:border-purple-400 text-[11px] font-mono text-purple-800 transition shadow-2xs truncate max-w-full">${d.shortName}</button>`).join('')
+                : `<span class="text-xs text-slate-400 italic">Terminal visualization (no downstream)</span>`;
+
+            // Columns table
+            document.getElementById('inspColCount').textContent = `${node.columns.length} cols`;
+            const colsList = document.getElementById('inspColumnsList');
+            colsList.innerHTML = node.columns.map(col => `
+                <div class="p-2.5 bg-white hover:bg-slate-50 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono font-semibold text-xs text-slate-800">${col.name}</span>
+                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">${col.type}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${col.desc}</p>
+                </div>
+            `).join('');
+
+            // SQL Snippet
+            document.getElementById('inspSql').textContent = node.sql;
+        }
+
+        function clearSelection() {
+            state.selectedNodeId = null;
+            resetSelectionBtn.classList.add('hidden');
+            document.getElementById('inspectorEmpty').classList.remove('hidden');
+            document.getElementById('inspectorContent').classList.add('hidden');
+            if (window.innerWidth < 640) {
+                document.getElementById('inspectorPanel').classList.add('translate-x-full');
+            }
+            renderGraph();
+        }
+
+        /**
+         * Updates CSS transform on canvas container
+         */
+        function applyTransform() {
+            transformContainer.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.scale})`;
+            zoomLevelDisplay.textContent = `${Math.round(state.scale * 100)}%`;
+        }
+
+        /**
+         * Fits the entire DAG cleanly into the available viewport
+         */
+        function fitToViewport() {
+            const rect = viewport.getBoundingClientRect();
+            const contentWidth = 1640;
+            const contentHeight = 2332;
+            const scaleX = (rect.width - 48) / contentWidth;
+            const scaleY = (rect.height - 64) / contentHeight;
+            state.scale = Math.max(0.35, Math.min(1.05, Math.min(scaleX, scaleY)));
+            state.panX = Math.max(20, (rect.width - contentWidth * state.scale) / 2);
+            state.panY = Math.max(20, (rect.height - contentHeight * state.scale) / 2);
+            applyTransform();
+        }
+
+        // --- Event Listeners: Pan & Zoom ---
+        viewport.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.node-card')) return;
+            state.isDragging = true;
+            state.dragStartX = e.clientX - state.panX;
+            state.dragStartY = e.clientY - state.panY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!state.isDragging) return;
+            state.panX = e.clientX - state.dragStartX;
+            state.panY = e.clientY - state.dragStartY;
+            applyTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            state.isDragging = false;
+        });
+
+        // Touch support for panning
+        viewport.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.node-card') || e.touches.length !== 1) return;
+            state.isDragging = true;
+            state.dragStartX = e.touches[0].clientX - state.panX;
+            state.dragStartY = e.touches[0].clientY - state.panY;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!state.isDragging || e.touches.length !== 1) return;
+            state.panX = e.touches[0].clientX - state.dragStartX;
+            state.panY = e.touches[0].clientY - state.dragStartY;
+            applyTransform();
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+            state.isDragging = false;
+        });
+
+        // Wheel Zoom centered on cursor
+        viewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const zoomIntensity = 0.08;
+            const direction = e.deltaY < 0 ? 1 : -1;
+            const newScale = Math.min(1.8, Math.max(0.3, state.scale + direction * zoomIntensity));
+
+            const rect = viewport.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            state.panX = mouseX - (mouseX - state.panX) * (newScale / state.scale);
+            state.panY = mouseY - (mouseY - state.panY) * (newScale / state.scale);
+            state.scale = newScale;
+            applyTransform();
+        }, { passive: false });
+
+        document.getElementById('zoomInBtn').addEventListener('click', () => {
+            state.scale = Math.min(1.8, state.scale + 0.12);
+            applyTransform();
+        });
+
+        document.getElementById('zoomOutBtn').addEventListener('click', () => {
+            state.scale = Math.max(0.3, state.scale - 0.12);
+            applyTransform();
+        });
+
+        document.getElementById('fitViewBtn').addEventListener('click', fitToViewport);
+        resetSelectionBtn.addEventListener('click', clearSelection);
+        document.getElementById('closeInspectorBtn').addEventListener('click', clearSelection);
+
+        // Layer Filter Buttons
+        document.querySelectorAll('.layer-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.layer-btn').forEach(b => {
+                    b.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                    b.classList.add('text-slate-600');
+                });
+                btn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+                btn.classList.remove('text-slate-600');
+                state.activeLayerFilter = btn.dataset.layer;
+                renderGraph();
+            });
+        });
+
+        // Search Input
+        searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+            renderGraph();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            state.searchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            renderGraph();
+        });
+
+        // Copy Test-Free DAG JSON to clipboard
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+            const cleanDagExport = {
+                project: 'equity_dashboard_project',
+                tests_included: false,
+                nodes: NODES.map(({ id, name, layer, materialization, path, columns }) => ({
+                    id, name, resource_type: layer === 'source' ? 'source' : (layer === 'exposure' ? 'exposure' : 'model'),
+                    layer, materialization, path, columns: columns.map(c => c.name)
+                })),
+                edges: EDGES
+            };
+
+            const textarea = document.createElement('textarea');
+            textarea.value = JSON.stringify(cleanDagExport, null, 2);
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2400);
+        });
+
+        // Initialize on Window Load
+        window.addEventListener('load', () => {
+            renderSwimlaneHeaders();
+            renderGraph();
+            fitToViewport();
+        });
+
+        window.addEventListener('resize', fitToViewport);
+    document.getElementById('groupFilter').addEventListener('change', e => { state.activeGroup = e.target.value; renderGraph(); });
+
+        // --- Dynamic counts ---
+        const LABELS = { source: 'Sources', staging: 'Staging', intermediate: 'Intermediate', mart: 'Marts', exposure: 'Visualization' };
+        Object.keys(LABELS).forEach(l => {
+            document.getElementById('legend-' + l).textContent = `${LABELS[l]} (${NODES.filter(n => n.layer === l).length})`;
+        });
+        document.getElementById('legend-total').textContent = `${NODES.length} nodes · ${EDGES.length} edges`;
+        document.getElementById('sumNodes').textContent = NODES.length;
+        document.getElementById('sumEdges').textContent = EDGES.length;
+
+        // --- Dark mode ---
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            const dark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('lineageTheme', dark ? 'dark' : 'light'); } catch (e) {}
+            renderGraph();
+        });
+
+        // --- Collapse inspector to the right ---
+        const inspTab = document.getElementById('inspectorTab');
+        inspTab.addEventListener('click', () => {
+            const c = document.getElementById('inspectorPanel').classList.toggle('inspector-collapsed');
+            document.getElementById('tabChevron').style.transform = c ? 'rotate(180deg)' : '';
+        });
+
+        // --- Click empty canvas to deselect (ignores pan drags and UI controls) ---
+        let downPos = null;
+        viewport.addEventListener('mousedown', e => { downPos = [e.clientX, e.clientY]; });
+        viewport.addEventListener('click', e => {
+            if (!state.selectedNodeId) return;
+            if (e.target.closest('.node-card, button, .z-10')) return;
+            if (downPos && Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 4) return;
+            clearSelection();
+        });
+</script>
+</body>
+</html>
