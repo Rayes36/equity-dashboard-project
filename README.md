@@ -105,7 +105,7 @@ Financial statement labels can vary across companies and filings. The project ce
 
 Structure, tests, and column descriptions were written along the way — the docs site is a rendering of work already done:
 
-
+**→ [rayes36.github.io/equity-dashboard-project/](https://rayes36.github.io/equity-dashboard-project/)**
 
 The site shows:
 
