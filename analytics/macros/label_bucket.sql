@@ -8,7 +8,7 @@
     period,
     {{ quarter_col }}
     year,
-    CAST(value AS BIGINT) AS value,
+    {{ value_expr }} AS value,
     data_updated_at
   FROM(
     SELECT
