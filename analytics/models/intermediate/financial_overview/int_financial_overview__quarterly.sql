@@ -38,20 +38,7 @@ net_income_labels AS(
 ),
 
 eps_labels AS(
-  SELECT
-    ticker,
-    'EPS' AS label,
-    period,
-    quarter,
-    year,
-    ROUND(CAST(value AS DOUBLE), 2) AS value,
-    data_updated_at
-  FROM
-    income_statement
-  WHERE
-    label IN(
-      '{{ var('labels')['income_statement']['eps_diluted'] }}'
-    )
+  {{ label_bucket('income_statement', var('labels')['income_statement']['eps_diluted'], 'EPS', mode='priority', value_expr='ROUND(CAST(value AS DOUBLE), 2)') }}
 ),
 
 operating_cash_flow_labels AS(

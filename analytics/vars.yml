@@ -32,7 +32,9 @@ vars:
         - Net Income (Loss), Including Portion Attributable to Noncontrolling Interest
         - Net Income (Loss), Including Portion Attributable to NCI
         - Net Income (Loss) Available to Common Stockholders, Basic
-      eps_diluted: Earnings Per Share, Diluted
+      eps_diluted: # PRIORITY
+        - Earnings Per Share, Diluted
+        - Earnings Per Share, Basic
       # Operating expense components.
       # Total operating expenses = sgna + rnd + other_opex, concatenated in the model with Jinja.
       sgna: # PRIORITY

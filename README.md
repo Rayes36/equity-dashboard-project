@@ -22,9 +22,9 @@ The notebooks collect raw data and write it to Databricks. dbt then transforms t
 | Stage | What happens | Main tools |
 | --- | --- | --- |
 | **Extract** | Collect SEC filing facts and market data for the configured tickers | EDGAR, `yfinance`, pandas |
-| **Store** | Write Parquet files and create raw tables in Databricks Unity Catalog | Databricks Volumes, Spark |
+| **Load** | Write Parquet files and create raw tables in Databricks Unity Catalog | Databricks Volumes, Spark |
 | **Transform** | Clean and organize source data through staging and intermediate models | dbt |
-| **Analyze** | Build dashboard for financial and price analysis | PowerBI |
+| **Visualized** | Build dashboard for financial and price analysis | PowerBI |
 
 The extraction notebooks write to the `raw` catalog:
 
