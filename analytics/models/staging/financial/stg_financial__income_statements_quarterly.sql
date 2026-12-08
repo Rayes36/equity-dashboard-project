@@ -20,7 +20,16 @@ yearly_source AS(
 cleaned AS(
   SELECT
     ticker,
-    label,
+    CASE
+      WHEN
+        label = 'Earnings Per Share (Derived)' AND concept = 'EarningsPerShareDiluted'
+        THEN 'Earnings Per Share, Diluted'
+      WHEN
+        label = 'Earnings Per Share (Derived)' AND concept = 'EarningsPerShareBasic'
+        THEN 'Earnings Per Share, Basic'
+      ELSE
+        label
+    END AS label,
     concept,
     depth,
     is_total,
