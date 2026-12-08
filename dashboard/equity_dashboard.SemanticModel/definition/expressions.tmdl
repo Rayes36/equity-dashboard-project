@@ -1,0 +1,36 @@
+expression fct_financial_overview_quarterly =
+		let
+		  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+		  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+		  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+		  #"Navigation 3" = #"Navigation 2"{[Name = "fct_financial_overview_quarterly", Kind = "Table"]}[Data]
+		in
+		  #"Navigation 3"
+	lineageTag: 130cc795-0b8e-47cf-94b2-5f5f6d077f6b
+
+	annotation PBI_ResultType = Table
+
+expression fct_financial_overview_ttm =
+		let
+		  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+		  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+		  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+		  #"Navigation 3" = #"Navigation 2"{[Name = "fct_financial_overview_ttm", Kind = "Table"]}[Data]
+		in
+		  #"Navigation 3"
+	lineageTag: 4154f882-11c4-4a5b-b43b-e695eef08bb8
+
+	annotation PBI_ResultType = Table
+
+expression fct_financial_overview_yearly =
+		let
+		  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+		  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+		  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+		  #"Navigation 3" = #"Navigation 2"{[Name = "fct_financial_overview_yearly", Kind = "Table"]}[Data]
+		in
+		  #"Navigation 3"
+	lineageTag: 1aae8016-6f74-4fa0-b315-acbae0fcc0f1
+
+	annotation PBI_ResultType = Table
+

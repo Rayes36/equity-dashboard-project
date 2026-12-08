@@ -1,0 +1,81 @@
+table fct_earnings_waterfall_ttm
+	lineageTag: 9d1d80a9-41e9-4e47-8c75-25b46da5a8a3
+
+	column ticker
+		dataType: string
+		lineageTag: 7bc56081-b314-4f62-ab3a-5bb242aa8a08
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: 7ad133c6-5eb0-4aef-8a78-1fac68d07dbe
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: 9e1bee30-1003-496a-a0da-c4fa481d47a6
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: fd769bcb-55bb-48e9-a77e-df2548761d84
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: d2f39889-65dd-47b4-b05b-9ca9a866e263
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: ac8319d7-0ffd-4e9d-9779-24a5e1d0bf54
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d3dabef1-6c11-4cda-a04c-6755ab21ffef
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		variation Variation
+			isDefault
+			relationship: f55bb88e-d95b-43ee-9165-3eb630741890
+			defaultHierarchy: LocalDateTable_5dbc57fb-42df-46d9-94f5-492c2628a506.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_earnings_waterfall_ttm = m
+		mode: import
+		source =
+				let
+				  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+				  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_earnings_waterfall_ttm", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,139 @@
+table fct_financial_overview
+	lineageTag: 7b81b654-0e76-4260-a0e0-a3b3d704fb86
+
+	measure 'Title Latest Value' =
+			
+			VAR LastSort =
+			    MAX ( fct_financial_overview[period_sort] )
+			VAR LastValue =
+			    CALCULATE (
+			        SUM ( fct_financial_overview[value] ),
+			        fct_financial_overview[period_sort] = LastSort
+			    )
+			VAR AbsValue =
+			    ABS ( LastValue )
+			VAR CurrentLabel =
+			    SELECTEDVALUE ( fct_financial_overview[label] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( LastValue ), BLANK (),
+			        CurrentLabel = "EPS", FORMAT ( LastValue, "#,0.00;-#,0.00" ),
+			        AbsValue >= 1e12, FORMAT ( LastValue / 1e12, "#,0.0;-#,0.0" ) & "T",
+			        AbsValue >= 1e9,  FORMAT ( LastValue / 1e9,  "#,0.0;-#,0.0" ) & "B",
+			        AbsValue >= 1e6,  FORMAT ( LastValue / 1e6,  "#,0.0;-#,0.0" ) & "M",
+			        FORMAT ( LastValue, "#,0.00;-#,0.00" )
+			    )
+		lineageTag: de14cb8c-77a9-4567-8d85-21493bfb672e
+
+	column ticker
+		dataType: string
+		lineageTag: 4bf77ae8-c996-47cd-ba38-5dcc76ad43f0
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: eb5e49d9-965c-475a-af12-3b8613a6c86d
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: faaa579f-d2e1-4b8e-b53d-0a361b1fa12f
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: period_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: f27fb6c5-5b2c-47df-913a-38601e5cbe92
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c15c7a6-ff48-4445-897b-b0d6493604c6
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: 166ee759-3438-48b8-af46-d0461aef1382
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: df0b992b-6ffb-4db3-9615-e2bdcadc2ec6
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		variation Variation
+			isDefault
+			relationship: 565a8091-ab6d-41b0-93ad-45ec73be8683
+			defaultHierarchy: LocalDateTable_dbfab7b2-de7d-4342-8219-9318db2d6d31.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column view
+		dataType: string
+		lineageTag: 4f7a93ba-bffb-428e-86fd-43ca8cd130b3
+		summarizeBy: none
+		sourceColumn: view
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 06be4cf0-c304-4222-a4db-0fb434a2c4c1
+		summarizeBy: sum
+		sourceColumn: period_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_financial_overview = m
+		mode: import
+		source =
+				let
+				    Quarterly = Table.AddColumn(fct_financial_overview_quarterly, "view", each "Quarterly", type text),
+				    TTM       = Table.AddColumn(fct_financial_overview_ttm,       "view", each "TTM",       type text),
+				    Yearly    = Table.AddColumn(fct_financial_overview_yearly,    "view", each "Yearly",    type text),
+				
+				    Combined  = Table.Combine({Quarterly, TTM, Yearly}),
+				
+				    AddSortKey = Table.AddColumn(
+				        Combined,
+				        "period_sort",
+				        each [year] * 4 + (if [quarter] = null then 4 else [quarter]),
+				        Int64.Type
+				    ),
+				  #"Changed column type" = Table.TransformColumnTypes(AddSortKey, {{"year", Int64.Type}}),
+				  #"Replaced value" = Table.ReplaceValue(#"Changed column type", "Yearly", "Annual", Replacer.ReplaceText, {"view"}),
+				  #"Sorted rows" = Table.Sort(#"Replaced value", {{"period_sort", Order.Ascending}}),
+				  #"Replaced value 1" = Table.ReplaceValue(#"Sorted rows", "FY ", "", Replacer.ReplaceText, {"period"})
+				in
+				    #"Replaced value 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,82 @@
+table fct_efficiency_overview_ttm
+	lineageTag: 5bacaa41-000b-4c00-9401-eb7d7a701d38
+
+	column ticker
+		dataType: string
+		lineageTag: 63b55cfb-d770-400f-ae14-94ad128e2f88
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: 0315d2d4-89b9-4c4f-b58d-e5155c56402d
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: eaf14893-27f3-422f-b825-a1e47629a8eb
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b71b679-eeb9-42bc-a5e2-a8622252bd4c
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 944dfc85-357b-4454-84fb-6eb26ca683ad
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: a0a031eb-1712-4766-b7d1-b1962670eadf
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 52732fca-cb71-4941-9241-831176a5f1dd
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		variation Variation
+			isDefault
+			relationship: c4f61751-2f6f-416c-adb2-a01e318481cf
+			defaultHierarchy: LocalDateTable_b9d5039c-9431-4930-915e-1e0c9d0223da.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_efficiency_overview_ttm = m
+		mode: import
+		source =
+				let
+				  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+				  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_efficiency_overview_ttm", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

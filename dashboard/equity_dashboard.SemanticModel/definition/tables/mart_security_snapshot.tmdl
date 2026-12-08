@@ -1,0 +1,475 @@
+table mart_security_snapshot
+	lineageTag: 961b2b33-b2d1-454a-b70a-696efd121047
+
+	column ticker
+		dataType: string
+		lineageTag: 7610136d-3c7e-4ff1-a9d9-3cd75882429f
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_name
+		dataType: string
+		lineageTag: 5dcecd87-4abb-431e-9eed-bd3eacdba734
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange
+		dataType: string
+		lineageTag: c1f43005-4b7f-4fc7-82dc-f953d02dfe32
+		summarizeBy: none
+		sourceColumn: exchange
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 30ebfb57-4c0b-49af-b585-09f3400b672b
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 2e323c7e-2596-45b9-aebe-9ef6d688f2de
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry
+		dataType: string
+		lineageTag: 5154f6f8-a721-4ae0-9e07-eb83cb5f4853
+		summarizeBy: none
+		sourceColumn: industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column market
+		dataType: string
+		lineageTag: 264468af-53e9-4a39-aee8-0d03c32ee7d4
+		summarizeBy: none
+		sourceColumn: market
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 68c62a24-ef33-431a-9c4b-423a791a6a33
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_cap
+		dataType: int64
+		formatString: 0
+		lineageTag: 063aa772-85b8-4762-9d73-406d04eb22ab
+		summarizeBy: sum
+		sourceColumn: market_cap
+
+		annotation SummarizationSetBy = Automatic
+
+	column shares_outstanding
+		dataType: int64
+		formatString: 0
+		lineageTag: a3973d56-adfd-4014-9843-2641fc1ae753
+		summarizeBy: sum
+		sourceColumn: shares_outstanding
+
+		annotation SummarizationSetBy = Automatic
+
+	column dividend_yield
+		dataType: double
+		lineageTag: 4fbb7f8a-be2e-4089-b2c8-ba743d62a47a
+		summarizeBy: sum
+		sourceColumn: dividend_yield
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column beta
+		dataType: double
+		lineageTag: f2312e47-a1d2-4f05-94c4-83876b2756f4
+		summarizeBy: sum
+		sourceColumn: beta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pe
+		dataType: double
+		lineageTag: c5d11071-8ea9-489f-9535-68fae5fd780d
+		summarizeBy: sum
+		sourceColumn: pe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column forward_pe
+		dataType: double
+		lineageTag: a20e1cd5-d566-484d-aaae-696ce65b1244
+		summarizeBy: sum
+		sourceColumn: forward_pe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eps
+		dataType: double
+		lineageTag: 71774ef2-73a8-426c-aa2b-ed4232e0d942
+		summarizeBy: sum
+		sourceColumn: eps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column forward_eps
+		dataType: double
+		lineageTag: 0996249a-a73a-492e-9b8e-964fcc3dbc1a
+		summarizeBy: sum
+		sourceColumn: forward_eps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column peg_ratio
+		dataType: double
+		lineageTag: 1fd0ad62-f70b-49c8-baf9-7bacaec28b77
+		summarizeBy: sum
+		sourceColumn: peg_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column as_of_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a86a2957-c940-4c27-8c45-524aaa631e09
+		summarizeBy: none
+		sourceColumn: as_of_date
+
+		variation Variation
+			isDefault
+			relationship: 2aa5d7ca-162f-4a07-af88-20dacf319e92
+			defaultHierarchy: LocalDateTable_67cbbce7-b127-426b-9057-e1b2eb7df0a9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column close
+		dataType: double
+		lineageTag: 6650b51a-31e1-464f-8ea8-1dd8f1670201
+		summarizeBy: sum
+		sourceColumn: close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prev_close
+		dataType: double
+		lineageTag: 98a2d9fd-e7d7-41a6-937d-484807e194ea
+		summarizeBy: sum
+		sourceColumn: prev_close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column change
+		dataType: double
+		lineageTag: d54d8ed6-a63d-4177-ab94-42bb5719e039
+		summarizeBy: sum
+		sourceColumn: change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column change_pct
+		dataType: double
+		lineageTag: 947aa5de-d01c-448b-b990-e58ff07ac02d
+		summarizeBy: sum
+		sourceColumn: change_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column high_52w
+		dataType: double
+		lineageTag: d23d5f4e-968a-4a89-8a15-9c281f63e210
+		summarizeBy: sum
+		sourceColumn: high_52w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low_52w
+		dataType: double
+		lineageTag: 55e80c2f-9c57-492f-b0d1-09b3f04e6c8f
+		summarizeBy: sum
+		sourceColumn: low_52w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column range_position_52w
+		dataType: double
+		lineageTag: 92b351d8-8002-4016-affa-28186fe01392
+		summarizeBy: sum
+		sourceColumn: range_position_52w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_50
+		dataType: double
+		lineageTag: 17e9a233-9086-4e22-9167-8b928657aac0
+		summarizeBy: sum
+		sourceColumn: sma_50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_100
+		dataType: double
+		lineageTag: cb8693d8-d125-40af-8d8f-11fca4381f18
+		summarizeBy: sum
+		sourceColumn: sma_100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_200
+		dataType: double
+		lineageTag: 70204636-9d47-42b1-83e1-ac279f1877c4
+		summarizeBy: sum
+		sourceColumn: sma_200
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_from_sma_200
+		dataType: double
+		lineageTag: f8a96caf-3a4a-4d06-b40a-7a26e226f393
+		summarizeBy: sum
+		sourceColumn: pct_from_sma_200
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_200w
+		dataType: double
+		lineageTag: e27de3a7-4d81-4bed-ab22-fd82252010a8
+		summarizeBy: sum
+		sourceColumn: sma_200w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_from_sma_200w
+		dataType: double
+		lineageTag: 641f3e7d-b342-4f8b-8624-580e3eda911f
+		summarizeBy: sum
+		sourceColumn: pct_from_sma_200w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_50
+		dataType: double
+		lineageTag: b32d5bba-317d-4b3f-8b79-e8944b9f4e49
+		summarizeBy: sum
+		sourceColumn: ema_50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_100
+		dataType: double
+		lineageTag: e1c8078e-80b1-4fc6-bdc1-5be7fb1f2e1f
+		summarizeBy: sum
+		sourceColumn: ema_100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_200
+		dataType: double
+		lineageTag: 2de5abd0-6f5b-42ed-bf59-b4ccaf5fdc46
+		summarizeBy: sum
+		sourceColumn: ema_200
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_200w
+		dataType: double
+		lineageTag: 8a145adf-9980-4318-a543-e8fe4394cc40
+		summarizeBy: sum
+		sourceColumn: ema_200w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rsi_14
+		dataType: double
+		lineageTag: 5fd15b4c-7833-425d-92b0-81b20d7db491
+		summarizeBy: sum
+		sourceColumn: rsi_14
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_vol_50
+		dataType: double
+		lineageTag: 57a59da9-fe6f-4095-b81f-8a3059870d59
+		summarizeBy: sum
+		sourceColumn: avg_vol_50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rel_vol
+		dataType: double
+		lineageTag: afb3723a-8ee6-4bec-b6f8-e92e4ec12b24
+		summarizeBy: sum
+		sourceColumn: rel_vol
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column macd_hist
+		dataType: double
+		lineageTag: 6a43fa44-eb76-4226-80f0-5c0daecb6fd5
+		summarizeBy: sum
+		sourceColumn: macd_hist
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8a2deca6-9bb4-4251-bd33-7878911a34fe
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		variation Variation
+			isDefault
+			relationship: a14f9f36-9e85-4e7a-836c-92be0d65ca27
+			defaultHierarchy: LocalDateTable_5ee4a8e1-2dcf-4176-9cb9-3264a402fabf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_high
+		dataType: double
+		lineageTag: 62350cb9-bcb8-4622-9361-13f4e33e2f46
+		summarizeBy: sum
+		sourceColumn: target_high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target_low
+		dataType: double
+		lineageTag: 80fa228b-5500-4edc-89fa-4d001e521d73
+		summarizeBy: sum
+		sourceColumn: target_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target_mean
+		dataType: double
+		lineageTag: a3f217f1-171a-46c5-a123-0fb845ea5ff7
+		summarizeBy: sum
+		sourceColumn: target_mean
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target_median
+		dataType: double
+		lineageTag: b5772d18-a79a-4a5c-ae99-1d30fb474ef8
+		summarizeBy: sum
+		sourceColumn: target_median
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column analyst_rating
+		dataType: string
+		lineageTag: 81711715-de68-4cbc-b98b-5389e83bf0c8
+		summarizeBy: none
+		sourceColumn: analyst_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column analyst_rating_mean
+		dataType: double
+		lineageTag: 15683607-ab17-4bb6-8bf4-3c8c5aeda73f
+		summarizeBy: sum
+		sourceColumn: analyst_rating_mean
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column analyst_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 30d649f9-9bfc-4ac5-87d3-bf82461a5c5b
+		summarizeBy: sum
+		sourceColumn: analyst_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_security_snapshot = m
+		mode: import
+		source =
+				let
+				  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+				  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "mart_security_snapshot", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

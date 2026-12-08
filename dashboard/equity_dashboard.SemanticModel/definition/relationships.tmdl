@@ -1,0 +1,100 @@
+relationship 0ca3b18b-369f-4bdb-a07e-2a6472bc4cd4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_balance_sheet_decomposition_quarterly.data_updated_at
+	toColumn: LocalDateTable_30e7702e-87a9-4098-8600-04883c626d42.Date
+
+relationship d94cd0da-01ad-4e64-b478-9fd42a359151
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_earnings_waterfall_quarterly.data_updated_at
+	toColumn: LocalDateTable_4751c8c9-9f60-4c0e-97d1-9970ac4030c0.Date
+
+relationship f55bb88e-d95b-43ee-9165-3eb630741890
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_earnings_waterfall_ttm.data_updated_at
+	toColumn: LocalDateTable_5dbc57fb-42df-46d9-94f5-492c2628a506.Date
+
+relationship c4f61751-2f6f-416c-adb2-a01e318481cf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_efficiency_overview_ttm.data_updated_at
+	toColumn: LocalDateTable_b9d5039c-9431-4930-915e-1e0c9d0223da.Date
+
+relationship 39df364a-681b-4590-b648-d829b421ce66
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_free_cash_flow_analysis_quarterly.data_updated_at
+	toColumn: LocalDateTable_ec294760-b574-4234-90c0-8097b4995300.Date
+
+relationship c770ca7c-1e13-4a41-9ca4-0d9547928389
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_free_cash_flow_analysis_ttm.data_updated_at
+	toColumn: LocalDateTable_063ef048-287f-4d36-a4d0-79fe1a83a416.Date
+
+relationship 9a9e60e9-707e-4e7a-ab7e-ba5fcbab7c13
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_price_daily.date
+	toColumn: LocalDateTable_c2155f1a-5c1e-4c34-925a-6cfdd5d3eb60.Date
+
+relationship e6386e74-1195-4184-84e2-839287bc132b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_revenue_expenses_breakdown_quarterly.data_updated_at
+	toColumn: LocalDateTable_51f03201-609f-4e5f-96f3-4b0add8250f1.Date
+
+relationship a485344c-b809-46a7-93ea-ee78bd070941
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_revenue_expenses_breakdown_ttm.data_updated_at
+	toColumn: LocalDateTable_e5f7e3d4-ab56-4fbc-a068-eb4c8a1fb28e.Date
+
+relationship 2aa5d7ca-162f-4a07-af88-20dacf319e92
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_security_snapshot.as_of_date
+	toColumn: LocalDateTable_67cbbce7-b127-426b-9057-e1b2eb7df0a9.Date
+
+relationship a14f9f36-9e85-4e7a-836c-92be0d65ca27
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_security_snapshot.data_updated_at
+	toColumn: LocalDateTable_5ee4a8e1-2dcf-4176-9cb9-3264a402fabf.Date
+
+relationship AutoDetected_2e363afc-60ef-4f83-9972-0b9b48e1bf18
+	fromColumn: fct_balance_sheet_decomposition_quarterly.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship AutoDetected_83fa94f9-72b5-4a46-b51d-be74c7ad5837
+	fromColumn: fct_earnings_waterfall_quarterly.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship AutoDetected_35860f3c-76f3-4a31-8e24-0b532360f70a
+	fromColumn: fct_earnings_waterfall_ttm.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship AutoDetected_34717c2e-2e3d-4bcd-9b26-b82cfc95d51e
+	fromColumn: fct_efficiency_overview_ttm.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship AutoDetected_ac7d59d9-75c2-4abf-bcf7-a0b8a87470fd
+	fromColumn: fct_free_cash_flow_analysis_quarterly.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship AutoDetected_411b4cf6-3e90-4ba7-b0cc-11c779781d20
+	fromColumn: fct_free_cash_flow_analysis_ttm.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship AutoDetected_9aff9968-a022-4336-97ec-88ebc767720e
+	fromColumn: fct_price_daily.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship AutoDetected_ea2a293e-9530-4479-9d41-0fd52646231d
+	fromColumn: fct_revenue_expenses_breakdown_quarterly.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship AutoDetected_d8c13b4a-5c06-443d-9aca-cc02a972441e
+	fromColumn: fct_revenue_expenses_breakdown_ttm.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship 565a8091-ab6d-41b0-93ad-45ec73be8683
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_financial_overview.data_updated_at
+	toColumn: LocalDateTable_dbfab7b2-de7d-4342-8219-9318db2d6d31.Date
+
+relationship AutoDetected_27b00007-e4a7-450f-9a39-eb64fd4fc5e5
+	fromColumn: fct_financial_overview.ticker
+	toColumn: mart_security_snapshot.ticker
+

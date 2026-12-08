@@ -1,0 +1,42 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fct_balance_sheet_decomposition_quarterly","fct_earnings_waterfall_quarterly","fct_earnings_waterfall_ttm","fct_efficiency_overview_ttm","fct_financial_overview_quarterly","fct_financial_overview_ttm","fct_financial_overview_yearly","fct_free_cash_flow_analysis_quarterly","fct_free_cash_flow_analysis_ttm","fct_price_daily","fct_revenue_expenses_breakdown_quarterly","fct_revenue_expenses_breakdown_ttm","mart_security_snapshot","fct_financial_overview"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fct_balance_sheet_decomposition_quarterly
+ref table DateTableTemplate_da41549a-4f70-4035-93bc-bac1a0c02d3c
+ref table LocalDateTable_30e7702e-87a9-4098-8600-04883c626d42
+ref table fct_earnings_waterfall_quarterly
+ref table LocalDateTable_4751c8c9-9f60-4c0e-97d1-9970ac4030c0
+ref table fct_earnings_waterfall_ttm
+ref table LocalDateTable_5dbc57fb-42df-46d9-94f5-492c2628a506
+ref table fct_efficiency_overview_ttm
+ref table LocalDateTable_b9d5039c-9431-4930-915e-1e0c9d0223da
+ref table fct_free_cash_flow_analysis_quarterly
+ref table LocalDateTable_ec294760-b574-4234-90c0-8097b4995300
+ref table fct_free_cash_flow_analysis_ttm
+ref table LocalDateTable_063ef048-287f-4d36-a4d0-79fe1a83a416
+ref table fct_price_daily
+ref table LocalDateTable_c2155f1a-5c1e-4c34-925a-6cfdd5d3eb60
+ref table fct_revenue_expenses_breakdown_quarterly
+ref table LocalDateTable_51f03201-609f-4e5f-96f3-4b0add8250f1
+ref table fct_revenue_expenses_breakdown_ttm
+ref table LocalDateTable_e5f7e3d4-ab56-4fbc-a068-eb4c8a1fb28e
+ref table mart_security_snapshot
+ref table LocalDateTable_67cbbce7-b127-426b-9057-e1b2eb7df0a9
+ref table LocalDateTable_5ee4a8e1-2dcf-4176-9cb9-3264a402fabf
+ref table fct_financial_overview
+ref table LocalDateTable_dbfab7b2-de7d-4342-8219-9318db2d6d31
+
+ref cultureInfo en-US
+

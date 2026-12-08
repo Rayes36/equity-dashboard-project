@@ -1,0 +1,81 @@
+table fct_free_cash_flow_analysis_quarterly
+	lineageTag: 15e409a7-3746-4fea-96b5-6861f050fd69
+
+	column ticker
+		dataType: string
+		lineageTag: 04280046-879d-4aae-9ca0-7368b0519eba
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: 4228ba90-62ec-4145-8157-d178339a2cab
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: 7843fd6f-90af-46fc-9cfa-46b3e155411d
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: f809b4d1-e9af-4dc2-9fb7-9f20f78f8296
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 46956bce-aafc-4b17-95cf-f1d770d76751
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b5d31a9-1121-4777-a7e6-5e90ba7be9fa
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 68057d67-5042-4f2d-8aef-d4ebe76a6e95
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		variation Variation
+			isDefault
+			relationship: 39df364a-681b-4590-b648-d829b421ce66
+			defaultHierarchy: LocalDateTable_ec294760-b574-4234-90c0-8097b4995300.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_free_cash_flow_analysis_quarterly = m
+		mode: import
+		source =
+				let
+				  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+				  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_free_cash_flow_analysis_quarterly", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

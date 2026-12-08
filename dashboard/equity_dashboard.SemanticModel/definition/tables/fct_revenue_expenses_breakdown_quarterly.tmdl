@@ -1,0 +1,81 @@
+table fct_revenue_expenses_breakdown_quarterly
+	lineageTag: f12f3bf5-2a21-440d-863b-dfe1c2299ee2
+
+	column ticker
+		dataType: string
+		lineageTag: 2bea978f-b447-435b-b767-ae4815fe858c
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: 3eebf9cf-a317-4eb3-9d6a-341dc22266c3
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: f4c49bd9-d0f2-4162-b6b2-fc11a2399fe9
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: fadd558c-961e-4c4b-8171-e637e568fd5c
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f228966-d6a2-44ba-9580-790512fe6e70
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: 8123f613-dbfa-4595-a3d8-6ad4a6c6f9ff
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c9a312e0-76a8-4997-a2ce-69d2e6db9c9c
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		variation Variation
+			isDefault
+			relationship: e6386e74-1195-4184-84e2-839287bc132b
+			defaultHierarchy: LocalDateTable_51f03201-609f-4e5f-96f3-4b0add8250f1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_revenue_expenses_breakdown_quarterly = m
+		mode: import
+		source =
+				let
+				  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+				  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_revenue_expenses_breakdown_quarterly", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

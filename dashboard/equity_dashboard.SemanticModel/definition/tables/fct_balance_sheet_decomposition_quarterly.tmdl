@@ -1,0 +1,81 @@
+table fct_balance_sheet_decomposition_quarterly
+	lineageTag: b1b7fc73-101b-4ada-9d04-3cb00375124b
+
+	column ticker
+		dataType: string
+		lineageTag: 2af66c22-792e-4d6a-83fb-ed1e85d5bc8d
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: cf826758-e6f7-4b49-aa38-804e644aaf8b
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: ce6f4697-7599-4d25-8463-3d577820bf56
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: fe240827-87a9-4e3e-93d0-1b0c3fd59852
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a72dde-dbfd-40d3-96cf-bc93af9ef25c
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ec23e6c-274c-4d9d-8919-7d5a40de937a
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8df38713-652f-451f-8661-702eaf393128
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		variation Variation
+			isDefault
+			relationship: 0ca3b18b-369f-4bdb-a07e-2a6472bc4cd4
+			defaultHierarchy: LocalDateTable_30e7702e-87a9-4098-8600-04883c626d42.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_balance_sheet_decomposition_quarterly = m
+		mode: import
+		source =
+				let
+				  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+				  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_balance_sheet_decomposition_quarterly", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

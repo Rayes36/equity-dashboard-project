@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9f586c3ad4f9a76f6a0b",
+  "position": {
+    "x": 17.142857142857142,
+    "y": 624.28571428571433,
+    "z": 5000,
+    "height": 440,
+    "width": 618.57142857142856,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Revenue",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "name": "Custom",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "radius": 16
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAFAFA"
+              }
+            },
+            "transparency": 14
+          }
+        ]
+      }
+    },
+    "clusteredColumnChart": {
+      "clean": {
+        "categoryAxis": [
+          {
+            "show": false,
+            "outerPadding": 0,
+            "innerPadding": 15
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": false,
+            "showAxisTitle": false
+          }
+        ],
+        "labels": [
+          {
+            "show": false,
+            "transparency": 0
+          }
+        ],
+        "dataPoint": [
+          {
+            "fillTransparency": 0
+          }
+        ],
+        "zoom": [
+          {
+            "show": false
+          }
+        ],
+        "subTitle": [
+          {
+            "show": true,
+            "heading": "Heading3",
+            "bold": true,
+            "fontSize": 15,
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "divider": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "heading": "Heading3",
+            "bold": true,
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": 25
+          }
+        ]
+      }
+    }
+  }
+}

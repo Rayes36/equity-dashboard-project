@@ -1,0 +1,248 @@
+table fct_price_daily
+	lineageTag: 7fa19331-874d-417c-99ab-4732d3062af1
+
+	column ticker
+		dataType: string
+		lineageTag: b82c523e-52a5-4cbc-85da-ee07fa9d54e7
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f05fdaec-1b6d-435d-bd7b-60288586e8c5
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 9a9e60e9-707e-4e7a-ab7e-ba5fcbab7c13
+			defaultHierarchy: LocalDateTable_c2155f1a-5c1e-4c34-925a-6cfdd5d3eb60.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column close
+		dataType: double
+		lineageTag: 16f6c0f2-b892-4b31-ad73-f8c88cf01e26
+		summarizeBy: sum
+		sourceColumn: close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column adj_close
+		dataType: double
+		lineageTag: bcca269d-d21b-4efc-b8c7-4caa2f60b2a3
+		summarizeBy: sum
+		sourceColumn: adj_close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column daily_change_pct
+		dataType: double
+		lineageTag: 1112ffe2-2851-433b-ad7a-6d51626ed86e
+		summarizeBy: sum
+		sourceColumn: daily_change_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column high_52w
+		dataType: double
+		lineageTag: 7f986ac4-3db8-43a0-82df-12d512d0024c
+		summarizeBy: sum
+		sourceColumn: high_52w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low_52w
+		dataType: double
+		lineageTag: 6f8ec916-3ea4-4259-bdaa-6a12b96d257f
+		summarizeBy: sum
+		sourceColumn: low_52w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column range_position_52w
+		dataType: double
+		lineageTag: e444c0d6-0986-4f86-ad01-f254fe7261a3
+		summarizeBy: sum
+		sourceColumn: range_position_52w
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_50
+		dataType: double
+		lineageTag: a6e7b878-8e41-4942-a7ed-a0e61b7832a4
+		summarizeBy: sum
+		sourceColumn: sma_50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_100
+		dataType: double
+		lineageTag: 596c089a-5fc8-4586-947b-2f8478d1dab2
+		summarizeBy: sum
+		sourceColumn: sma_100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_200
+		dataType: double
+		lineageTag: d1d13e34-2d01-4f04-a241-d9fb92b4e498
+		summarizeBy: sum
+		sourceColumn: sma_200
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_from_sma_200
+		dataType: double
+		lineageTag: 494589d5-1df3-4487-a777-7c5fbccfdbdf
+		summarizeBy: sum
+		sourceColumn: pct_from_sma_200
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column above_sma_200
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d2d52640-c361-4e6c-b4f6-d43273ace44f
+		summarizeBy: none
+		sourceColumn: above_sma_200
+
+		annotation SummarizationSetBy = Automatic
+
+	column ema_50
+		dataType: double
+		lineageTag: 9109e677-bbe5-4431-90c9-ff4b354306f1
+		summarizeBy: sum
+		sourceColumn: ema_50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_100
+		dataType: double
+		lineageTag: df4a984d-a26c-4a09-9e3a-5c9b14a589e7
+		summarizeBy: sum
+		sourceColumn: ema_100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_200
+		dataType: double
+		lineageTag: c8fc1d3d-30f1-4b3a-b27d-9da03ade9f5e
+		summarizeBy: sum
+		sourceColumn: ema_200
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rsi_14
+		dataType: double
+		lineageTag: 24f12be9-efd1-4b7b-a594-709084b63616
+		summarizeBy: sum
+		sourceColumn: rsi_14
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column macd
+		dataType: double
+		lineageTag: 0c6551c1-eea0-4605-8535-e1cba0e9ee89
+		summarizeBy: sum
+		sourceColumn: macd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column macd_signal
+		dataType: double
+		lineageTag: 4d06f877-85ef-434c-81df-32ddef61ac9d
+		summarizeBy: sum
+		sourceColumn: macd_signal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column macd_hist
+		dataType: double
+		lineageTag: adb059a5-f905-4af1-ba8e-9d19684ea66e
+		summarizeBy: sum
+		sourceColumn: macd_hist
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cbd36f6-f6b1-475d-a85b-e15a4898952f
+		summarizeBy: sum
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_vol_50
+		dataType: double
+		lineageTag: 1ec91dbf-baad-49c7-901b-7268aa47f7af
+		summarizeBy: sum
+		sourceColumn: avg_vol_50
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rel_vol
+		dataType: double
+		lineageTag: 9c2d9144-a971-4cbf-aad3-b482e0f58d42
+		summarizeBy: sum
+		sourceColumn: rel_vol
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fct_price_daily = m
+		mode: import
+		source =
+				let
+				  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+				  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_price_daily", Kind = "Table"]}[Data]
+				in
+				  #"Navigation 3"
+
+	annotation PBI_ResultType = Table
+

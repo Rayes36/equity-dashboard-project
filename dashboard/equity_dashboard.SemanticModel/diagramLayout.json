@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 527,
+        "y": 324
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 633.65647903874,
+            "y": -50
+          },
+          "nodeIndex": "fct_balance_sheet_decomposition_quarterly",
+          "nodeLineageTag": "b1b7fc73-101b-4ada-9d04-3cb00375124b",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1361.0492202175587,
+            "y": 1120.0114234456444
+          },
+          "nodeIndex": "fct_earnings_waterfall_quarterly",
+          "nodeLineageTag": "6614e3d9-2e0c-46ee-9a7e-85d9c3c4255d",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 631.64543435449286,
+            "y": 254.22333832304525
+          },
+          "nodeIndex": "fct_earnings_waterfall_ttm",
+          "nodeLineageTag": "9d1d80a9-41e9-4e47-8c75-25b46da5a8a3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 827.76446321985873,
+            "y": 1641.4311298720427
+          },
+          "nodeIndex": "fct_efficiency_overview_ttm",
+          "nodeLineageTag": "5bacaa41-000b-4c00-9401-eb7d7a701d38",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 450.99479022149853
+          },
+          "nodeIndex": "fct_free_cash_flow_analysis_quarterly",
+          "nodeLineageTag": "15e409a7-3746-4fea-96b5-6861f050fd69",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1120.5079209647934,
+            "y": 1426.753448585943
+          },
+          "nodeIndex": "fct_free_cash_flow_analysis_ttm",
+          "nodeLineageTag": "067e021a-9cab-48c6-a923-b14811b15608",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1162.315769678969,
+            "y": 762.94475338085658
+          },
+          "nodeIndex": "fct_price_daily",
+          "nodeLineageTag": "7fa19331-874d-417c-99ab-4732d3062af1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 338.89668792562975,
+            "y": 447.37365820665173
+          },
+          "nodeIndex": "fct_revenue_expenses_breakdown_quarterly",
+          "nodeLineageTag": "f12f3bf5-2a21-440d-863b-dfe1c2299ee2",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 917.847236053582,
+            "y": 455.945403523016
+          },
+          "nodeIndex": "fct_revenue_expenses_breakdown_ttm",
+          "nodeLineageTag": "f208935b-e20a-464c-9ba9-3da3231772fd",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 585.33512874255541,
+            "y": 748.29374412497418
+          },
+          "nodeIndex": "mart_security_snapshot",
+          "nodeLineageTag": "961b2b33-b2d1-454a-b70a-696efd121047",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1595.0492202175587,
+            "y": 821.71556493602134
+          },
+          "nodeIndex": "fct_financial_overview",
+          "nodeLineageTag": "7b81b654-0e76-4260-a0e0-a3b3d704fb86",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
