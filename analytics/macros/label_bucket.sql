@@ -1,4 +1,4 @@
-{% macro label_bucket(source, labels, out_label, mode='sum', has_quarter=true) %}
+{% macro label_bucket(source, labels, out_label, mode='sum', has_quarter=true, value_expr='CAST(value AS BIGINT)') %}
 {%- set quarter_col = 'quarter,' if has_quarter else '' -%}
 {%- set group_cols = 'ticker, period, quarter, year' if has_quarter else 'ticker, period, year' -%}
 {%- if mode == 'priority' %}
