@@ -91,7 +91,9 @@ vars:
         - Prepaid Expense and Other Assets, Current
 
       # Non-current assets
-      ppe: Property, Plant and Equipment, Net
+      ppe: # PRIORITY
+        - Property, Plant and Equipment, Net
+        - Property, Plant, and Equipment and Finance Lease Right-of-Use Asset, after Accumulated Depreciation and Amortization
       intangibles: # SUM
         - Goodwill
         - Intangible Assets, Net (Excluding Goodwill)

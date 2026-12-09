@@ -111,20 +111,7 @@ non_current_assets_labels__assets_parent AS(
 ),
 
 ppe_labels__assets AS(
-  SELECT
-    ticker,
-    'PP&E' AS label,
-    period,
-    quarter,
-    year,
-    CAST(value AS BIGINT) AS value,
-    data_updated_at
-  FROM
-    latest
-  WHERE
-    label IN(
-      '{{ var('labels')['balance_sheet']['ppe'] }}'
-    )
+  {{ label_bucket('latest', var('labels')['balance_sheet']['ppe'], 'PP&E', mode='priority') }}
 ),
 
 intangibles_labels__assets AS(
