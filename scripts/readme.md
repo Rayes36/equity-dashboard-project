@@ -10,18 +10,31 @@ They rely on Databricks-specific features such as:
 - Workspace file paths
 - The installed Databricks Python environment
 
-Run both notebooks in a configured Databricks workspace.
+Run these notebooks in a configured Databricks workspace.
 
 ---
 
 ## 📓 Notebooks
 
-| Notebook | What it extracts |
+| Notebook | What it does |
 | --- | --- |
-| [`extract_financial_data_edgar.ipynb`](extract_financial_data_edgar.ipynb) | Quarterly and annual income statements, balance sheets, cash flow statements, and supplemental company facts from SEC filings using `edgartools` |
-| [`extract_price_data_yfinance.ipynb`](extract_price_data_yfinance.ipynb) | Security metadata, daily price history, security snapshots, and analyst price targets using `yfinance` |
+| [`check_new_filings.ipynb`](check_new_filings.ipynb) | Scans SEC EDGAR (7-day lookback) for new `10-K`, `10-Q`, `10-K/A`, and `10-Q/A` filings not yet in `processed_filings.json` |
+| [`check_new_tickers.ipynb`](check_new_tickers.ipynb) | Compares `tickers.csv` against `processed_tickers.json` and combines with the filings check into a single `has_new` task value |
+| [`extract_financial_data_edgar.ipynb`](extract_financial_data_edgar.ipynb) | Extracts quarterly and annual income statements, balance sheets, cash flow statements, and supplemental company facts from SEC filings using `edgartools` |
+| [`extract_price_data_yfinance.ipynb`](extract_price_data_yfinance.ipynb) | Extracts security metadata, daily price history, security snapshots, and analyst price targets using `yfinance` |
+| [`mark_filings_processed.ipynb`](mark_filings_processed.ipynb) | Records processed filing accessions and the current ticker list to state files after a successful EDGAR extraction |
 
-Both notebooks read their ticker list from `tickers.csv`. The tickers are selected and sorted by market capitalization within each industry.
+These notebooks read their ticker list from `tickers.csv` (except `mark_filings_processed.ipynb`, which also reads `tickers.csv` to snapshot the extracted ticker set). The tickers are selected and sorted by market capitalization within each industry.
+
+---
+
+## 🔍 Change Detection & State Tracking
+
+To avoid running full EDGAR extractions on days with no new filings or ticker additions, three notebooks manage change detection and pipeline state using Databricks job task values (`dbutils.jobs.taskValues`) and JSON state files in `/Volumes/raw/equity_dashboard_edgar/files`:
+
+- [`check_new_filings.ipynb`](check_new_filings.ipynb) — Read-only check using `edgartools` (5 requests/sec limit) over a 7-day lookback window for `10-K`, `10-Q`, `10-K/A`, and `10-Q/A` filings whose accession numbers are not in `processed_filings.json`. Publishes `has_new`, `tickers`, and `accessions` task values.
+- [`check_new_tickers.ipynb`](check_new_tickers.ipynb) — Compares `tickers.csv` against `processed_tickers.json` to detect added or removed tickers (removals are logged but do not trigger re-extraction). Combines `new_tickers` with `check_new_filings-edgar`'s `has_new` value and publishes `has_new` and `new_tickers` task values to gate the EDGAR extraction.
+- [`mark_filings_processed.ipynb`](mark_filings_processed.ipynb) — Runs after a successful EDGAR extraction to append the run's `accessions` to `processed_filings.json` and overwrite `processed_tickers.json` with the current sorted list from `tickers.csv`.
 
 ---
 

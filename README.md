@@ -1,7 +1,5 @@
 # 📈 Equity Dashboard Project
 
-> **Explore the data lineage:** [View the full lineage DAG](https://rayes36.github.io/equity-dashboard-project/lineage/DAG_equity_dashboard_full_lineage.html)
-
 This project builds an equity analytics data pipeline using company filings from the SEC and market data from Yahoo Finance. It extracts the data in Databricks, then uses dbt to shape it into analysis-ready models.
 
 ## What this project covers
@@ -54,6 +52,14 @@ The dbt project separates models into `staging`, `intermediate`, and `marts` sch
 
 > The notebooks in `scripts/` are Databricks notebooks, not standalone local scripts. They use Databricks features such as the `spark` session, workspace file paths, and Unity Catalog Volumes.
 
+## 🔀 Job orchestration DAG
+
+The Databricks job (`equity_dashboard_pipeline`) runs daily at 06:00 AM (`UTC+07:00 — Asia/Jakarta`) and routes between a full build (when new SEC filings or tickers are detected) and a price-only build (if theres no new sec filings):
+
+![Job orchestration DAG](img/job_dag.png)
+
+> **Explore the job DAG:** [View the pipeline job DAG](https://rayes36.github.io/equity-dashboard-project/dag/equity_pipeline_dag.html)
+
 ## 🚀 Run the pipeline
 
 ### 1. Extract the source data
@@ -102,6 +108,14 @@ The marts are grouped by analysis topic:
 | `price` | Security and price analysis |
 
 Financial statement labels can vary across companies and filings. The project centralizes label mappings in [`analytics/vars.yml`](analytics/vars.yml) so the dbt models can map XBRL labels into consistent analytical fields.
+
+## 🔗 Data lineage
+
+Interactive end-to-end dbt lineage graph tracing every model from raw EDGAR and Yahoo Finance sources through `staging`, `intermediate`, and `marts` to the PowerBI visualization layer, with layer filters, search, and upstream/downstream inspection:
+
+![Data lineage DAG](img/lineage_dag.png)
+
+> **Explore the data lineage:** [View the full lineage DAG](https://rayes36.github.io/equity-dashboard-project/lineage/DAG_equity_dashboard_full_lineage.html)
 
 ## 📖 Docs
 

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>equity_dashboard_pipeline — Job DAG</title>
+<script>try{var t=localStorage.getItem('dagTheme');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
+<style>
+:root{--bg:#efeeea;--dot:#d8d5cf;--card:#f9f8f6;--panel:#f3f2ef;--line:#dbd8d2;--tx:#2b2b2b;--mut:#646464;--edge:#b9b5ad;--chip:#e9e7e3;--ok:#10b981;--bad:#ef4444}
+.dark{--bg:#171717;--dot:#2e2e2e;--card:#242424;--panel:#1c1c1c;--line:#3b3b3b;--tx:#ececec;--mut:#a3a3a3;--edge:#555;--chip:#2d2d2d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:13px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;gap:12px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:15px;margin:0;font-weight:700}.sub{color:var(--mut);font-size:11px}
+.sp{flex:1}.seg{display:flex;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:3px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.seg button{border:0;background:none;border-radius:7px;padding:4px 10px;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--tx);font-weight:600;box-shadow:0 1px 2px #0002}
+button:hover{border-color:#6366f1}
+#banner{padding:6px 16px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line);background:var(--panel)}
+#banner b{color:var(--tx)}
+main{flex:1;display:flex;min-height:0;position:relative}
+#vp{flex:1;position:relative;overflow:hidden;cursor:grab;background:var(--bg) radial-gradient(var(--dot) 1px,transparent 1px) 0 0/22px 22px}
+#vp:active{cursor:grabbing}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;width:2000px;height:520px}
+#edges{position:absolute;left:0;top:0;overflow:visible}
+.node{position:absolute;width:240px;height:88px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px 16px;cursor:pointer;box-shadow:0 1px 3px #0001;transition:opacity .15s,border-color .15s}
+.node:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--g)}
+.node:hover,.node.sel{border-color:var(--g);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 30%,transparent)}
+.node .nm{font:600 13px ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .ty{color:var(--mut);font-size:11px;margin-top:2px}
+.node .ft{position:absolute;left:16px;right:12px;bottom:8px;display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.node.gate{border-color:#f59e0b88;background:color-mix(in srgb,#f59e0b 8%,var(--card))}
+.node.dim{opacity:.28}
+.node.ex{border-style:dashed;opacity:.5}.node.fail{border-color:var(--bad)}.node.skip{opacity:.5}
+.st{font-weight:600}.st.ok{color:var(--ok)}.st.fail{color:var(--bad)}.st.ex,.st.skip{color:var(--mut)}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:10px;padding:1px 6px;border-radius:9px;background:var(--card);border:1px solid var(--line);color:var(--mut);white-space:nowrap;pointer-events:none}
+.lbl.t{color:#059669;border-color:#10b981;font-weight:700}.lbl.f{color:#dc2626;border-color:#ef4444;font-weight:700}
+path.e{fill:none;stroke:var(--edge);stroke-width:1.6;transition:all .15s}
+path.e.on{stroke:var(--ok);stroke-width:3}path.e.off{opacity:.25;stroke-dasharray:5 5}path.e.hl{stroke:#6366f1;stroke-width:3;opacity:1;stroke-dasharray:none}path.e.dim{opacity:.12}
+#ctl{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;z-index:5}
+#leg{position:absolute;left:12px;top:12px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;gap:12px;flex-wrap:wrap;font-size:11px;max-width:70%}
+#leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--g)}
+
+/* Side Inspector */
+aside{width:430px;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;box-shadow:-8px 0 24px #0002;transition:margin .2s}
+aside.c{margin-right:-431px}
+#tab{position:absolute;right:0;top:90px;z-index:6;border-radius:12px 0 0 12px;border-right:0;padding:12px 6px}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
+.ico{width:48px;height:48px;border-radius:16px;background:var(--chip);color:var(--mut);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.empty h3{margin:0;font-size:14px;font-weight:600;color:var(--tx)}
+.empty p{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.sum{margin-top:24px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left}
+.sum .hd{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:8px}
+.sum div.r{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;color:var(--mut)}.sum b{color:var(--tx)}
+
+.ih{padding:16px 18px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;justify-content:space-between;gap:10px;align-items:flex-start;position:relative}
+.ih:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g)}
+.ih-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;color:#fff;background:var(--g)}
+.type-tag{font-size:11.5px;color:var(--mut);font-weight:500}
+aside h2{font:700 15px/1.35 ui-monospace,Menlo,monospace;margin:0;word-break:break-word;color:var(--tx)}
+.pth{margin-top:8px;padding:6px 9px;background:var(--chip);border:1px solid var(--line);border-radius:8px;font:11.5px/1.45 ui-monospace,Menlo,monospace;color:var(--tx);word-break:break-word}
+.x{border:0;background:none;color:var(--mut);font-size:16px;padding:4px 8px;border-radius:6px;line-height:1}
+.x:hover{background:var(--chip);color:var(--tx)}
+
+.ib{flex:1;overflow-y:auto;padding:16px 18px 24px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.meta-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.meta-lbl{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:3px}
+.meta-val{font-size:12.5px;font-weight:500;color:var(--tx);line-height:1.4;word-break:break-word}
+
+.sec{margin-top:16px}
+.sec-h{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 0 7px}
+.card-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.6;color:var(--tx)}
+.io-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.io-item{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.5;color:var(--tx)}
+.io-dot{width:6px;height:6px;border-radius:50%;background:var(--g);margin-top:7px;flex-shrink:0;opacity:.8}
+.io-item span{min-width:0;word-break:break-word}
+code{font:11.5px/1.4 ui-monospace,Menlo,monospace;background:var(--chip);border:1px solid var(--line);padding:1px 6px;border-radius:6px;word-break:break-word;color:var(--tx)}
+
+.dep-list{display:flex;flex-direction:column;gap:6px}
+.dep-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.dep-btn:hover{border-color:var(--dg, #6366f1);background:var(--chip)}
+.dep-l{display:flex;align-items:center;gap:8px;min-width:0}
+.dep-dot{width:8px;height:8px;border-radius:3px;background:var(--dg);flex-shrink:0}
+.dep-nm{font:600 12px ui-monospace,Menlo,monospace;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dep-meta{font-size:11px;color:var(--mut);flex-shrink:0}
+.none{font-size:12px;color:var(--mut);padding:4px 2px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>equity_dashboard_pipeline</h1><div class="sub">Runs every day at 06:00 AM (UTC+07:00 — Asia/Jakarta)</div></div>
+  <div class="sp"></div>
+  <div class="seg" id="scn"></div>
+  <button id="theme" title="Toggle dark mode">◐</button>
+</header>
+<div id="banner"></div>
+<main>
+  <div id="vp">
+    <div id="leg"></div>
+    <div id="stage"><svg id="edges" width="2000" height="520"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs></svg></div>
+    <div id="ctl"><button id="zi">＋</button><button id="zo">－</button><button id="fit">Fit</button></div>
+    <button id="tab" title="Show / hide inspector">›</button>
+  </div>
+  <aside id="insp"></aside>
+</main>
+<script>
+const G={ext:['Data extraction','#10b981'],det:['Change detection','#0ea5e9'],dec:['Decision','#f59e0b'],st:['State / memory','#a855f7'],tr:['Transformation','#f97316']};
+const W=240,H=88;
+const N={
+n1:{n:'extract_price_data-yfinance',g:'ext',t:'Notebook task',x:40,y:60,u:'~3–4 min',f:'…/python files/extract_price_data_yfinance',
+  d:'Full refresh of market data from yfinance for every ticker in <code>tickers.csv</code>: ~11 years of daily OHLCV plus security info and analyst price targets.',
+  r:['<code>tickers.csv</code>'],
+  p:['<code>raw.equity_dashboard_yfinance.raw_dim_security</code>','<code>raw_dim_date</code>','<code>raw_fact_price_daily</code>','<code>raw_fact_security_snapshot</code>','<code>raw_fact_price_targets</code>'],
+  rif:'<code>ALL_SUCCESS</code> (no dependencies)'},
+n2:{n:'check_new_filings-edgar',g:'det',t:'Notebook task',x:300,y:300,u:'~1 min',f:'python files/check_new_filings',
+  d:'Scans EDGAR for <code>10-K</code>, <code>10-Q</code>, <code>10-K/A</code>, and <code>10-Q/A</code> filings from the last 7 days for tickers in <code>tickers.csv</code>, excluding accessions already in the state file. Read-only: extracts nothing.',
+  r:['<code>/Volumes/raw/equity_dashboard_edgar/files/processed_filings.json</code> (read-only, never writes it)'],
+  p:['Task value <code>has_new</code> (bool)','Task value <code>tickers</code> (list)','Task value <code>accessions</code> (list)'],
+  rif:'<code>ALL_SUCCESS</code> · env: <code>check_new_filings-edgar_environment</code>'},
+n3:{n:'check_new_tickers',g:'det',t:'Notebook task',x:580,y:300,u:'seconds',f:'python files/check_new_tickers',
+  d:'Diffs <code>tickers.csv</code> against the tickers covered by the last successful extraction, then combines with the filings verdict into one gate value. Logs removed tickers (removals do not trigger re-extraction).',
+  r:['<code>processed_tickers.json</code> state file','Task value <code>has_new</code> from <code>check_new_filings-edgar</code>'],
+  p:['Task value <code>has_new</code> (new filings OR new tickers)','Task value <code>new_tickers</code> (list)'],
+  rif:'<code>ALL_SUCCESS</code>'},
+n4:{n:'has_new_filings',g:'dec',t:'Condition task (the gate)',x:860,y:290,u:'instant',gate:1,f:'{{tasks.check_new_tickers.values.has_new}} EQUAL_TO "true"',
+  d:'Routes the run. Task values arrive as lowercase strings, so booleans serialize to <code>"true"</code> / <code>"false"</code> and this is a string comparison.',
+  r:['<code>check_new_tickers.values.has_new</code>'],
+  p:['Outcome <code>true</code> → extraction path (<code>extract_financial_data-edgar</code>)','Outcome <code>false</code> → price-only path (<code>build_price_data_marts_only</code>)'],
+  rif:'<code>ALL_SUCCESS</code>'},
+n5:{n:'extract_financial_data-edgar',g:'ext',t:'Notebook task',x:1140,y:330,u:'~6–8 min',f:'python files/extract_financial_data_edgar',
+  d:'Full refresh of EDGAR financial statements for ALL tickers in <code>tickers.csv</code>, not just those that filed. Melts statements to long format (43 quarterly / 10 yearly periods) and fetches supplemental facts incl. capex concepts. Rate-limited to 5 req/sec. Uses <code>CREATE OR REPLACE TABLE</code>, so added tickers appear and removed ones disappear.',
+  r:['<code>tickers.csv</code>'],
+  p:['<code>raw.equity_dashboard_edgar.raw_income_statements_{quarterly,yearly}</code>','<code>raw_balance_sheets_{quarterly,yearly}</code>','<code>raw_cash_flows_{quarterly,yearly}</code>','<code>raw_supplemental_facts</code>','Parquet files in <code>/Volumes/raw/equity_dashboard_edgar/files/</code>'],
+  rif:'<code>ALL_SUCCESS</code> · <code>has_new_filings</code> = <code>true</code>'},
+n6:{n:'mark_filings_processed',g:'st',t:'Notebook task',x:1420,y:330,u:'seconds',f:'python files/mark_filings_processed',
+  d:'The pipeline’s memory / commit point. Runs only after a fully successful extraction and records what was done so nothing is re-extracted tomorrow.',
+  r:['This run’s new accessions','Current <code>tickers.csv</code>'],
+  p:['<code>processed_filings.json</code> (append-only new accessions)','<code>processed_tickers.json</code> (full rewrite = current <code>tickers.csv</code> list)'],
+  rif:'<code>ALL_SUCCESS</code>'},
+n7:{n:'build_full_marts',g:'tr',t:'dbt task',x:1700,y:160,u:'~7 min',f:'dbt deps → dbt debug → dbt build',
+  d:'Full dbt build of every model. Depends on BOTH <code>mark_filings_processed</code> and <code>extract_price_data-yfinance</code>, so it only runs when both extractions succeeded.',
+  r:['Repo <code>analytics/</code> (git <code>main</code>)','Warehouse <code>ba93bd368033f882</code>','Catalog <code>prod</code> · env <code>dbt-default</code>'],
+  p:['<code>staging_</code>, <code>intermediate_</code>, and <code>marts_equity_dashboard</code> schemas in catalog <code>prod</code>'],
+  rif:'<code>ALL_SUCCESS</code>'},
+n8:{n:'build_price_data_marts_only',g:'tr',t:'dbt task',x:1140,y:30,u:'~2–3 min',f:'dbt build --select +fct_price_daily +mart_security_snapshot',
+  d:'Price marts only, including their upstream staging models. Runs whenever the EDGAR extraction did not run (quiet day).',
+  r:['Same repo, warehouse, catalog, and environment as <code>build_full_marts</code>'],
+  p:['<code>fct_price_daily</code>','<code>mart_security_snapshot</code>'],
+  rif:'<code>ALL_SUCCESS</code> · <code>has_new_filings</code> = <code>false</code>'}};
+const E=[['n1','n2'],['n1','n7'],['n1','n8'],['n2','n3'],['n3','n4'],['n4','n5','true'],['n4','n8','false'],['n5','n6'],['n6','n7']];
+const S={
+all:{l:'All tasks',d:'Every task and edge. Pick an outcome to see which tasks run.'},
+A:{l:'Price + financial data',gate:'true',ok:['n1','n2','n3','n4','n5','n6','n7'],ex:['n8'],d:'<b>Build price and financial data.</b> New filings or tickers → full EDGAR refresh → state files updated → <b>build_full_marts</b> builds every model, price marts included.'},
+B:{l:'Price data only',gate:'false',ok:['n1','n2','n3','n4','n8'],ex:['n5','n6','n7'],d:'<b>Build price data only.</b> Nothing new on EDGAR → financial extraction is skipped → <b>build_price_data_marts_only</b> builds just the price marts (~8–10 min total).'}};
+let sc='all',sel=null,sx=1,px=0,py=0;
+const $=id=>document.getElementById(id),vp=$('vp'),stage=$('stage'),svg=$('edges');
+// nodes
+Object.entries(N).forEach(([k,v])=>{const d=document.createElement('div');d.className='node'+(v.gate?' gate':'');d.id=k;d.style.cssText=`left:${v.x}px;top:${v.y}px;--g:${G[v.g][1]}`;
+d.innerHTML=`<div class="nm" title="${v.n}">${v.gate?'◆ ':''}${v.n}</div><div class="ty">${v.t}</div><div class="ft"><span>${v.u}</span><span class="st"></span></div>`;
+d.onclick=e=>{e.stopPropagation();select(k)};stage.appendChild(d)});
+// edges
+const pt=(a,b,e)=>{const A=N[a],B=N[b];const off=e[2]==='true'?.72:e[2]==='false'?.86:.5;const x1=A.x+W,y1=A.y+H*off,x2=B.x,y2=B.y+H/2,m=Math.max(60,(x2-x1)/2);return{d:`M${x1} ${y1}C${x1+m} ${y1} ${x2-m} ${y2} ${x2} ${y2}`,mx:(x1+x2)/2,my:(y1+y2)/2}};
+const paths=E.map(e=>{const p=pt(e[0],e[1],e),el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',p.d);el.setAttribute('marker-end','url(#ar)');svg.appendChild(el);
+const l=document.createElement('div');l.className='lbl'+(e[2]==='true'?' t':e[2]==='false'?' f':'');l.textContent=e[2]||'ALL_SUCCESS';l.style.cssText=`left:${p.mx}px;top:${p.my}px`;if(!e[2])l.style.opacity='.0';stage.appendChild(l);return{el,l}});
+// legend & scenarios
+$('leg').innerHTML=Object.values(G).map(g=>`<span style="--g:${g[1]}"><i></i>${g[0]}</span>`).join('')+'<span>Edges: ALL_SUCCESS unless labelled true / false</span>';
+$('scn').innerHTML=Object.entries(S).map(([k,v])=>`<button data-k="${k}">${v.l}</button>`).join('');
+$('scn').onclick=e=>{const k=e.target.dataset.k;if(k){sc=k;render()}};
+const rel=id=>{const s=new Set([id]);E.forEach(([a,b])=>{if(a===id)s.add(b);if(b===id)s.add(a)});return s};
+const stOf=k=>{const s=S[sc];if(sc==='all')return'';return s.ok.includes(k)?'ok':(s.fail||[]).includes(k)?'fail':(s.ex||[]).includes(k)?'ex':'skip'};
+const stTxt={ok:'✓ Success',fail:'✕ Failed',ex:'Skipped',skip:'Not run'};
+function render(){const s=S[sc];document.querySelectorAll('#scn button').forEach(b=>b.classList.toggle('on',b.dataset.k===sc));$('banner').innerHTML=s.d;
+const r=sel?rel(sel):null;
+Object.keys(N).forEach(k=>{const d=$(k),st=stOf(k);d.className='node'+(N[k].gate?' gate':'')+(st?' '+st:'')+(k===sel?' sel':'')+(r&&!r.has(k)?' dim':'');const t=d.querySelector('.st');t.className='st '+st;t.textContent=stTxt[st]||''});
+E.forEach((e,i)=>{let c='e';if(sc!=='all'){const live=(s.ok.includes(e[0]))&&(s.ok.includes(e[1])||(s.fail||[]).includes(e[1]))&&(!e[2]||e[2]===s.gate);c+=live?' on':' off'}
+const tc=sel&&(e[0]===sel||e[1]===sel);if(sel)c+=tc?' hl':' dim';paths[i].el.setAttribute('class',c);paths[i].l.style.opacity=sel?(tc?1:(e[2]?.15:0)):(e[2]?(c.includes('off')?.35:1):0)});
+inspect()}
+function select(k){sel=k===sel?null:k;render()}
+function ioList(items){return `<ul class="io-list">${items.map(t=>`<li class="io-item"><i class="io-dot"></i><span>${t}</span></li>`).join('')}</ul>`}
+function depList(ids,arrow){if(!ids.length)return'<div class="none">None</div>';return `<div class="dep-list">${ids.map(i=>{const n=N[i];return `<button class="dep-btn" data-k="${i}" style="--dg:${G[n.g][1]}"><span class="dep-l"><i class="dep-dot"></i><span class="dep-nm">${arrow} ${n.n}</span></span><span class="dep-meta">${n.u}</span></button>`}).join('')}</div>`}
+function inspect(){const a=$('insp');
+if(!sel){a.innerHTML=`<div class="empty"><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg></div>
+<h3>Inspect Any Task</h3><p>Click any task in the DAG to highlight its full upstream &amp; downstream path, and view what it reads, produces, and when it runs.</p>
+<div class="sum"><div class="hd">Pipeline Summary</div><div class="r"><span>Total Tasks:</span><b>${Object.keys(N).length}</b></div><div class="r"><span>Dependencies:</span><b>${E.length}</b></div><div class="r"><span>Task Groups:</span><b>${Object.keys(G).length}</b></div></div></div>`;return}
+const v=N[sel],ups=E.filter(e=>e[1]===sel).map(e=>e[0]),dn=E.filter(e=>e[0]===sel).map(e=>e[1]),st=stOf(sel);
+a.innerHTML=`<div class="ih" style="--g:${G[v.g][1]}"><div style="min-width:0;flex:1"><div class="ih-top"><span class="badge">${G[v.g][0]}</span><span class="type-tag">${v.t}${st?' · <span class="st '+st+'">'+stTxt[st]+'</span>':''}</span></div><h2>${v.n}</h2><div class="pth">${v.f}</div></div><button class="x" data-x="1" title="Close (Esc)">✕</button></div>
+<div class="ib" style="--g:${G[v.g][1]}">
+<div class="meta-grid"><div class="meta-card"><div class="meta-lbl">Duration</div><div class="meta-val">${v.u}</div></div><div class="meta-card"><div class="meta-lbl">Run if</div><div class="meta-val">${v.rif}</div></div></div>
+<div class="sec"><div class="sec-h">What it does</div><div class="card-box">${v.d}</div></div>
+<div class="sec"><div class="sec-h">Reads</div><div class="card-box">${ioList(v.r)}</div></div>
+<div class="sec"><div class="sec-h">Produces</div><div class="card-box">${ioList(v.p)}</div></div>
+<div class="sec"><div class="sec-h">Upstream (${ups.length})</div>${depList(ups,'←')}</div>
+<div class="sec"><div class="sec-h">Downstream (${dn.length})</div>${depList(dn,'→')}</div>
+</div>`;
+const ib=a.querySelector('.ib');if(ib)ib.scrollTop=0}
+$('insp').onclick=e=>{if(e.target.closest('[data-x]')){sel=null;render();return}const btn=e.target.closest('[data-k]');if(btn){sel=btn.dataset.k;render()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){sel=null;render()}});
+// pan / zoom
+const apply=()=>stage.style.transform=`translate(${px}px,${py}px) scale(${sx})`;
+function fit(){const r=vp.getBoundingClientRect();sx=Math.min(r.width/1980,r.height/520,1.2);px=(r.width-1980*sx)/2+10*sx;py=(r.height-500*sx)/2+4;apply()}
+function zoom(f,cx,cy){const r=vp.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const n=Math.min(2.5,Math.max(.25,sx*f));px=cx-(cx-px)*n/sx;py=cy-(cy-py)*n/sx;sx=n;apply()}
+vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoom(e.deltaY<0?1.1:.91,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let dr=null,mv=0;vp.onmousedown=e=>{dr=[e.clientX-px,e.clientY-py];mv=0;dn0=[e.clientX,e.clientY]};let dn0;
+addEventListener('mousemove',e=>{if(!dr)return;px=e.clientX-dr[0];py=e.clientY-dr[1];mv=Math.hypot(e.clientX-dn0[0],e.clientY-dn0[1]);apply()});
+addEventListener('mouseup',()=>dr=null);
+vp.onclick=e=>{if(mv>4||e.target.closest('button,.node,#leg'))return;if(sel){sel=null;render()}};
+$('zi').onclick=()=>zoom(1.2);$('zo').onclick=()=>zoom(.83);$('fit').onclick=fit;addEventListener('resize',fit);
+$('tab').onclick=()=>{const c=$('insp').classList.toggle('c');$('tab').textContent=c?'‹':'›';setTimeout(fit,220)};
+$('theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('dagTheme',d?'dark':'light')}catch(e){}};
+render();fit();
+</script>
+</body>
+</html>
