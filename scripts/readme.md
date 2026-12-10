@@ -20,8 +20,8 @@ Run these notebooks in a configured Databricks workspace.
 | --- | --- |
 | [`check_new_filings.ipynb`](check_new_filings.ipynb) | Scans SEC EDGAR (7-day lookback) for new `10-K`, `10-Q`, `10-K/A`, and `10-Q/A` filings not yet in `processed_filings.json` |
 | [`check_new_tickers.ipynb`](check_new_tickers.ipynb) | Compares `tickers.csv` against `processed_tickers.json` and combines with the filings check into a single `has_new` task value |
-| [`extract_financial_data_edgar.ipynb`](extract_financial_data_edgar.ipynb) | Extracts quarterly and annual income statements, balance sheets, cash flow statements, and supplemental company facts from SEC filings using `edgartools` |
-| [`extract_price_data_yfinance.ipynb`](extract_price_data_yfinance.ipynb) | Extracts security metadata, daily price history, security snapshots, and analyst price targets using `yfinance` |
+| [`extract_financial_data_edgar.ipynb`](extract_financial_data_edgar.ipynb) | Extracts quarterly and annual income statements, balance sheets, cash flow statements, and supplemental company facts from SEC filings using [`edgartools`](https://edgartools.readthedocs.io/en/latest/) |
+| [`extract_price_data_yfinance.ipynb`](extract_price_data_yfinance.ipynb) | Extracts security metadata, daily price history, security snapshots, and analyst price targets using [`yfinance`](https://ranaroussi.github.io/yfinance/#) |
 | [`mark_filings_processed.ipynb`](mark_filings_processed.ipynb) | Records processed filing accessions and the current ticker list to state files after a successful EDGAR extraction |
 
 These notebooks read their ticker list from `tickers.csv` (except `mark_filings_processed.ipynb`, which also reads `tickers.csv` to snapshot the extracted ticker set). The tickers are selected and sorted by market capitalization within each industry.
@@ -49,7 +49,7 @@ It loads:
 - Quarterly and annual cash flow statements
 - Supplemental SEC company facts that may not appear consistently in rendered statements
 
-The notebook uses `edgartools` and is configured with a 5-request-per-second EDGAR rate limit. An SEC-compliant name and email identity must be configured before running it.
+The notebook uses [`edgartools`](https://edgartools.readthedocs.io/en/latest/) and is configured with a 5-request-per-second EDGAR rate limit. An SEC-compliant name and email identity must be configured before running it.
 
 The extraction skips duplicate tickers and foreign issuers that do not file the expected 8-K or 10-K forms.
 
@@ -57,7 +57,7 @@ The extraction skips duplicate tickers and foreign issuers that do not file the 
 
 ## 💹 Yahoo Finance Extractor
 
-[`extract_price_data_yfinance.ipynb`](extract_price_data_yfinance.ipynb) retrieves market and security data using `yfinance`.
+[`extract_price_data_yfinance.ipynb`](extract_price_data_yfinance.ipynb) retrieves market and security data using [`yfinance`](https://ranaroussi.github.io/yfinance/#).
 
 It builds:
 

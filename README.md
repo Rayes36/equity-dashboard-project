@@ -19,7 +19,7 @@ The notebooks collect raw data and write it to Databricks. dbt then transforms t
 
 | Stage | What happens | Main tools |
 | --- | --- | --- |
-| **Extract** | Collect SEC filing facts and market data for the configured tickers | EDGAR, `yfinance`, pandas |
+| **Extract** | Collect SEC filing facts and market data for the configured tickers | [`edgartools`](https://edgartools.readthedocs.io/en/latest/), [`yfinance`](https://ranaroussi.github.io/yfinance/#), pandas |
 | **Load** | Write Parquet files and create raw tables in Databricks Unity Catalog | Databricks Volumes, Spark |
 | **Transform** | Clean and organize source data through staging and intermediate models | dbt |
 | **Visualized** | Build dashboard for financial and price analysis | PowerBI |
@@ -121,7 +121,7 @@ Interactive end-to-end dbt lineage graph tracing every model from raw EDGAR and 
 
 Structure, tests, and column descriptions were written along the way — the docs site is a rendering of work already done:
 
-**→ [rayes36.github.io/equity-dashboard-project/](https://rayes36.github.io/equity-dashboard-project/)**
+> **→ [rayes36.github.io/equity-dashboard-project/](https://rayes36.github.io/equity-dashboard-project/)**
 
 The site shows:
 

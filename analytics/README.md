@@ -36,6 +36,16 @@ Analysis marts
 
 ---
 
+## 🔗 Data Lineage
+
+Interactive end-to-end dbt lineage graph tracing every model from raw EDGAR and Yahoo Finance sources through `staging`, `intermediate`, and `marts` to the Power BI visualization layer, with layer filters, search, and upstream/downstream inspection:
+
+![Data lineage DAG](../img/lineage_dag.png)
+
+> **Explore the data lineage:** [View the interactive lineage DAG](https://rayes36.github.io/equity-dashboard-project/lineage/DAG_equity_dashboard_full_lineage.html)
+
+---
+
 ## 🗃️ Source Data
 
 The project declares two source groups:
