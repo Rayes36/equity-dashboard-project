@@ -2,7 +2,7 @@ WITH latest AS(
   SELECT
     *
   FROM
-    {{ ref('int_balance_sheet_decomposition__get_latest') }}
+    {{ ref('int_balance_sheet_decomposition__merging') }}
 ),
 
 -- Current assets -------------------------------------------------------------------------------------------
