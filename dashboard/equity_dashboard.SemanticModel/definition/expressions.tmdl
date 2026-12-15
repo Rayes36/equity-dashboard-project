@@ -34,3 +34,27 @@ expression fct_financial_overview_yearly =
 
 	annotation PBI_ResultType = Table
 
+expression fct_earnings_waterfall_quarterly =
+		let
+		  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+		  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+		  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+		  #"Navigation 3" = #"Navigation 2"{[Name = "fct_earnings_waterfall_quarterly", Kind = "Table"]}[Data]
+		in
+		  #"Navigation 3"
+	lineageTag: 577ffd52-2423-4acc-a449-d643289ed618
+
+	annotation PBI_ResultType = Table
+
+expression fct_earnings_waterfall_ttm =
+		let
+		  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
+		  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
+		  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
+		  #"Navigation 3" = #"Navigation 2"{[Name = "fct_earnings_waterfall_ttm", Kind = "Table"]}[Data]
+		in
+		  #"Navigation 3"
+	lineageTag: f9176396-abe0-4720-9301-eea2fc5f218d
+
+	annotation PBI_ResultType = Table
+

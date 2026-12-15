@@ -1,0 +1,224 @@
+table fct_earnings_waterfall
+	lineageTag: 2dcf64c2-7e4f-4e16-905e-1781b4f3942c
+
+	measure 'WF Period Sort' =
+			
+			CALCULATE (
+			    MAX ( fct_earnings_waterfall[period_sort] ),
+			    REMOVEFILTERS ( wf_steps )
+			)
+		formatString: 0
+		lineageTag: 3fc465e2-752f-4caf-a16f-c6ae1dacf4f1
+
+	measure 'WF Revenue' =
+			
+			VAR ps = [WF Period Sort]
+			RETURN
+			    CALCULATE (
+			        SUM ( fct_earnings_waterfall[value] ),
+			        fct_earnings_waterfall[label] = "Revenue",
+			        fct_earnings_waterfall[period_sort] = ps,
+			        REMOVEFILTERS ( wf_steps )
+			    )
+		formatString: 0
+		lineageTag: 1c2d5b18-2e56-461b-88c6-7480e44a42ca
+
+	measure 'WF Base' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( wf_steps[label] ),
+			    "Cost of Revenue",    [WF Gross Profit],
+			    "Operating Expenses", [WF Operating Income],
+			    "Other Expenses",     MIN ( [WF Operating Income], [WF Net Income] ),
+			    0
+			)
+		lineageTag: 57fda7c3-d234-4dc3-aa21-bfd62eadc597
+
+	measure 'WF Gross Profit' =
+			
+			VAR ps = [WF Period Sort]
+			RETURN
+			    CALCULATE (
+			        SUM ( fct_earnings_waterfall[value] ),
+			        fct_earnings_waterfall[label] = "Gross Profit",
+			        fct_earnings_waterfall[period_sort] = ps,
+			        REMOVEFILTERS ( wf_steps )
+			    )
+		formatString: 0
+		lineageTag: 7eee2cca-33e9-4036-9744-f9a1c230a40d
+
+	measure 'WF Operating Income' =
+			
+			VAR ps = [WF Period Sort]
+			RETURN
+			    CALCULATE (
+			        SUM ( fct_earnings_waterfall[value] ),
+			        fct_earnings_waterfall[label] = "Operating Income",
+			        fct_earnings_waterfall[period_sort] = ps,
+			        REMOVEFILTERS ( wf_steps )
+			    )
+		formatString: 0
+		lineageTag: bb95107b-14f7-4aaf-94ae-4597d907ac43
+
+	measure 'WF Net Income' =
+			
+			VAR ps = [WF Period Sort]
+			RETURN
+			    CALCULATE (
+			        SUM ( fct_earnings_waterfall[value] ),
+			        fct_earnings_waterfall[label] = "Net Income",
+			        fct_earnings_waterfall[period_sort] = ps,
+			        REMOVEFILTERS ( wf_steps )
+			    )
+		formatString: 0
+		lineageTag: 0a1da39c-89f4-4edb-98c7-c5672fdfb2ba
+
+	measure 'WF Total' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( wf_steps[label] ),
+			    "Revenue",          [WF Revenue],
+			    "Gross Profit",     [WF Gross Profit],
+			    "Operating Income", [WF Operating Income],
+			    "Net Income",       [WF Net Income]
+			)
+		formatString: 0
+		lineageTag: ee9e0250-d374-41d1-9e89-9101f96f4dbe
+
+	measure 'WF Decrease' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( wf_steps[label] ),
+			    "Cost of Revenue",    [WF Revenue] - [WF Gross Profit],
+			    "Operating Expenses", [WF Gross Profit] - [WF Operating Income],
+			    "Other Expenses",     IF ( [WF Net Income] < [WF Operating Income], [WF Operating Income] - [WF Net Income] )
+			)
+		formatString: 0
+		lineageTag: 10035491-9b21-4306-9ef5-fd32a57c3ad6
+
+	measure 'WF Increase' =
+			
+			IF (
+			    SELECTEDVALUE ( wf_steps[label] ) = "Other Expenses"
+			        && [WF Net Income] > [WF Operating Income],
+			    [WF Net Income] - [WF Operating Income]
+			)
+		formatString: 0
+		lineageTag: 74d9f437-e090-40ca-8d7d-a9fa73b2ded2
+
+	measure 'WF Period Label' =
+			
+			VAR ps = [WF Period Sort]
+			VAR p =
+			    CALCULATE (
+			        MAX ( fct_earnings_waterfall[period] ),
+			        fct_earnings_waterfall[period_sort] = ps,
+			        REMOVEFILTERS ( wf_steps )
+			    )
+			VAR v =
+			    CALCULATE (
+			        MAX ( fct_earnings_waterfall[view] ),
+			        REMOVEFILTERS ( wf_steps )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( p ), v & " · " & p )
+		lineageTag: a7c3e912-4b10-4f8e-9a21-8c3d4e5f6a7b
+
+	column ticker
+		dataType: string
+		lineageTag: 1087fb88-1826-4b7b-bec2-2aca1d24f4ff
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: 97fe0bfe-8fb3-42da-bb79-9bc34b996196
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: c43472c0-d15a-4a73-ad6b-d75180233faa
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: period_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cfc4c6e-b78a-479d-8749-c00c3a4db528
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 049110c5-557f-45fd-819d-cb20995f5d02
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ef97ac23-e3ef-4368-b77b-643ea7ee0453
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		variation Variation
+			isDefault
+			relationship: aa562126-5441-4188-8a54-a3df4188e1c7
+			defaultHierarchy: LocalDateTable_d32d5fd4-1b55-4740-b1e5-d54d0ed65809.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: c28a0440-c8fa-45f0-b4fd-6cc791a7aad6
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column view
+		dataType: string
+		lineageTag: 9621fd36-a557-4bae-830c-9c62b9a8d785
+		summarizeBy: none
+		sourceColumn: view
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: a5698362-9f21-4e3e-895d-a32c6176de84
+		summarizeBy: sum
+		sourceColumn: period_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_earnings_waterfall = m
+		mode: import
+		source =
+				let
+				    Quarterly = Table.AddColumn(fct_earnings_waterfall_quarterly, "view", each "Quarterly", type text),
+				    TTM       = Table.AddColumn(fct_earnings_waterfall_ttm,       "view", each "TTM",       type text),
+				    Combined  = Table.Combine({Quarterly, TTM}),
+				    AddSortKey = Table.AddColumn(Combined, "period_sort", each [year] * 4 + [quarter], Int64.Type)
+				in
+				    AddSortKey
+
+	annotation PBI_ResultType = Table
+

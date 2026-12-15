@@ -3,16 +3,6 @@ relationship 0ca3b18b-369f-4bdb-a07e-2a6472bc4cd4
 	fromColumn: fct_balance_sheet_decomposition_quarterly.data_updated_at
 	toColumn: LocalDateTable_30e7702e-87a9-4098-8600-04883c626d42.Date
 
-relationship d94cd0da-01ad-4e64-b478-9fd42a359151
-	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_earnings_waterfall_quarterly.data_updated_at
-	toColumn: LocalDateTable_4751c8c9-9f60-4c0e-97d1-9970ac4030c0.Date
-
-relationship f55bb88e-d95b-43ee-9165-3eb630741890
-	joinOnDateBehavior: datePartOnly
-	fromColumn: fct_earnings_waterfall_ttm.data_updated_at
-	toColumn: LocalDateTable_5dbc57fb-42df-46d9-94f5-492c2628a506.Date
-
 relationship c4f61751-2f6f-416c-adb2-a01e318481cf
 	joinOnDateBehavior: datePartOnly
 	fromColumn: fct_efficiency_overview_ttm.data_updated_at
@@ -57,14 +47,6 @@ relationship AutoDetected_2e363afc-60ef-4f83-9972-0b9b48e1bf18
 	fromColumn: fct_balance_sheet_decomposition_quarterly.ticker
 	toColumn: mart_security_snapshot.ticker
 
-relationship AutoDetected_83fa94f9-72b5-4a46-b51d-be74c7ad5837
-	fromColumn: fct_earnings_waterfall_quarterly.ticker
-	toColumn: mart_security_snapshot.ticker
-
-relationship AutoDetected_35860f3c-76f3-4a31-8e24-0b532360f70a
-	fromColumn: fct_earnings_waterfall_ttm.ticker
-	toColumn: mart_security_snapshot.ticker
-
 relationship AutoDetected_34717c2e-2e3d-4bcd-9b26-b82cfc95d51e
 	fromColumn: fct_efficiency_overview_ttm.ticker
 	toColumn: mart_security_snapshot.ticker
@@ -97,4 +79,21 @@ relationship 565a8091-ab6d-41b0-93ad-45ec73be8683
 relationship AutoDetected_27b00007-e4a7-450f-9a39-eb64fd4fc5e5
 	fromColumn: fct_financial_overview.ticker
 	toColumn: mart_security_snapshot.ticker
+
+relationship aa562126-5441-4188-8a54-a3df4188e1c7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_earnings_waterfall.data_updated_at
+	toColumn: LocalDateTable_d32d5fd4-1b55-4740-b1e5-d54d0ed65809.Date
+
+relationship AutoDetected_9418406c-c599-4e81-a600-c7eec7278a8c
+	fromColumn: fct_earnings_waterfall.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship 0081c503-2105-fe82-3a26-1a84467168c3
+	fromColumn: fct_earnings_waterfall.label
+	toColumn: wf_steps.label
+
+relationship AutoDetected_f9bd1581-e2bb-4a7c-acdc-1b6b07643de3
+	fromColumn: fct_balance_sheet_decomposition_quarterly.label
+	toColumn: bs_structure.label
 

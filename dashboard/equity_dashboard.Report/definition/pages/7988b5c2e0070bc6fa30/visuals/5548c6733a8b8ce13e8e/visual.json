@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "5548c6733a8b8ce13e8e",
+  "position": {
+    "x": 836.66666666666674,
+    "y": 250,
+    "z": 11000,
+    "height": 785,
+    "width": 1030,
+    "tabOrder": 8000
+  },
+  "visualGroup": {
+    "displayName": "assets donut",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

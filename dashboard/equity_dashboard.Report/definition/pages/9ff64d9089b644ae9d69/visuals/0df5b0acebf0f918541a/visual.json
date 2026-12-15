@@ -4,9 +4,9 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 2000,
-    "height": 440.13043304090047,
-    "width": 618.2819025522042,
+    "z": 0,
+    "height": 415.12302207266754,
+    "width": 592.353951800015,
     "tabOrder": 1000
   },
   "visual": {
@@ -192,7 +192,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'OPERATING CASH FLOW'"
+                  "Value": "'145'"
                 }
               }
             }
@@ -209,13 +209,8 @@
           "properties": {
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fct_financial_overview"
-                    }
-                  },
-                  "Property": "Title Latest Value"
+                "Literal": {
+                  "Value": "'OPERATING CASH FLOW'"
                 }
               }
             }
@@ -229,6 +224,32 @@
               "expr": {
                 "Literal": {
                   "Value": "'clean'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Column chart showing Operating Cash Flow by period'"
                 }
               }
             }

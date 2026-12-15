@@ -2,15 +2,30 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "11d497ebc74da8667f7f",
   "position": {
-    "x": 1286.6666666666667,
-    "y": 625,
-    "z": 7000,
-    "height": 440,
-    "width": 620,
-    "tabOrder": 3000
+    "x": 1274.2857142857144,
+    "y": 620,
+    "z": 5000,
+    "height": 415.12302207266742,
+    "width": 592.3539518000149,
+    "tabOrder": 1000
   },
   "visualGroup": {
-    "displayName": "Revenue",
-    "groupMode": "ScaleMode"
+    "displayName": "free cash flow chart",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Free Cash Flow section: Free Cash Flow column chart and latest value KPI card'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

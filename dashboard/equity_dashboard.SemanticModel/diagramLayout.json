@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 527,
-        "y": 324
+        "x": 633.62056056939457,
+        "y": 0
       },
       "nodes": [
         {
@@ -15,32 +15,6 @@
           },
           "nodeIndex": "fct_balance_sheet_decomposition_quarterly",
           "nodeLineageTag": "b1b7fc73-101b-4ada-9d04-3cb00375124b",
-          "size": {
-            "height": 248,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1361.0492202175587,
-            "y": 1120.0114234456444
-          },
-          "nodeIndex": "fct_earnings_waterfall_quarterly",
-          "nodeLineageTag": "6614e3d9-2e0c-46ee-9a7e-85d9c3c4255d",
-          "size": {
-            "height": 248,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 631.64543435449286,
-            "y": 254.22333832304525
-          },
-          "nodeIndex": "fct_earnings_waterfall_ttm",
-          "nodeLineageTag": "9d1d80a9-41e9-4e47-8c75-25b46da5a8a3",
           "size": {
             "height": 248,
             "width": 234
@@ -150,10 +124,49 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1829.0492202175587,
+            "y": 821.71556493602134
+          },
+          "nodeIndex": "fct_earnings_waterfall",
+          "nodeLineageTag": "2dcf64c2-7e4f-4e16-905e-1781b4f3942c",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2063.0492202175587,
+            "y": 905.71556493602134
+          },
+          "nodeIndex": "wf_steps",
+          "nodeLineageTag": "64a2ffbd-7bfd-4e33-b674-2bc413382e3a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2531.0492202175587,
+            "y": 0
+          },
+          "nodeIndex": "bs_structure",
+          "nodeLineageTag": "5d83a686-cbcb-4b24-b542-5a68f25c025a",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 63.287087723234038,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

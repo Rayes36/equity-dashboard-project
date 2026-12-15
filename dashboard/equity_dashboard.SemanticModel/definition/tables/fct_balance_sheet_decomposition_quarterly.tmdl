@@ -1,6 +1,133 @@
 table fct_balance_sheet_decomposition_quarterly
 	lineageTag: b1b7fc73-101b-4ada-9d04-3cb00375124b
 
+	measure 'BS Period Sort' =
+			
+			CALCULATE (
+			    MAX ( fct_balance_sheet_decomposition_quarterly[period_sort] ),
+			    REMOVEFILTERS ( bs_structure )
+			)
+		formatString: 0
+		lineageTag: 038160d3-eb45-412b-a685-45d6667cfd2d
+
+	measure 'BS Value' =
+			
+			VAR ps = [BS Period Sort]
+			RETURN
+			    CALCULATE (
+			        SUM ( fct_balance_sheet_decomposition_quarterly[value] ),
+			        fct_balance_sheet_decomposition_quarterly[period_sort] = ps
+			    )
+		lineageTag: e2c04da6-458e-49ce-84f8-06e83cee7b6d
+
+		formatStringDefinition =
+				SWITCH (
+				    TRUE (),
+				    ABS ( [BS Value] ) >= 1e12, "#,0,,,,.0""T""",
+				    ABS ( [BS Value] ) >= 1e9,  "#,0,,,.0""B""",
+				    ABS ( [BS Value] ) >= 1e6,  "#,0,,.0""M""",
+				    "#,0"
+				)
+
+	measure 'BS Share' =
+			
+			VAR SideTotal =
+			    CALCULATE (
+			        [BS Value],
+			        ALLEXCEPT ( bs_structure, bs_structure[side] )
+			    )
+			RETURN
+			    DIVIDE ( [BS Value], SideTotal )
+		lineageTag: 4dfc1e7c-67df-4b76-a0fb-fe325c293e54
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BS Total Assets' =
+			
+			CALCULATE ( [BS Value], bs_structure[side] = "Assets" )
+		formatString: 0
+		lineageTag: e0fcc34d-aa5e-4fb5-905b-5f769217c0b5
+
+	measure 'BS Total Liabilities' =
+			
+			CALCULATE ( [BS Value], bs_structure[side] = "Liabilities" )
+		formatString: 0
+		lineageTag: c61301e9-ce29-4bb0-ab73-670d98d7a9d5
+
+	measure 'BS Assets Text' =
+			
+			FORMAT ( [BS Total Assets] / 1e9, "#,0.0" ) & "B"
+		lineageTag: df30ccc8-4600-409e-b267-e630a00d7a21
+
+	measure 'BS Liabilities Text' =
+			
+			FORMAT ( [BS Total Liabilities] / 1e9, "#,0.0" ) & "B"
+		lineageTag: c67855db-cbf1-4245-9c8a-958203354a84
+
+	measure 'BS Tab Assets' =
+			
+			[BS Assets Text]
+		lineageTag: d79a95f9-575d-42ce-ab4f-7be6c4acf61d
+
+	measure 'BS Tab Liabilities' =
+			
+			"Liabilities  " & [BS Liabilities Text]
+		lineageTag: d7682e49-2a0f-4195-806e-4ca001fedca1
+
+	measure 'BS Value B' =
+			
+			[BS Value]
+		formatString: #,0.0,,,"B"
+		lineageTag: a1b2c3d4-1111-4444-8888-1234567890ab
+
+	measure 'BS Subtitle Assets' =
+			
+			VAR SelectedPeriodSort = [BS Period Sort]
+			VAR SelectedPeriodLabel =
+			    CALCULATE (
+			        SELECTEDVALUE ( fct_balance_sheet_decomposition_quarterly[period] ),
+			        fct_balance_sheet_decomposition_quarterly[period_sort] = SelectedPeriodSort
+			    )
+			RETURN
+			    "Share of total assets · " & SelectedPeriodLabel
+		lineageTag: 37bd97e2-ea48-47ef-93fb-4517333feb03
+
+	measure 'BS Subtitle Liabilities' =
+			
+			VAR SelectedPeriodSort = [BS Period Sort]
+			VAR SelectedPeriodLabel =
+			    CALCULATE (
+			        SELECTEDVALUE ( fct_balance_sheet_decomposition_quarterly[period] ),
+			        fct_balance_sheet_decomposition_quarterly[period_sort] = SelectedPeriodSort
+			    )
+			RETURN
+			    "Share of total liabilities · " & SelectedPeriodLabel
+		lineageTag: ce1671b2-dbe8-444a-a241-515ea04f3144
+
+	measure 'BS Marker' =
+			
+			SELECTEDVALUE ( bs_structure[marker] )
+		lineageTag: 0634ef83-b28b-4f63-8e18-3b6380af18d1
+		dataCategory: ImageUrl
+
+	measure 'BS Label Assets Image' =
+			
+			"data:image/svg+xml;utf8,"
+			    & "<svg xmlns='http://www.w3.org/2000/svg' width='110' height='20'>"
+			    & "<rect x='0' y='4' width='12' height='12' rx='2' fill='%232F66CC'/>"
+			    & "<text x='20' y='15' font-family='Segoe UI, Arial, sans-serif' font-size='14' font-weight='600' fill='%231F2937'>Assets</text>"
+			    & "</svg>"
+		lineageTag: fa83c470-e0f3-4407-bc51-d18e349426ea
+
+	measure 'BS Label Liabilities Image' =
+			
+			"data:image/svg+xml;utf8,"
+			    & "<svg xmlns='http://www.w3.org/2000/svg' width='110' height='20'>"
+			    & "<rect x='0' y='4' width='12' height='12' rx='2' fill='%23C0394D'/>"
+			    & "<text x='20' y='15' font-family='Segoe UI, Arial, sans-serif' font-size='14' font-weight='600' fill='%231F2937'>Liabilities</text>"
+			    & "</svg>"
+		lineageTag: 940a5dc5-41e6-40bc-9fbe-05d424e15a80
+
 	column ticker
 		dataType: string
 		lineageTag: 2af66c22-792e-4d6a-83fb-ed1e85d5bc8d
@@ -22,6 +149,9 @@ table fct_balance_sheet_decomposition_quarterly
 		lineageTag: ce6f4697-7599-4d25-8463-3d577820bf56
 		summarizeBy: none
 		sourceColumn: period
+		sortByColumn: period_sort
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -66,6 +196,15 @@ table fct_balance_sheet_decomposition_quarterly
 
 		annotation SummarizationSetBy = Automatic
 
+	column period_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: a7566db4-5a42-4210-b5e1-57f638c08fc6
+		summarizeBy: sum
+		sourceColumn: period_sort
+
+		annotation SummarizationSetBy = Automatic
+
 	partition fct_balance_sheet_decomposition_quarterly = m
 		mode: import
 		source =
@@ -73,9 +212,10 @@ table fct_balance_sheet_decomposition_quarterly
 				  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
 				  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
 				  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
-				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_balance_sheet_decomposition_quarterly", Kind = "Table"]}[Data]
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_balance_sheet_decomposition_quarterly", Kind = "Table"]}[Data],
+				  #"Added custom" = Table.TransformColumnTypes(Table.AddColumn(#"Navigation 3", "period_sort", each [year] * 4 + [quarter]), {{"period_sort", Int64.Type}})
 				in
-				  #"Navigation 3"
+				  #"Added custom"
 
 	annotation PBI_ResultType = Table
 

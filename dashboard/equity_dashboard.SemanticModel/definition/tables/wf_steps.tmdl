@@ -1,0 +1,35 @@
+table wf_steps
+	lineageTag: 64a2ffbd-7bfd-4e33-b674-2bc413382e3a
+
+	column label
+		dataType: string
+		lineageTag: 6da2ca3f-d8c1-4200-896f-d9b3967e73da
+		summarizeBy: none
+		sourceColumn: label
+		sortByColumn: order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		dataType: int64
+		formatString: 0
+		lineageTag: ea2be95f-f436-417f-bfa5-e849c917e40f
+		summarizeBy: none
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition wf_steps = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCkotS80rTVXSUTJUitWJVnLOLy5RyE9TQIgbgcXdi/KLixUCivLTMkuAgsZgQf+C1KLEksy8dAXXioLUvOLUYqCUCZqUZ15yfi7IIFOIRElGahGyejOwsF9qCUKluVJsLAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t, Column2 = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Column1", type text}, {"Column2", Int64.Type}}, "en-US"),
+				  #"Renamed columns" = Table.RenameColumns(#"Changed column type", {{"Column1", "label"}, {"Column2", "order"}})
+				in
+				  #"Renamed columns"
+
+	annotation PBI_ResultType = Table
+

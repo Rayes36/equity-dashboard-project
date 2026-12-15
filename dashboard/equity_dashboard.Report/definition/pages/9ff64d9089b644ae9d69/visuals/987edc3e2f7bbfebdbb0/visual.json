@@ -2,15 +2,30 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "987edc3e2f7bbfebdbb0",
   "position": {
-    "x": 651.66666666666674,
-    "y": 625,
-    "z": 6000,
-    "height": 440,
-    "width": 620,
+    "x": 658.57142857142867,
+    "y": 620,
+    "z": 4000,
+    "height": 415.12302207266754,
+    "width": 592.353951800015,
     "tabOrder": 2000
   },
   "visualGroup": {
-    "displayName": "Revenue",
-    "groupMode": "ScaleMode"
+    "displayName": "operating cashflow chart",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Operating Cash Flow section: Operating Cash Flow column chart and latest value KPI card'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

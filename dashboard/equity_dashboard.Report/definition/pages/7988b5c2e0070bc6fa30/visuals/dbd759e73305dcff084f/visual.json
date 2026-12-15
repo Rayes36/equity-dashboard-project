@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "dbd759e73305dcff084f",
+  "position": {
+    "x": 836.66666666666674,
+    "y": 250,
+    "z": 12000,
+    "height": 785,
+    "width": 1030,
+    "tabOrder": 9000
+  },
+  "visualGroup": {
+    "displayName": "liabilities donut",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,115 @@
+table bs_structure
+	lineageTag: 5d83a686-cbcb-4b24-b542-5a68f25c025a
+
+	column side
+		dataType: string
+		lineageTag: b6e088d0-5d16-493d-ba1e-55191a24d91a
+		summarizeBy: none
+		sourceColumn: side
+
+		annotation SummarizationSetBy = Automatic
+
+	column group
+		dataType: string
+		lineageTag: 97fb141b-a712-40c3-b1df-12c2c6cbb1cc
+		summarizeBy: none
+		sourceColumn: group
+		sortByColumn: group_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_order
+		dataType: int64
+		formatString: 0
+		lineageTag: afda077b-0346-47e3-b217-e0698d2271a8
+		summarizeBy: none
+		sourceColumn: group_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column display
+		dataType: string
+		lineageTag: 42a11ec5-daf4-4ec0-8bb0-3d2c34544b05
+		summarizeBy: none
+		sourceColumn: display
+		sortByColumn: order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: e8096fbc-883b-4a9c-9e29-8036e6478a83
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		dataType: int64
+		formatString: 0
+		lineageTag: 110a2209-b9d1-4b90-aef1-b3a880cfb558
+		summarizeBy: none
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: d860142f-2c36-43cb-be53-82d073b81cdc
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column marker
+		dataType: string
+		lineageTag: 7de77505-9229-4c2f-84e5-236d6691c171
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: marker
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bs_structure = m
+		mode: import
+		source = ```
+				let
+				    Source = Table.FromRows({
+				        {"Assets","Current Assets",1,"Cash & Short-Term Investments","Cash and Short Term Investments",1},
+				        {"Assets","Current Assets",1,"Receivables","Receivables",2},
+				        {"Assets","Current Assets",1,"Other Current Assets","Other Current Assets",3},
+				        {"Assets","Non-Current Assets",2,"PP&E","PP&E",4},
+				        {"Assets","Non-Current Assets",2,"Intangibles","Intangibles",5},
+				        {"Assets","Non-Current Assets",2,"Other Non-Current Assets","Other Non-Current Assets",6},
+				        {"Liabilities","Current Liabilities",3,"Accounts payable","Accounts Payable",7},
+				        {"Liabilities","Current Liabilities",3,"Accrued liabilities","Accrued liabilities",8},
+				        {"Liabilities","Current Liabilities",3,"Other current liabilities","Other Current Liabilities",9},
+				        {"Liabilities","Non-Current Liabilities",4,"Long-term debt","Long Term Debt",10},
+				        {"Liabilities","Non-Current Liabilities",4,"Long-term operating lease liabilities","Long Term Operating Lease Liabilities",11},
+				        {"Liabilities","Non-Current Liabilities",4,"Other long-term liabilities","Other Long Term Liabilities",12},
+				        {"Liabilities","Non-Current Liabilities",4,"Deferred tax liabilities","Deferred Tax Liabilities",13}
+				    }, {"side","group","group_order","display","label","order"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"group_order", Int64.Type}, {"order", Int64.Type}}),
+				    
+				    ColorList = {
+				        "#2F66CC", "#7F9FE0", "#5585D6", "#A9BEEA", "#8AA8E4", "#BCCDEF",
+				        "#C0394D", "#D8808A", "#E8A9B0", "#C95A69", "#E3969F", "#D4707D", "#F0C5C9"
+				    },
+				    WithColor = Table.AddColumn(Typed, "color", each ColorList{[order] - 1}, type text),
+				    
+				    WithMarker = Table.AddColumn(
+				        WithColor,
+				        "marker",
+				        each "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12'><rect width='12' height='12' rx='2' fill='" & Text.Replace([color], "#", "%23") & "'/></svg>",
+				        type text
+				    )
+				in
+				    WithMarker
+				```
+
+	annotation PBI_ResultType = Table
+

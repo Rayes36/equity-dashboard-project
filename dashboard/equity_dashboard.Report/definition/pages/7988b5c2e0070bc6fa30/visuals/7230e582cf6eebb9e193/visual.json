@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7230e582cf6eebb9e193",
+  "position": {
+    "x": 534,
+    "y": 290,
+    "z": 10000,
+    "height": 56.36363636363636,
+    "width": 157.27272727272725,
+    "tabOrder": 10000
+  },
+  "visualGroup": {
+    "displayName": "liabilities tab",
+    "groupMode": "ScaleMode"
+  }
+}

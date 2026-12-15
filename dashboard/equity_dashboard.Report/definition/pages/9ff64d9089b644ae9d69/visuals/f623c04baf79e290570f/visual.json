@@ -2,15 +2,30 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f623c04baf79e290570f",
   "position": {
-    "x": 1285.7142857142858,
-    "y": 168.57142857142858,
-    "z": 4000,
-    "height": 440,
-    "width": 618.57142857142856,
-    "tabOrder": 6000
+    "x": 1274.2857142857144,
+    "y": 184.28571428571431,
+    "z": 2000,
+    "height": 415.12302207266754,
+    "width": 593.72197478338683,
+    "tabOrder": 4000
   },
   "visualGroup": {
-    "displayName": "Revenue",
-    "groupMode": "ScaleMode"
+    "displayName": "net income",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Net Income section: Net Income column chart and latest value KPI card'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }
