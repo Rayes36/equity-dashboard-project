@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "779b2273def915df75b2",
   "position": {
     "x": 1212.8571428571429,
     "y": 41.666666666666671,
-    "z": 4000,
+    "z": 5000,
     "height": 118.33333333333333,
     "width": 207.14285714285711,
-    "tabOrder": 4000
+    "tabOrder": 7000
   },
   "visualGroup": {
     "displayName": "ticker selector",

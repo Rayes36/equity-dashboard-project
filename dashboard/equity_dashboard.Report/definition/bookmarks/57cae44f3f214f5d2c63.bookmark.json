@@ -13,11 +13,20 @@
     "sections": {
       "7988b5c2e0070bc6fa30": {
         "visualContainers": {
+          "1333becabdc5544eb152": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
           "15d14ba914ba941dbc8d": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "99d9f9a2e4c28dc13bbb",
+                  "name": "93854ab3589fae582535",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -161,9 +170,141 @@
               }
             }
           },
+          "2a174c49f6255578b018": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
           "403430e44b36037a8d13": {
             "singleVisual": {
               "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "25bef8fd5751eee06dc4": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "8f48914590400098f975": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "42be347d8f47ac48e28d",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "b",
+                        "Entity": "bs_structure",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "b"
+                                    }
+                                  },
+                                  "Property": "side"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Assets'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "side"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "f03363e4b340f6e7b9a2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "display"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "299014162f45af0173f3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_balance_sheet_decomposition_quarterly"
+                        }
+                      },
+                      "Property": "BS Value"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "display"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c97e8e13886bcdf0a00e": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "58fce4f049c369f441f5": {
+            "singleVisual": {
+              "visualType": "shape",
               "objects": {}
             }
           },
@@ -171,6 +312,351 @@
             "singleVisual": {
               "visualType": "actionButton",
               "objects": {}
+            }
+          },
+          "193ab7f94f0c26149abd": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2d4bce6b00e0db972a8e": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "2c0545bfcb2761601ccb": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "5375a162aff61284dc05": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "7cbec075d1f3fba7b908": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "7fc4d05cccfef7ed09fe": {
+            "filters": {
+              "byName": {
+                "dc27dfa99ad4cc887ecc": {
+                  "name": "dc27dfa99ad4cc887ecc",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "b",
+                        "Entity": "bs_structure",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "b"
+                                    }
+                                  },
+                                  "Property": "side"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Liabilities'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "side"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              },
+              "byExpr": [
+                {
+                  "name": "fa984633f48e0c63039d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "group"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c492ecb8328185bd1f80",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "display"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "037a4e7ac0671f667ec8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_balance_sheet_decomposition_quarterly"
+                        }
+                      },
+                      "Property": "BS Marker"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6b155c93d028592eeeff",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_balance_sheet_decomposition_quarterly"
+                        }
+                      },
+                      "Property": "BS Value"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7684f94a59dd8227e82a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "fct_balance_sheet_decomposition_quarterly"
+                            }
+                          },
+                          "Property": "BS Share"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "fct_balance_sheet_decomposition_quarterly"
+                                }
+                              },
+                              "Property": "BS Share"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "group"
+                    }
+                  }
+                },
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "display"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "group"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bs_structure"
+                        }
+                      },
+                      "Property": "display"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "bs_structure.group"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "bs_structure"
+                              }
+                            },
+                            "Property": "group"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "bs_structure.display"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": [],
+                    "children": [
+                      {
+                        "identityValues": [
+                          {
+                            "Literal": {
+                              "Value": "'Current Assets'"
+                            }
+                          }
+                        ],
+                        "isToggled": true
+                      },
+                      {
+                        "identityValues": [
+                          {
+                            "Literal": {
+                              "Value": "'Non-Current Assets'"
+                            }
+                          }
+                        ],
+                        "isToggled": true
+                      },
+                      {
+                        "identityValues": [
+                          {
+                            "Literal": {
+                              "Value": "'Non-Current Liabilities'"
+                            }
+                          }
+                        ],
+                        "isToggled": true
+                      },
+                      {
+                        "identityValues": [
+                          {
+                            "Literal": {
+                              "Value": "'Current Liabilities'"
+                            }
+                          }
+                        ],
+                        "isToggled": true
+                      },
+                      {
+                        "identityValues": [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ],
+                        "isToggled": true
+                      }
+                    ]
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
             }
           },
           "89344cd9d543daa417b8": {
@@ -233,7 +719,7 @@
               },
               "byExpr": [
                 {
-                  "name": "6fc7e40bd2f1660eb7c5",
+                  "name": "f1dfbe4ac11ea6fbd38d",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -248,7 +734,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "1a72d73be55983bd051c",
+                  "name": "1af26710deb06ae1ed25",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -263,7 +749,22 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "02073d0e1102bdac9054",
+                  "name": "f2c8a6390fb696871d63",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_balance_sheet_decomposition_quarterly"
+                        }
+                      },
+                      "Property": "BS Marker"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bf40a6d817de00206158",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -278,7 +779,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "2c138d31fa908a27970e",
+                  "name": "325af407700488365ee2",
                   "type": "Advanced",
                   "expression": {
                     "Arithmetic": {
@@ -314,21 +815,6 @@
                         }
                       },
                       "Operator": 3
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "e7acc601f5a53fa55b07",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fct_balance_sheet_decomposition_quarterly"
-                        }
-                      },
-                      "Property": "BS Marker"
                     }
                   },
                   "howCreated": 0
@@ -482,11 +968,38 @@
               ]
             }
           },
+          "6f71dc81a8307647a12b": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "78061379d37e654eca23": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "002dd1d9680ee0aa479e": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "73dcd50ee1826aba081b": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
           "ce3091ea8e1587a7f28e": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "c6c06d49d9f22e049f9c",
+                  "name": "fe16698c2992459faf83",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -570,192 +1083,6 @@
               }
             }
           },
-          "edfc6f3477131a7fce84": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "c97e8e13886bcdf0a00e": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "25bef8fd5751eee06dc4": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "8f48914590400098f975": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "42be347d8f47ac48e28d",
-                  "type": "Categorical",
-                  "filter": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "b",
-                        "Entity": "bs_structure",
-                        "Type": 0
-                      }
-                    ],
-                    "Where": [
-                      {
-                        "Condition": {
-                          "In": {
-                            "Expressions": [
-                              {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Source": "b"
-                                    }
-                                  },
-                                  "Property": "side"
-                                }
-                              }
-                            ],
-                            "Values": [
-                              [
-                                {
-                                  "Literal": {
-                                    "Value": "'Assets'"
-                                  }
-                                }
-                              ]
-                            ]
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "side"
-                    }
-                  },
-                  "howCreated": 1
-                },
-                {
-                  "name": "4ff9fd3e8e40450d4c23",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "display"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "5d59ee9d85a6d57e4eb8",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fct_balance_sheet_decomposition_quarterly"
-                        }
-                      },
-                      "Property": "BS Value"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "donutChart",
-              "objects": {},
-              "activeProjections": {
-                "Category": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "display"
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "7cbec075d1f3fba7b908": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "58fce4f049c369f441f5": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "002dd1d9680ee0aa479e": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "73dcd50ee1826aba081b": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "6f71dc81a8307647a12b": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "2c0545bfcb2761601ccb": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "5375a162aff61284dc05": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "2d4bce6b00e0db972a8e": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "decb998adbdb7475f0f1": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "586b3ab67803d9e21f49": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
           "418a5b90c20d23bc7a52": {
             "filters": {
               "byExpr": [
@@ -814,7 +1141,7 @@
                   "howCreated": 1
                 },
                 {
-                  "name": "406fa87213d4e3a40689",
+                  "name": "167dcb0a556b3377a710",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -829,7 +1156,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "5e055822897e3a8ab531",
+                  "name": "a6b708819d1e7da8c6c9",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -864,349 +1191,22 @@
               }
             }
           },
-          "7fc4d05cccfef7ed09fe": {
-            "filters": {
-              "byName": {
-                "dc27dfa99ad4cc887ecc": {
-                  "name": "dc27dfa99ad4cc887ecc",
-                  "type": "Categorical",
-                  "filter": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "b",
-                        "Entity": "bs_structure",
-                        "Type": 0
-                      }
-                    ],
-                    "Where": [
-                      {
-                        "Condition": {
-                          "In": {
-                            "Expressions": [
-                              {
-                                "Column": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Source": "b"
-                                    }
-                                  },
-                                  "Property": "side"
-                                }
-                              }
-                            ],
-                            "Values": [
-                              [
-                                {
-                                  "Literal": {
-                                    "Value": "'Liabilities'"
-                                  }
-                                }
-                              ]
-                            ]
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "side"
-                    }
-                  },
-                  "howCreated": 1
-                }
-              },
-              "byExpr": [
-                {
-                  "name": "02a8280cb6181d90d8c5",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "group"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "4ef2f18f8204713674cd",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "display"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "5d79e3135d64571713eb",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fct_balance_sheet_decomposition_quarterly"
-                        }
-                      },
-                      "Property": "BS Value"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "a76305a43d4fc58780d4",
-                  "type": "Advanced",
-                  "expression": {
-                    "Arithmetic": {
-                      "Left": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "fct_balance_sheet_decomposition_quarterly"
-                            }
-                          },
-                          "Property": "BS Share"
-                        }
-                      },
-                      "Right": {
-                        "ScopedEval": {
-                          "Expression": {
-                            "Measure": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Entity": "fct_balance_sheet_decomposition_quarterly"
-                                }
-                              },
-                              "Property": "BS Share"
-                            }
-                          },
-                          "Scope": [
-                            {
-                              "RoleRef": {
-                                "Role": "Columns"
-                              }
-                            }
-                          ]
-                        }
-                      },
-                      "Operator": 3
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "c8ba8e8e4c41251af965",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fct_balance_sheet_decomposition_quarterly"
-                        }
-                      },
-                      "Property": "BS Marker"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
+          "586b3ab67803d9e21f49": {
             "singleVisual": {
-              "visualType": "pivotTable",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 1,
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "group"
-                    }
-                  }
-                },
-                {
-                  "Direction": 1,
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "display"
-                    }
-                  }
-                }
-              ],
-              "activeProjections": {
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "group"
-                    }
-                  },
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "bs_structure"
-                        }
-                      },
-                      "Property": "display"
-                    }
-                  }
-                ]
-              },
-              "expansionStates": [
-                {
-                  "roles": [
-                    "Rows"
-                  ],
-                  "levels": [
-                    {
-                      "queryRefs": [
-                        "bs_structure.group"
-                      ],
-                      "isCollapsed": true,
-                      "identityKeys": [
-                        {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "bs_structure"
-                              }
-                            },
-                            "Property": "group"
-                          }
-                        }
-                      ],
-                      "isPinned": true
-                    },
-                    {
-                      "queryRefs": [
-                        "bs_structure.display"
-                      ],
-                      "isCollapsed": true,
-                      "isPinned": true
-                    }
-                  ],
-                  "root": {
-                    "identityValues": [],
-                    "children": [
-                      {
-                        "identityValues": [
-                          {
-                            "Literal": {
-                              "Value": "'Current Assets'"
-                            }
-                          }
-                        ],
-                        "isToggled": true
-                      },
-                      {
-                        "identityValues": [
-                          {
-                            "Literal": {
-                              "Value": "'Non-Current Assets'"
-                            }
-                          }
-                        ],
-                        "isToggled": true
-                      },
-                      {
-                        "identityValues": [
-                          {
-                            "Literal": {
-                              "Value": "'Non-Current Liabilities'"
-                            }
-                          }
-                        ],
-                        "isToggled": true
-                      },
-                      {
-                        "identityValues": [
-                          {
-                            "Literal": {
-                              "Value": "'Current Liabilities'"
-                            }
-                          }
-                        ],
-                        "isToggled": true
-                      },
-                      {
-                        "identityValues": [
-                          {
-                            "Literal": {
-                              "Value": "null"
-                            }
-                          }
-                        ],
-                        "isToggled": true
-                      }
-                    ]
-                  }
-                }
-              ],
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "2a174c49f6255578b018": {
-            "singleVisual": {
-              "visualType": "actionButton",
+              "visualType": "shape",
               "objects": {}
             }
           },
-          "1333becabdc5544eb152": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "193ab7f94f0c26149abd": {
+          "decb998adbdb7475f0f1": {
             "singleVisual": {
               "visualType": "shape",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
+              "objects": {}
             }
           },
-          "78061379d37e654eca23": {
+          "edfc6f3477131a7fce84": {
             "singleVisual": {
               "visualType": "shape",
-              "objects": {},
-              "display": {
-                "mode": "hidden"
-              }
+              "objects": {}
             }
           }
         },
@@ -1214,10 +1214,10 @@
           "5548c6733a8b8ce13e8e": {
             "isHidden": false
           },
-          "b66cdff830523184f8bf": {
+          "7230e582cf6eebb9e193": {
             "isHidden": false
           },
-          "7230e582cf6eebb9e193": {
+          "b66cdff830523184f8bf": {
             "isHidden": false
           },
           "dbd759e73305dcff084f": {
@@ -1234,7 +1234,7 @@
               "expanded": {
                 "expr": {
                   "Literal": {
-                    "Value": "true"
+                    "Value": "false"
                   }
                 }
               }

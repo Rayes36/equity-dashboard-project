@@ -21,6 +21,21 @@ table wf_steps
 
 		annotation SummarizationSetBy = Automatic
 
+	column row_label =
+			
+			IF (
+			    wf_steps[label] IN { "Cost of Revenue", "Operating Expenses", "Other Expenses" },
+			    UNICHAR ( 8195 ) & UNICHAR ( 8195 ) & wf_steps[label],
+			    wf_steps[label]
+			)
+		lineageTag: 820c70c6-78dd-4a82-a689-7f144bc40b8b
+		summarizeBy: none
+		sortByColumn: order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
 	partition wf_steps = m
 		mode: import
 		source =

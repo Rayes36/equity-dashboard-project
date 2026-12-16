@@ -7,7 +7,7 @@
     "z": 5500,
     "height": 86.25,
     "width": 347.5,
-    "tabOrder": 8002
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "actionButton",
@@ -349,6 +349,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "isHidden": true,
   "howCreated": "InsertVisualButton"
 }

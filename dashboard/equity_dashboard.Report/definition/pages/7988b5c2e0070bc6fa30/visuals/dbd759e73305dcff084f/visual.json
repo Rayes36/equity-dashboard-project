@@ -7,10 +7,11 @@
     "z": 12000,
     "height": 785,
     "width": 1030,
-    "tabOrder": 9000
+    "tabOrder": 12000
   },
   "visualGroup": {
     "displayName": "liabilities donut",
     "groupMode": "ScaleMode"
-  }
+  },
+  "isHidden": true
 }

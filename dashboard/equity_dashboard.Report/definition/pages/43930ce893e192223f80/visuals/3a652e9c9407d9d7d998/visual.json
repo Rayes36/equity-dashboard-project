@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "3a652e9c9407d9d7d998",
   "position": {
-    "x": 44.285714285714292,
-    "y": 250.00000000000003,
-    "z": 0,
-    "height": 785.71428571428578,
-    "width": 1822.8571428571429,
+    "x": 721.42857142857144,
+    "y": 378.57142857142861,
+    "z": 2000,
+    "height": 587.14285714285722,
+    "width": 1128.5714285714287,
     "tabOrder": 0
   },
   "visual": {
@@ -163,7 +163,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -245,7 +245,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000D"
+                  "Value": "1D"
                 }
               }
             },
@@ -259,14 +259,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -281,8 +281,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#202937'"
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
                     }
                   }
                 }
@@ -296,6 +297,20 @@
               }
             },
             "optimizeLabelDisplay": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableDetailDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableBackground": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -316,6 +331,27 @@
           },
           "selector": {
             "metadata": "fct_earnings_waterfall.WF Base"
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fct_earnings_waterfall.WF Decrease"
           }
         }
       ],
@@ -341,7 +377,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#326ACB'"
+                      "Value": "'#2F66CC'"
                     }
                   }
                 }
@@ -366,7 +402,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D64550'"
+                      "Value": "'#C0394D'"
                     }
                   }
                 }
@@ -391,7 +427,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2E9F65'"
+                      "Value": "'#2F66CC'"
                     }
                   }
                 }
@@ -458,7 +494,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -623,6 +659,13 @@
                   "Value": "22D"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -654,7 +697,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "20D"
                 }
               }
             }

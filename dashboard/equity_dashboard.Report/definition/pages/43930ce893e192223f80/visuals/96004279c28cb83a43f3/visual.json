@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "96004279c28cb83a43f3",
   "position": {
     "x": 44.285714285714292,
     "y": 41.428571428571431,
-    "z": 1000,
+    "z": 3000,
     "height": 48.571428571428577,
     "width": 702.85714285714289,
     "tabOrder": -9999000
@@ -68,7 +68,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue & Expenses Breakdown'"
+                  "Value": "'Earnings Waterfall'"
                 }
               }
             },

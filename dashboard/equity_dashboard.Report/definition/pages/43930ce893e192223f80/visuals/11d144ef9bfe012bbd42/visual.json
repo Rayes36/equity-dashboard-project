@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "11d144ef9bfe012bbd42",
   "position": {
     "x": 1443.3333333333335,
     "y": 41.666666666666671,
-    "z": 2000,
+    "z": 4000,
     "height": 106.90476190476188,
     "width": 422.85714285714289,
-    "tabOrder": 3000
+    "tabOrder": 6000
   },
   "visualGroup": {
     "displayName": "period selector",

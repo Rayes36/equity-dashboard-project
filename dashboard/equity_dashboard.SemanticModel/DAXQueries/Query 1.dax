@@ -1,0 +1,102 @@
+DEFINE
+    MEASURE fct_earnings_waterfall[WF Period Sort] =
+        CALCULATE ( MAX ( fct_earnings_waterfall[period_sort] ), REMOVEFILTERS ( wf_steps ) )
+
+    MEASURE fct_earnings_waterfall[WF Revenue] =
+        VAR ps = [WF Period Sort]
+        RETURN
+            CALCULATE (
+                SUM ( fct_earnings_waterfall[value] ),
+                fct_earnings_waterfall[label] = "Revenue",
+                fct_earnings_waterfall[period_sort] = ps,
+                REMOVEFILTERS ( wf_steps )
+            )
+
+    MEASURE fct_earnings_waterfall[WF Gross Profit] =
+        VAR ps = [WF Period Sort]
+        RETURN
+            CALCULATE (
+                SUM ( fct_earnings_waterfall[value] ),
+                fct_earnings_waterfall[label] = "Gross Profit",
+                fct_earnings_waterfall[period_sort] = ps,
+                REMOVEFILTERS ( wf_steps )
+            )
+
+    MEASURE fct_earnings_waterfall[WF Operating Income] =
+        VAR ps = [WF Period Sort]
+        RETURN
+            CALCULATE (
+                SUM ( fct_earnings_waterfall[value] ),
+                fct_earnings_waterfall[label] = "Operating Income",
+                fct_earnings_waterfall[period_sort] = ps,
+                REMOVEFILTERS ( wf_steps )
+            )
+
+    MEASURE fct_earnings_waterfall[WF Net Income] =
+        VAR ps = [WF Period Sort]
+        RETURN
+            CALCULATE (
+                SUM ( fct_earnings_waterfall[value] ),
+                fct_earnings_waterfall[label] = "Net Income",
+                fct_earnings_waterfall[period_sort] = ps,
+                REMOVEFILTERS ( wf_steps )
+            )
+
+    MEASURE fct_earnings_waterfall[WF Base] =
+        SWITCH (
+            SELECTEDVALUE ( wf_steps[label] ),
+            "Cost of Revenue", [WF Gross Profit],
+            "Operating Expenses", [WF Operating Income],
+            "Other Expenses", MIN ( [WF Operating Income], [WF Net Income] ),
+            0
+        )
+
+    MEASURE fct_earnings_waterfall[WF Total] =
+        SWITCH (
+            SELECTEDVALUE ( wf_steps[label] ),
+            "Revenue", [WF Revenue],
+            "Gross Profit", [WF Gross Profit],
+            "Operating Income", [WF Operating Income],
+            "Net Income", [WF Net Income]
+        )
+
+    MEASURE fct_earnings_waterfall[WF Decrease] =
+        SWITCH (
+            SELECTEDVALUE ( wf_steps[label] ),
+            "Cost of Revenue", [WF Revenue] - [WF Gross Profit],
+            "Operating Expenses", [WF Gross Profit] - [WF Operating Income],
+            "Other Expenses", IF ( [WF Net Income] < [WF Operating Income], [WF Operating Income] - [WF Net Income] )
+        )
+
+    MEASURE fct_earnings_waterfall[WF Increase] =
+        IF (
+            SELECTEDVALUE ( wf_steps[label] ) = "Other Expenses"
+                && [WF Net Income] > [WF Operating Income],
+            [WF Net Income] - [WF Operating Income]
+        )
+
+    MEASURE fct_earnings_waterfall[WF Subtitle] =
+        VAR LatestSort = [WF Period Sort]
+        VAR PeriodText =
+            CALCULATE (
+                SELECTEDVALUE ( fct_earnings_waterfall[period] ),
+                fct_earnings_waterfall[period_sort] = LatestSort,
+                REMOVEFILTERS ( wf_steps )
+            )
+        RETURN
+            SELECTEDVALUE ( fct_earnings_waterfall[view] ) & " · " & PeriodText
+
+    MEASURE fct_earnings_waterfall[WF Chart Title] =
+        "Where " & SELECTEDVALUE ( fct_earnings_waterfall[ticker], "the company" ) & "’s revenue goes"
+
+    MEASURE fct_earnings_waterfall[WF Legend Image] =
+        "data:image/svg+xml;utf8,"
+            & "<svg xmlns='http://www.w3.org/2000/svg' width='340' height='30'>"
+            & "<rect x='0' y='7' width='16' height='16' rx='3' fill='%232F66CC'/>"
+            & "<text x='26' y='21' font-family='Segoe UI, Arial, sans-serif' font-size='15' fill='%234B5563'>Revenue &amp; income</text>"
+            & "<rect x='200' y='7' width='16' height='16' rx='3' fill='%23C0394D'/>"
+            & "<text x='226' y='21' font-family='Segoe UI, Arial, sans-serif' font-size='15' fill='%234B5563'>Expenses</text>"
+            & "</svg>"
+
+EVALUATE
+    ROW ( "done", 1 )

@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_QueryOrder = ["fct_balance_sheet_decomposition_quarterly","fct_earnings_waterfall_quarterly","fct_earnings_waterfall_ttm","fct_efficiency_overview_ttm","fct_financial_overview_quarterly","fct_financial_overview_ttm","fct_financial_overview_yearly","fct_free_cash_flow_analysis_quarterly","fct_free_cash_flow_analysis_ttm","fct_price_daily","fct_revenue_expenses_breakdown_quarterly","fct_revenue_expenses_breakdown_ttm","mart_security_snapshot","fct_financial_overview","fct_earnings_waterfall","wf_steps","bs_structure"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
 ref table fct_balance_sheet_decomposition_quarterly
 ref table DateTableTemplate_da41549a-4f70-4035-93bc-bac1a0c02d3c

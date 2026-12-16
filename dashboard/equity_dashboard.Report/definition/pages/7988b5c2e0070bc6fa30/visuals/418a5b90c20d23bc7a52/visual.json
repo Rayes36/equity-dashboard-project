@@ -376,34 +376,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "406fa87213d4e3a40689",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bs_structure"
-              }
-            },
-            "Property": "display"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "5e055822897e3a8ab531",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fct_balance_sheet_decomposition_quarterly"
-              }
-            },
-            "Property": "BS Value"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

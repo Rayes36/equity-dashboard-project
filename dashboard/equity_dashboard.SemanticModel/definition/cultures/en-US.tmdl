@@ -16249,9 +16249,1807 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly.BS_label_assets_image": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly",
+			          "ConceptualProperty": "BS Label Assets Image"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "BS label assets image": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "image": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "assets image": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "label assets image": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "bs sticker asset image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "sticker asset image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "bs tag asset image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "bs decal asset image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "tag asset image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "decal asset image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "bs label asset doppelgänger": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "label asset doppelgänger": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "asset doppelgänger": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "bs label asset copy": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        }
+			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly.BS_label_liabilities_image": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly",
+			          "ConceptualProperty": "BS Label Liabilities Image"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "BS label liabilities image": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "image": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "liabilities image": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "label liabilities image": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "bs sticker liability image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "sticker liability image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "bs tag liability image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "bs decal liability image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "tag liability image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "decal liability image": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "bs label liability doppelgänger": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "label liability doppelgänger": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "liability doppelgänger": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "bs label liability copy": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.WF_subtitle": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "WF Subtitle"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WF subtitle": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "subtitle": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "wf slogan": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf description": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf legend": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf header": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf footer": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf surtitle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf supertitle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "slogan": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "description": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "legend": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.WF_chart_title": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "WF Chart Title"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WF chart title": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "title": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "chart title": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "wf chart designation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "chart designation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "wf chart name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "wf chart award": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "wf chart call": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "wf chart heading": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "wf chart label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "designation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "chart name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "chart award": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.WF_legend_image": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "WF Legend Image"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WF legend image": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "image": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "legend image": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "wf legend doppelgänger": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "legend doppelgänger": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf legend copy": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "wf legend twin": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "wf legend double": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "wf legend duplicate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "doppelgänger": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "legend copy": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "legend twin": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "legend double": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.entity__WF_total_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "_WF Total FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_WF total FormatString": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "_wf aggregate formatstring": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "_wf overall formatstring": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.entity__WF_decrease_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "_WF Decrease FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_WF decrease FormatString": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.entity__WF_increase_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "_WF Increase FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_WF increase FormatString": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.WF_step_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "WF Step Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WF step value": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "step value": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "wf step assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "step assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf step worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "wf step price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "wf step cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "wf step charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "wf step rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "step worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "step price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "step cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.WF_row_background": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "WF Row Background"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WF row background": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "background": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "row background": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "wf line background": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "line background": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "wf row upbringing": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "wf row education": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "row upbringing": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "row education": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "wf row family": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        },
+			        {
+			          "wf row experience": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        },
+			        {
+			          "wf row training": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.468
+			          }
+			        },
+			        {
+			          "upbringing": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.WF_label_font_color": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "WF Label Font Color"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WF label font color": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "font color": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "label font color": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "wf sticker font color": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "sticker font color": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "wf tag font color": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "wf decal font color": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "tag font color": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "decal font color": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "wf label font hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "label font hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "font hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf label font tint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.WF_value_font_color": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "WF Value Font Color"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WF value font color": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "font color": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "value font color": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "wf value font hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "value font hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "font hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "wf value font tint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "wf value font shade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "wf value font dye": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "wf value font paint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "wf value font pigment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "value font tint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "value font shade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall.entity__WF_step_value_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_earnings_waterfall",
+			          "ConceptualProperty": "_WF Step Value FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_WF step value FormatString": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "wf_step.row_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "wf_steps",
+			          "ConceptualProperty": "row_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "row label": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "row_label": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "row sticker": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "row tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "row decal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "row name tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.589
+			          }
+			        },
+			        {
+			          "row marker": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "line label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly.BS_value_display": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly",
+			          "ConceptualProperty": "BS Value Display"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "BS value display": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "value display": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "bs value exhibition": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs value presentation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs value demonstration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs value spectacle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs value ceremony": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs value pageant": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "value exhibition": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "value presentation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "value demonstration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "value spectacle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "Amount": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly.BS_share_display": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly",
+			          "ConceptualProperty": "BS Share Display"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "BS share display": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "share display": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "bs share exhibition": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs share presentation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs share demonstration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs share spectacle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs share ceremony": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "bs share pageant": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "share exhibition": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "share presentation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "share demonstration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "share spectacle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "Percentage": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly.entity__BS_value_display_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly",
+			          "ConceptualProperty": "_BS Value Display FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_BS value display FormatString": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly.entity__BS_share_display_FormatString": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly",
+			          "ConceptualProperty": "_BS Share Display FormatString"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "_BS share display FormatString": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "fct_earnings_waterfall_data_updated_at_date_hierarchy_has_fct_earnings_waterfall_data_updated_at_month": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			          }
+			        },
+			        "fct_earnings_waterfall.data_updated_at.month": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.data_updated_at.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_data_updated_at_date_hierarchy_has_fct_earnings_waterfall_data_updated_at_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			          }
+			        },
+			        "fct_earnings_waterfall.data_updated_at.quarter": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.data_updated_at.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_data_updated_at_date_hierarchy_has_fct_earnings_waterfall_data_updated_at_year": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			          }
+			        },
+			        "fct_earnings_waterfall.data_updated_at.year": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.data_updated_at.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_data_updated_at_has_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall.data_updated_at": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at"
+			          }
+			        },
+			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall.data_updated_at"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy"
+			        }
+			      ]
+			    },
+			    "fct_financial_overview_data_updated_at_date_hierarchy_has_fct_financial_overview_data_updated_at_day": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_financial_overview"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_financial_overview.data_updated_at.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fct_financial_overview.data_updated_at.date_hierarchy"
+			          }
+			        },
+			        "fct_financial_overview.data_updated_at.day": {
+			          "Target": {
+			            "Entity": "fct_financial_overview.data_updated_at.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_financial_overview.data_updated_at.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fct_financial_overview.data_updated_at.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day"
+			        }
+			      ]
+			    },
 			    "fct_financial_overview_data_updated_at_date_hierarchy_has_fct_financial_overview_data_updated_at_month": {
 			      "Binding": {
 			        "ConceptualEntity": "fct_financial_overview"
@@ -16281,7 +18079,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month1"
 			        }
 			      ]
 			    },
@@ -16314,7 +18112,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter1"
 			        }
 			      ]
 			    },
@@ -16347,7 +18145,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year1"
 			        }
 			      ]
 			    },
@@ -16380,7 +18178,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy"
+			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy1"
 			        }
 			      ]
 			    },
@@ -16413,7 +18211,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day1"
 			        }
 			      ]
 			    },
@@ -16446,7 +18244,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month1"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month2"
 			        }
 			      ]
 			    },
@@ -16479,7 +18277,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter1"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter2"
 			        }
 			      ]
 			    },
@@ -16512,7 +18310,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year1"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year2"
 			        }
 			      ]
 			    },
@@ -16545,7 +18343,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy1"
+			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy2"
 			        }
 			      ]
 			    },
@@ -16743,7 +18541,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day1"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day2"
 			        }
 			      ]
 			    },
@@ -16776,7 +18574,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month2"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month3"
 			        }
 			      ]
 			    },
@@ -16809,7 +18607,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter2"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter3"
 			        }
 			      ]
 			    },
@@ -16842,7 +18640,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year2"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year3"
 			        }
 			      ]
 			    },
@@ -16875,7 +18673,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy2"
+			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy3"
 			        }
 			      ]
 			    },
@@ -16908,7 +18706,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day2"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day3"
 			        }
 			      ]
 			    },
@@ -16941,7 +18739,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month3"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month4"
 			        }
 			      ]
 			    },
@@ -16974,7 +18772,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter3"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter4"
 			        }
 			      ]
 			    },
@@ -17007,7 +18805,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year3"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year4"
 			        }
 			      ]
 			    },
@@ -17040,7 +18838,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy3"
+			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy4"
 			        }
 			      ]
 			    },
@@ -17238,7 +19036,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day3"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day4"
 			        }
 			      ]
 			    },
@@ -17271,7 +19069,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month4"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month5"
 			        }
 			      ]
 			    },
@@ -17304,7 +19102,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter4"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter5"
 			        }
 			      ]
 			    },
@@ -17337,7 +19135,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year4"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year5"
 			        }
 			      ]
 			    },
@@ -17370,7 +19168,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy4"
+			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy5"
 			        }
 			      ]
 			    },
@@ -17403,7 +19201,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day4"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day5"
 			        }
 			      ]
 			    },
@@ -17436,7 +19234,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month5"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month6"
 			        }
 			      ]
 			    },
@@ -17469,7 +19267,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter5"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter6"
 			        }
 			      ]
 			    },
@@ -17502,7 +19300,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year5"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year6"
 			        }
 			      ]
 			    },
@@ -17535,7 +19333,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy5"
+			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy6"
 			        }
 			      ]
 			    },
@@ -17568,7 +19366,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day5"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day6"
 			        }
 			      ]
 			    },
@@ -17601,7 +19399,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month6"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month7"
 			        }
 			      ]
 			    },
@@ -17634,7 +19432,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter6"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter7"
 			        }
 			      ]
 			    },
@@ -17667,7 +19465,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year6"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year7"
 			        }
 			      ]
 			    },
@@ -17700,7 +19498,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy6"
+			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy7"
 			        }
 			      ]
 			    },
@@ -17733,7 +19531,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day6"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day7"
 			        }
 			      ]
 			    },
@@ -17766,7 +19564,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month7"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month8"
 			        }
 			      ]
 			    },
@@ -17799,7 +19597,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter7"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter8"
 			        }
 			      ]
 			    },
@@ -17832,7 +19630,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year7"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year8"
 			        }
 			      ]
 			    },
@@ -17865,7 +19663,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy7"
+			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy8"
 			        }
 			      ]
 			    },
@@ -18435,6 +20233,468 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_security_snapshots_have_fct_balance_sheet_decomposition_quarterlies"
+			        }
+			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly_has_BS_share_display": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_balance_sheet_decomposition_quarterly": {
+			          "Target": {
+			            "Entity": "fct_balance_sheet_decomposition_quarterly"
+			          }
+			        },
+			        "fct_balance_sheet_decomposition_quarterly.BS_share_display": {
+			          "Target": {
+			            "Entity": "fct_balance_sheet_decomposition_quarterly.BS_share_display"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_balance_sheet_decomposition_quarterly"
+			            },
+			            "Object": {
+			              "Role": "fct_balance_sheet_decomposition_quarterly.BS_share_display"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_balance_sheet_decomposition_quarterlies_have_BS_share_display"
+			        }
+			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly_has_BS_value_display": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_balance_sheet_decomposition_quarterly": {
+			          "Target": {
+			            "Entity": "fct_balance_sheet_decomposition_quarterly"
+			          }
+			        },
+			        "fct_balance_sheet_decomposition_quarterly.BS_value_display": {
+			          "Target": {
+			            "Entity": "fct_balance_sheet_decomposition_quarterly.BS_value_display"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_balance_sheet_decomposition_quarterly"
+			            },
+			            "Object": {
+			              "Role": "fct_balance_sheet_decomposition_quarterly.BS_value_display"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_balance_sheet_decomposition_quarterlies_have_BS_value_display"
+			        }
+			      ]
+			    },
+			    "wf_step_has_row_label": {
+			      "Binding": {
+			        "ConceptualEntity": "wf_steps"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "wf_step": {
+			          "Target": {
+			            "Entity": "wf_step"
+			          }
+			        },
+			        "wf_step.row_label": {
+			          "Target": {
+			            "Entity": "wf_step.row_label"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "wf_step"
+			            },
+			            "Object": {
+			              "Role": "wf_step.row_label"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "wf_steps_have_row_labels"
+			        }
+			      ]
+			    },
+			    "wf_step_has_fct_earnings_waterfall_WF_value_font_color": {
+			      "Binding": {
+			        "ConceptualEntity": "wf_steps"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "wf_step": {
+			          "Target": {
+			            "Entity": "wf_step"
+			          }
+			        },
+			        "fct_earnings_waterfall.WF_value_font_color": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.WF_value_font_color"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "wf_step"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.WF_value_font_color"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "wf_steps_have_WF_value_font_color"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_has_WF_value_font_color": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall"
+			          }
+			        },
+			        "fct_earnings_waterfall.WF_value_font_color": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.WF_value_font_color"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.WF_value_font_color"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_earnings_waterfalls_have_WF_value_font_color"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_has_WF_label_font_color": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall"
+			          }
+			        },
+			        "fct_earnings_waterfall.WF_label_font_color": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.WF_label_font_color"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.WF_label_font_color"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_earnings_waterfalls_have_WF_label_font_color"
+			        }
+			      ]
+			    },
+			    "wf_step_has_fct_earnings_waterfall_WF_row_background": {
+			      "Binding": {
+			        "ConceptualEntity": "wf_steps"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "wf_step": {
+			          "Target": {
+			            "Entity": "wf_step"
+			          }
+			        },
+			        "fct_earnings_waterfall.WF_row_background": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.WF_row_background"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "wf_step"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.WF_row_background"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "wf_steps_have_WF_row_background"
+			        }
+			      ]
+			    },
+			    "wf_step_has_fct_earnings_waterfall_WF_step_value": {
+			      "Binding": {
+			        "ConceptualEntity": "wf_steps"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "wf_step": {
+			          "Target": {
+			            "Entity": "wf_step"
+			          }
+			        },
+			        "fct_earnings_waterfall.WF_step_value": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.WF_step_value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "wf_step"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.WF_step_value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "wf_steps_have_WF_step_value"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_has_WF_step_value": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall"
+			          }
+			        },
+			        "fct_earnings_waterfall.WF_step_value": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.WF_step_value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.WF_step_value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_earnings_waterfalls_have_WF_step_value"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_has_WF_legend_image": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall"
+			          }
+			        },
+			        "fct_earnings_waterfall.WF_legend_image": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.WF_legend_image"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.WF_legend_image"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_earnings_waterfalls_have_WF_legend_image"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_has_WF_chart_title": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall"
+			          }
+			        },
+			        "fct_earnings_waterfall.WF_chart_title": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.WF_chart_title"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.WF_chart_title"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_earnings_waterfalls_have_WF_chart_title"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_has_WF_subtitle": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall"
+			          }
+			        },
+			        "fct_earnings_waterfall.WF_subtitle": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.WF_subtitle"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.WF_subtitle"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_earnings_waterfalls_have_WF_subtitle"
+			        }
+			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly_has_BS_label_liabilities_image": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_balance_sheet_decomposition_quarterly": {
+			          "Target": {
+			            "Entity": "fct_balance_sheet_decomposition_quarterly"
+			          }
+			        },
+			        "fct_balance_sheet_decomposition_quarterly.BS_label_liabilities_image": {
+			          "Target": {
+			            "Entity": "fct_balance_sheet_decomposition_quarterly.BS_label_liabilities_image"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_balance_sheet_decomposition_quarterly"
+			            },
+			            "Object": {
+			              "Role": "fct_balance_sheet_decomposition_quarterly.BS_label_liabilities_image"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_balance_sheet_decomposition_quarterlies_have_BS_label_liabilities_image"
+			        }
+			      ]
+			    },
+			    "fct_balance_sheet_decomposition_quarterly_has_BS_label_assets_image": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_balance_sheet_decomposition_quarterly"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_balance_sheet_decomposition_quarterly": {
+			          "Target": {
+			            "Entity": "fct_balance_sheet_decomposition_quarterly"
+			          }
+			        },
+			        "fct_balance_sheet_decomposition_quarterly.BS_label_assets_image": {
+			          "Target": {
+			            "Entity": "fct_balance_sheet_decomposition_quarterly.BS_label_assets_image"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_balance_sheet_decomposition_quarterly"
+			            },
+			            "Object": {
+			              "Role": "fct_balance_sheet_decomposition_quarterly.BS_label_assets_image"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_balance_sheet_decomposition_quarterlies_have_BS_label_assets_image"
 			        }
 			      ]
 			    },
@@ -24060,171 +26320,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.9,
 			          "ID": "fct_balance_sheet_decomposition_quarterlies_are_updated_on_data_updated_at"
-			        }
-			      ]
-			    },
-			    "fct_financial_overview_data_updated_at_date_hierarchy_has_fct_financial_overview_data_updated_at_day": {
-			      "Binding": {
-			        "ConceptualEntity": "fct_financial_overview"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fct_financial_overview.data_updated_at.date_hierarchy": {
-			          "Target": {
-			            "Entity": "fct_financial_overview.data_updated_at.date_hierarchy"
-			          }
-			        },
-			        "fct_financial_overview.data_updated_at.day": {
-			          "Target": {
-			            "Entity": "fct_financial_overview.data_updated_at.day"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fct_financial_overview.data_updated_at.date_hierarchy"
-			            },
-			            "Object": {
-			              "Role": "fct_financial_overview.data_updated_at.day"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day7"
-			        }
-			      ]
-			    },
-			    "fct_earnings_waterfall_data_updated_at_has_date_hierarchy": {
-			      "Binding": {
-			        "ConceptualEntity": "fct_earnings_waterfall"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fct_earnings_waterfall.data_updated_at": {
-			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at"
-			          }
-			        },
-			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
-			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fct_earnings_waterfall.data_updated_at"
-			            },
-			            "Object": {
-			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy8"
-			        }
-			      ]
-			    },
-			    "fct_earnings_waterfall_data_updated_at_date_hierarchy_has_fct_earnings_waterfall_data_updated_at_year": {
-			      "Binding": {
-			        "ConceptualEntity": "fct_earnings_waterfall"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
-			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
-			          }
-			        },
-			        "fct_earnings_waterfall.data_updated_at.year": {
-			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at.year"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
-			            },
-			            "Object": {
-			              "Role": "fct_earnings_waterfall.data_updated_at.year"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_year8"
-			        }
-			      ]
-			    },
-			    "fct_earnings_waterfall_data_updated_at_date_hierarchy_has_fct_earnings_waterfall_data_updated_at_quarter": {
-			      "Binding": {
-			        "ConceptualEntity": "fct_earnings_waterfall"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
-			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
-			          }
-			        },
-			        "fct_earnings_waterfall.data_updated_at.quarter": {
-			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at.quarter"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
-			            },
-			            "Object": {
-			              "Role": "fct_earnings_waterfall.data_updated_at.quarter"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_quarter8"
-			        }
-			      ]
-			    },
-			    "fct_earnings_waterfall_data_updated_at_date_hierarchy_has_fct_earnings_waterfall_data_updated_at_month": {
-			      "Binding": {
-			        "ConceptualEntity": "fct_earnings_waterfall"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
-			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
-			          }
-			        },
-			        "fct_earnings_waterfall.data_updated_at.month": {
-			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at.month"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
-			            },
-			            "Object": {
-			              "Role": "fct_earnings_waterfall.data_updated_at.month"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_month8"
 			        }
 			      ]
 			    },

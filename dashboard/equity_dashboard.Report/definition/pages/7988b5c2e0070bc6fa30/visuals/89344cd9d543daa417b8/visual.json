@@ -73,53 +73,28 @@
                       "Entity": "fct_balance_sheet_decomposition_quarterly"
                     }
                   },
-                  "Property": "BS Value"
+                  "Property": "BS Value Display"
                 }
               },
-              "queryRef": "fct_balance_sheet_decomposition_quarterly.BS Value",
-              "nativeQueryRef": "Amount",
+              "queryRef": "fct_balance_sheet_decomposition_quarterly.BS Value Display",
+              "nativeQueryRef": "Amount1",
               "displayName": "Amount"
             },
             {
               "field": {
-                "Arithmetic": {
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fct_balance_sheet_decomposition_quarterly"
-                        }
-                      },
-                      "Property": "BS Share"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_balance_sheet_decomposition_quarterly"
                     }
                   },
-                  "Right": {
-                    "ScopedEval": {
-                      "Expression": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "fct_balance_sheet_decomposition_quarterly"
-                            }
-                          },
-                          "Property": "BS Share"
-                        }
-                      },
-                      "Scope": [
-                        {
-                          "RoleRef": {
-                            "Role": "Columns"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "Operator": 3
+                  "Property": "BS Share Display"
                 }
               },
-              "queryRef": "fct_balance_sheet_decomposition_quarterly.BS Share",
-              "nativeQueryRef": "Percentage",
-              "displayName": "Percentage"
+              "queryRef": "fct_balance_sheet_decomposition_quarterly.BS Share Display",
+              "nativeQueryRef": "Percentage1",
+              "displayName": "Percentage",
+              "format": "0.00%;-0.00%;\"–\""
             }
           ]
         }
@@ -381,101 +356,6 @@
       "columnFormatting": [
         {
           "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            },
-            "styleSubtotals": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "fct_balance_sheet_decomposition_quarterly.BS Value"
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#505C6E'"
-                    }
-                  }
-                }
-              }
-            },
-            "styleSubtotals": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "styleHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "fct_balance_sheet_decomposition_quarterly.BS Share"
-          }
-        },
-        {
-          "properties": {
             "alignment": {
               "expr": {
                 "Literal": {
@@ -537,7 +417,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'Left'"
+                  "Value": "'Right'"
                 }
               }
             },
@@ -565,7 +445,7 @@
             "titleAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'Auto'"
+                  "Value": "'Left'"
                 }
               }
             }
@@ -681,6 +561,13 @@
                   "Value": "11D"
                 }
               }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
             }
           }
         }
@@ -743,19 +630,6 @@
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {},
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "fct_balance_sheet_decomposition_quarterly.BS Value"
           }
         }
       ],
@@ -988,104 +862,7 @@
         "howCreated": "User",
         "isHiddenInViewMode": true,
         "isLockedInViewMode": true
-      },
-      {
-        "name": "6fc7e40bd2f1660eb7c5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bs_structure"
-              }
-            },
-            "Property": "group"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "1a72d73be55983bd051c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "bs_structure"
-              }
-            },
-            "Property": "display"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "02073d0e1102bdac9054",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fct_balance_sheet_decomposition_quarterly"
-              }
-            },
-            "Property": "BS Value"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "2c138d31fa908a27970e",
-        "field": {
-          "Arithmetic": {
-            "Left": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fct_balance_sheet_decomposition_quarterly"
-                  }
-                },
-                "Property": "BS Share"
-              }
-            },
-            "Right": {
-              "ScopedEval": {
-                "Expression": {
-                  "Measure": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "fct_balance_sheet_decomposition_quarterly"
-                      }
-                    },
-                    "Property": "BS Share"
-                  }
-                },
-                "Scope": [
-                  {
-                    "RoleRef": {
-                      "Role": "Columns"
-                    }
-                  }
-                ]
-              }
-            },
-            "Operator": 3
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e7acc601f5a53fa55b07",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fct_balance_sheet_decomposition_quarterly"
-              }
-            },
-            "Property": "BS Marker"
-          }
-        },
-        "type": "Advanced"
       }
     ]
-  },
-  "isHidden": true
+  }
 }
