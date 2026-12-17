@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "89e67dd3c71d1c4e8506",
+  "displayName": "Analyst Price Targets",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

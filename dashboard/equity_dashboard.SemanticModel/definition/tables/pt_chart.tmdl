@@ -1,0 +1,175 @@
+table pt_chart
+	lineageTag: b536a3e3-2fd0-4c07-ab57-16f8d0179b47
+
+	measure 'PT Target Mean' =
+			
+			MAX ( pt_chart[target_mean] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2bcf2624-7cbd-48bd-9120-24b48eadbf7e
+
+	measure 'PT Current Price' =
+			
+			VAR LastPriceDate =
+			    CALCULATE (
+			        MAX ( pt_chart[date] ),
+			        NOT ISBLANK ( pt_chart[close] )
+			    )
+			RETURN
+			    CALCULATE (
+			        MAX ( pt_chart[close] ),
+			        pt_chart[date] = LastPriceDate
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9c2cb623-4266-4bd1-8dad-645fb7045e0e
+
+	measure 'PT Upside' =
+			
+			DIVIDE ( [PT Target Mean] - [PT Current Price], [PT Current Price] )
+		lineageTag: 71b20607-ec43-47c8-9435-c0bfac61e634
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PT Badge Text' =
+			
+			IF ( [PT Upside] >= 0, "↗ ", "↘ " )
+			    & FORMAT ( [PT Upside], "+0%;-0%" )
+			    & IF ( [PT Upside] >= 0, " Upside", " Downside" )
+		lineageTag: b4fa1d13-7b2a-459d-b194-53ac8046be14
+
+	measure 'PT Badge Fill' =
+			
+			IF ( [PT Upside] >= 0, "#E3F4EA", "#FBE4E7" )
+		lineageTag: 7d8ff29a-df6d-45f9-ac9c-8a897642cbb7
+
+	measure 'PT Badge Font Color' =
+			
+			IF ( [PT Upside] >= 0, "#1E7B4B", "#C0394D" )
+		lineageTag: d9a8f05a-3e58-43a2-812a-027b7507da67
+
+	measure 'PT From Today Text' =
+			
+			"from " & FORMAT ( [PT Current Price], "$#,0.0" ) & " today"
+		lineageTag: 8ee2e64e-d6bf-44b2-8244-02bb212f1f78
+
+	column ticker
+		dataType: string
+		lineageTag: 254db939-3292-40cf-bc63-e94e6f0f33d4
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb77f054-4783-4364-93d3-3e43022231a8
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 46cfacd9-2b75-42cc-abca-3fc24e67ba59
+			defaultHierarchy: LocalDateTable_175a6865-3d87-4d8c-87b5-0555ef51a27c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column close
+		dataType: double
+		lineageTag: e9964c6d-9ca0-465d-915f-f32bdc5ec4cd
+		summarizeBy: sum
+		sourceColumn: close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target_high
+		dataType: double
+		lineageTag: 472ad8b7-0525-46f4-a08a-b96fa0b6cd40
+		summarizeBy: sum
+		sourceColumn: target_high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target_mean
+		dataType: double
+		lineageTag: 9ece9fdf-58aa-4510-a598-123578766b8c
+		summarizeBy: sum
+		sourceColumn: target_mean
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target_low
+		dataType: double
+		lineageTag: 85f006ff-f66b-42be-8a92-f4995f38f4dc
+		summarizeBy: sum
+		sourceColumn: target_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_price
+		dataType: double
+		lineageTag: 7e7ee22a-29ff-4185-ac2d-f09d529eb9b0
+		summarizeBy: sum
+		sourceColumn: current_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition pt_chart = m
+		mode: import
+		source =
+				let
+				    SnapshotPoints = Table.RenameColumns(
+				        Table.SelectColumns(
+				            mart_security_snapshot,
+				            {"ticker", "as_of_date", "close", "target_high", "target_mean", "target_low"}
+				        ),
+				        {{"as_of_date", "latest_date"}, {"close", "current_price"}}
+				    ),
+				
+				    PriceDaily = Table.SelectColumns(fct_price_daily, {"ticker", "date", "close"}),
+				
+				    PriceWithSnapshot = Table.ExpandTableColumn(
+				        Table.NestedJoin(PriceDaily, {"ticker"}, SnapshotPoints, {"ticker"}, "snapshot", JoinKind.Inner),
+				        "snapshot",
+				        {"latest_date", "current_price"}
+				    ),
+				
+				    LastTwelveMonths = Table.SelectRows(
+				        PriceWithSnapshot,
+				        each [date] >= Date.AddMonths([latest_date], -12) and [date] <= [latest_date]
+				    ),
+				
+				    WithTargetHigh = Table.AddColumn(LastTwelveMonths, "target_high", each if [date] = [latest_date] then [close] else null, type number),
+				    WithTargetMean = Table.AddColumn(WithTargetHigh, "target_mean", each if [date] = [latest_date] then [close] else null, type number),
+				    WithTargetLow = Table.AddColumn(WithTargetMean, "target_low", each if [date] = [latest_date] then [close] else null, type number),
+				
+				    HistoryRows = Table.SelectColumns(
+				        WithTargetLow,
+				        {"ticker", "date", "close", "target_high", "target_mean", "target_low", "current_price"}
+				    ),
+				
+				    ForecastWithDate = Table.AddColumn(SnapshotPoints, "date", each Date.AddMonths([latest_date], 12), type date),
+				    ForecastWithClose = Table.AddColumn(ForecastWithDate, "close", each null, type number),
+				
+				    ForecastRows = Table.SelectColumns(
+				        ForecastWithClose,
+				        {"ticker", "date", "close", "target_high", "target_mean", "target_low", "current_price"}
+				    ),
+				
+				    Combined = Table.Combine({HistoryRows, ForecastRows})
+				in
+				    Combined
+
+	changedProperty = Name
+

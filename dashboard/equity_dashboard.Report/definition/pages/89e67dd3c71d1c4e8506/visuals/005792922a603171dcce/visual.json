@@ -1,0 +1,307 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "005792922a603171dcce",
+  "position": {
+    "x": 44.285714285714292,
+    "y": 184.28571428571431,
+    "z": 2000,
+    "height": 851.42857142857144,
+    "width": 1822.8571428571429,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pt_chart"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "pt_chart.date",
+              "nativeQueryRef": "date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pt_chart"
+                    }
+                  },
+                  "Property": "close"
+                }
+              },
+              "queryRef": "Sum(pt_chart.close)",
+              "nativeQueryRef": "close"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pt_chart"
+                    }
+                  },
+                  "Property": "target_high"
+                }
+              },
+              "queryRef": "Sum(pt_chart.target_high)",
+              "nativeQueryRef": "target_high"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pt_chart"
+                    }
+                  },
+                  "Property": "target_mean"
+                }
+              },
+              "queryRef": "Sum(pt_chart.target_mean)",
+              "nativeQueryRef": "target_mean"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pt_chart"
+                    }
+                  },
+                  "Property": "target_low"
+                }
+              },
+              "queryRef": "Sum(pt_chart.target_low)",
+              "nativeQueryRef": "target_low"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pt_chart"
+                    }
+                  },
+                  "Property": "current_price"
+                }
+              },
+              "queryRef": "Sum(pt_chart.current_price)",
+              "nativeQueryRef": "current_price"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pt_chart"
+                  }
+                },
+                "Property": "date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": { \"name\": \"dataset\" },\n  \"padding\": { \"left\": 20, \"right\": 20, \"top\": 100, \"bottom\": 10 },\n  \"config\": {\n    \"view\": { \"stroke\": null },\n    \"axisX\": {\n      \"grid\": false,\n      \"labelFontSize\": 17,\n      \"labelColor\": \"#4B5563\",\n      \"domainColor\": \"#D1D5DB\",\n      \"tickColor\": \"#D1D5DB\"\n    },\n    \"axisY\": {\n      \"labelFontSize\": 17,\n      \"grid\": true,\n      \"gridDash\": [4, 4],\n      \"gridColor\": \"#E5E7EB\",\n      \"domain\": false,\n      \"ticks\": false,\n      \"labelColor\": \"#6B7280\",\n      \"tickCount\": 5\n    }\n  },\n  \"transform\": [\n    { \"calculate\": \"time(toDate(datum.date))\", \"as\": \"date_ms\" },\n    { \"calculate\": \"datum.close != null ? datum.date_ms : null\", \"as\": \"price_date_ms\" },\n    {\n      \"joinaggregate\": [\n        { \"op\": \"max\", \"field\": \"price_date_ms\", \"as\": \"today_ms\" },\n        { \"op\": \"max\", \"field\": \"date_ms\", \"as\": \"end_ms\" }\n      ]\n    }\n  ],\n  \"encoding\": {\n    \"x\": {\n      \"field\": \"date\",\n      \"type\": \"temporal\",\n      \"axis\": { \"title\": null, \"format\": \"%b %Y\", \"tickCount\": 4 }\n    }\n  },\n  \"layer\": [\n    {\n      \"transform\": [\n        { \"filter\": \"datum.date_ms == datum.today_ms\" }\n      ],\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": \"#2F66CC\",\n        \"opacity\": 0.05\n      },\n      \"encoding\": {\n        \"x\": { \"field\": \"today_ms\", \"type\": \"temporal\" },\n        \"x2\": { \"field\": \"end_ms\" },\n        \"y\": { \"value\": 0 },\n        \"y2\": { \"value\": \"height\" }\n      }\n    },\n    {\n      \"transform\": [{ \"filter\": \"datum.target_high != null\" }],\n      \"mark\": { \"type\": \"area\", \"color\": \"#2F66CC\", \"opacity\": 0.15 },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"target_low\",\n          \"type\": \"quantitative\",\n          \"scale\": { \"zero\": false },\n          \"axis\": { \"title\": null, \"format\": \"$,.0f\" }\n        },\n        \"y2\": { \"field\": \"target_high\" }\n      }\n    },\n    {\n      \"transform\": [\n        { \"filter\": \"datum.target_high != null\" },\n        { \"fold\": [\"target_high\", \"target_low\"], \"as\": [\"edge\", \"edge_value\"] }\n      ],\n      \"mark\": { \"type\": \"line\", \"color\": \"#8A94A6\", \"strokeWidth\": 1 },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"edge_value\",\n          \"type\": \"quantitative\",\n          \"scale\": { \"zero\": false },\n          \"axis\": { \"title\": null, \"format\": \"$,.0f\" }\n        },\n        \"detail\": { \"field\": \"edge\", \"type\": \"nominal\" }\n      }\n    },\n    {\n      \"transform\": [{ \"filter\": \"datum.close != null\" }],\n      \"mark\": { \"type\": \"line\", \"color\": \"#8A94A6\", \"strokeWidth\": 1.5 },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"close\",\n          \"type\": \"quantitative\",\n          \"scale\": { \"zero\": false },\n          \"axis\": { \"title\": null, \"format\": \"$,.0f\" }\n        }\n      }\n    },\n    {\n      \"transform\": [{ \"filter\": \"datum.target_mean != null\" }],\n      \"mark\": { \"type\": \"line\", \"color\": \"#2F66CC\", \"strokeWidth\": 2, \"strokeDash\": [6, 4] },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"target_mean\",\n          \"type\": \"quantitative\",\n          \"scale\": { \"zero\": false },\n          \"axis\": { \"title\": null, \"format\": \"$,.0f\" }\n        }\n      }\n    },\n    {\n      \"transform\": [{ \"filter\": \"datum.date_ms == datum.today_ms\" }],\n      \"layer\": [\n        {\n          \"mark\": { \"type\": \"rule\", \"color\": \"#2F66CC\", \"strokeDash\": [3, 3], \"strokeWidth\": 1 }\n        },\n        {\n          \"mark\": { \"type\": \"text\", \"align\": \"left\", \"baseline\": \"top\", \"dx\": 8, \"fontSize\": 16, \"fontWeight\": \"bold\", \"color\": \"#2F66CC\", \"fontSize\": 16 },\n          \"encoding\": {\n            \"y\": { \"value\": -22 },\n            \"text\": { \"value\": \"12 Month Forecast\" }\n          }\n        },\n        {\n          \"mark\": { \"type\": \"point\", \"filled\": true, \"size\": 70, \"color\": \"#111827\", \"opacity\": 1 },\n          \"encoding\": {\n            \"y\": {\n              \"field\": \"close\",\n              \"type\": \"quantitative\",\n              \"scale\": { \"zero\": false },\n              \"axis\": { \"title\": null, \"format\": \"$,.0f\" }\n            }\n          }\n        },\n        {\n          \"transform\": [{ \"calculate\": \"''$'' + format(datum.close, '',.2f'')\", \"as\": \"today_price_text\" }],\n          \"mark\": {\n            \"type\": \"point\",\n            \"shape\": \"triangle-down\",\n            \"filled\": true,\n            \"size\": 90,\n            \"color\": \"#1E293B\",\n            \"opacity\": 1,\n            \"dy\": -9\n          },\n          \"encoding\": {\n            \"y\": {\n              \"field\": \"close\",\n              \"type\": \"quantitative\",\n              \"scale\": { \"zero\": false }\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"fill\": \"#1E293B\",\n            \"cornerRadius\": 6,\n            \"width\": 84,\n            \"height\": 30,\n            \"yOffset\": -26\n          },\n          \"encoding\": {\n            \"y\": {\n              \"field\": \"close\",\n              \"type\": \"quantitative\",\n              \"scale\": { \"zero\": false }\n            }\n          }\n        },\n        {\n          \"transform\": [\n            { \"calculate\": \"''$'' + format(datum.close, '',.2f'')\", \"as\": \"today_price_text\" }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"dy\": -25,\n            \"fontSize\": 16,\n            \"fontWeight\": \"bold\",\n            \"color\": \"#FFFFFF\"\n          },\n          \"encoding\": {\n            \"y\": {\n              \"field\": \"close\",\n              \"type\": \"quantitative\",\n              \"scale\": { \"zero\": false }\n            },\n            \"text\": { \"field\": \"today_price_text\" }\n          }\n        }\n      ]\n    },\n    {\n      \"transform\": [\n        { \"filter\": \"datum.date_ms == datum.end_ms\" },\n        { \"fold\": [\"target_high\", \"target_mean\", \"target_low\"], \"as\": [\"target_kind\", \"target_value\"] },\n        { \"calculate\": \"datum.target_kind == ''target_high'' ? ''Highest'' : datum.target_kind == ''target_mean'' ? ''Average'' : ''Lowest''\", \"as\": \"target_caption\" },\n        { \"calculate\": \"''$'' + format(datum.target_value, '',.2f'')\", \"as\": \"target_value_text\" },\n        { \"calculate\": \"datum.target_value / datum.current_price - 1\", \"as\": \"target_change\" },\n        { \"calculate\": \"format(datum.target_change, ''+.0%'')\", \"as\": \"target_change_text\" }\n      ],\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"target_value\",\n          \"type\": \"quantitative\",\n          \"scale\": { \"zero\": false },\n          \"axis\": { \"title\": null, \"format\": \"$,.0f\" }\n        }\n      },\n      \"layer\": [\n        {\n          \"mark\": { \"type\": \"point\", \"filled\": true, \"size\": 60, \"opacity\": 1 },\n          \"encoding\": {\n            \"color\": {\n              \"condition\": { \"test\": \"datum.target_kind == ''target_mean''\", \"value\": \"#2F66CC\" },\n              \"value\": \"#8A94A6\"\n            }\n          }\n        },\n        {\n          \"mark\": { \"type\": \"text\", \"align\": \"left\", \"dx\": 12, \"dy\": -18, \"fontSize\": 16, \"color\": \"#6B7280\" },\n          \"encoding\": { \"text\": { \"field\": \"target_caption\" } }\n        },\n        {\n          \"mark\": { \"type\": \"text\", \"align\": \"left\", \"dx\": 12, \"dy\": 4, \"fontSize\": 23, \"fontWeight\": \"bold\" },\n          \"encoding\": {\n            \"text\": { \"field\": \"target_value_text\" },\n            \"color\": {\n              \"condition\": { \"test\": \"datum.target_kind == ''target_mean''\", \"value\": \"#1D4FA3\" },\n              \"value\": \"#111827\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"fill\": \"#FFFFFF\",\n            \"cornerRadius\": 6,\n            \"width\": 58,\n            \"height\": 26,\n            \"xOffset\": -38\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"dx\": -38,\n            \"fontSize\": 16,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"text\": { \"field\": \"target_change_text\" },\n            \"color\": {\n              \"condition\": { \"test\": \"datum.target_change >= 0\", \"value\": \"#1E7B4B\" },\n              \"value\": \"#C0394D\"\n            }\n          }\n        }\n      ]\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "819D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1789D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "showViewportMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "previewScrollbars": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backgroundPassThrough": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showLineNumbers": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

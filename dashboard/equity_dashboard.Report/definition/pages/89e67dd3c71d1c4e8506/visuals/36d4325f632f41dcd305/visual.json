@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "36d4325f632f41dcd305",
+  "position": {
+    "x": 1656.3333333333333,
+    "y": 41.333333333333336,
+    "z": 1000,
+    "height": 118.33333333333333,
+    "width": 207.14285714285711,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "ticker selector",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ticker selector section: ticker slicer'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

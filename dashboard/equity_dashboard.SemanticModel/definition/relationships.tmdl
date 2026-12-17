@@ -97,3 +97,12 @@ relationship AutoDetected_f9bd1581-e2bb-4a7c-acdc-1b6b07643de3
 	fromColumn: fct_balance_sheet_decomposition_quarterly.label
 	toColumn: bs_structure.label
 
+relationship 46cfacd9-2b75-42cc-abca-3fc24e67ba59
+	joinOnDateBehavior: datePartOnly
+	fromColumn: pt_chart.date
+	toColumn: LocalDateTable_175a6865-3d87-4d8c-87b5-0555ef51a27c.Date
+
+relationship AutoDetected_36e7c96d-b887-4c0e-b9fa-4001d8f2e745
+	fromColumn: pt_chart.ticker
+	toColumn: mart_security_snapshot.ticker
+
