@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "f623c04baf79e290570f",
   "position": {
     "x": 1274.2857142857144,
@@ -7,7 +7,7 @@
     "z": 2000,
     "height": 415.12302207266754,
     "width": 593.72197478338683,
-    "tabOrder": 4000
+    "tabOrder": 7000
   },
   "visualGroup": {
     "displayName": "net income",

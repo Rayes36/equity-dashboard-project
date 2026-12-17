@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "987edc3e2f7bbfebdbb0",
   "position": {
     "x": 658.57142857142867,
@@ -7,7 +7,7 @@
     "z": 4000,
     "height": 415.12302207266754,
     "width": 592.353951800015,
-    "tabOrder": 2000
+    "tabOrder": 5000
   },
   "visualGroup": {
     "displayName": "operating cashflow chart",

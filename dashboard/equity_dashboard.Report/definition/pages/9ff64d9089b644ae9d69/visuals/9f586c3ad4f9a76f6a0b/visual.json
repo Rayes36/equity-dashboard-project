@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "9f586c3ad4f9a76f6a0b",
   "position": {
     "x": 44.285714285714292,
@@ -7,7 +7,7 @@
     "z": 3000,
     "height": 415.12302207266754,
     "width": 593.72197478338683,
-    "tabOrder": 3000
+    "tabOrder": 6000
   },
   "visualGroup": {
     "displayName": "EPS",

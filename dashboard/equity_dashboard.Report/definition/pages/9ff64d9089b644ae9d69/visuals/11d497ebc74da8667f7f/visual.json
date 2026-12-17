@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "11d497ebc74da8667f7f",
   "position": {
     "x": 1274.2857142857144,
@@ -7,7 +7,7 @@
     "z": 5000,
     "height": 415.12302207266742,
     "width": 592.3539518000149,
-    "tabOrder": 1000
+    "tabOrder": 0
   },
   "visualGroup": {
     "displayName": "free cash flow chart",

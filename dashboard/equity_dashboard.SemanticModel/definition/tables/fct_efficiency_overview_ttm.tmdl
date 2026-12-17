@@ -1,6 +1,17 @@
 table fct_efficiency_overview_ttm
 	lineageTag: 5bacaa41-000b-4c00-9401-eb7d7a701d38
 
+	measure 'EF Latest Value' =
+			
+			VAR LatestPeriodSort = MAX ( fct_efficiency_overview_ttm[period_sort] )
+			RETURN
+			    CALCULATE (
+			        SUM ( fct_efficiency_overview_ttm[value] ),
+			        fct_efficiency_overview_ttm[period_sort] = LatestPeriodSort
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4e877d53-02b9-4c77-b5d1-9f56a6b57b74
+
 	column ticker
 		dataType: string
 		lineageTag: 63b55cfb-d770-400f-ae14-94ad128e2f88
@@ -22,6 +33,9 @@ table fct_efficiency_overview_ttm
 		lineageTag: eaf14893-27f3-422f-b825-a1e47629a8eb
 		summarizeBy: none
 		sourceColumn: period
+		sortByColumn: period_sort
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -45,13 +59,12 @@ table fct_efficiency_overview_ttm
 
 	column value
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: a0a031eb-1712-4766-b7d1-b1962670eadf
 		summarizeBy: sum
 		sourceColumn: value
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column data_updated_at
 		dataType: dateTime
@@ -67,6 +80,15 @@ table fct_efficiency_overview_ttm
 
 		annotation SummarizationSetBy = Automatic
 
+	column period_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 143c32b6-1c94-4124-afe3-2f641091cd11
+		summarizeBy: sum
+		sourceColumn: period_sort
+
+		annotation SummarizationSetBy = Automatic
+
 	partition fct_efficiency_overview_ttm = m
 		mode: import
 		source =
@@ -74,9 +96,10 @@ table fct_efficiency_overview_ttm
 				  Source = DatabricksMultiCloud.Catalogs("dbc-fee56375-b1e3.cloud.databricks.com", "/sql/1.0/warehouses/ba93bd368033f882", null),
 				  #"Navigation 1" = Source{[Name = "prod", Kind = "Database"]}[Data],
 				  #"Navigation 2" = #"Navigation 1"{[Name = "marts_equity_dashboard", Kind = "Schema"]}[Data],
-				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_efficiency_overview_ttm", Kind = "Table"]}[Data]
+				  #"Navigation 3" = #"Navigation 2"{[Name = "fct_efficiency_overview_ttm", Kind = "Table"]}[Data],
+				  #"Added custom" = Table.TransformColumnTypes(Table.AddColumn(#"Navigation 3", "period_sort", each [year] * 4 + [quarter]), {{"period_sort", Int64.Type}})
 				in
-				  #"Navigation 3"
+				  #"Added custom"
 
 	annotation PBI_ResultType = Table
 

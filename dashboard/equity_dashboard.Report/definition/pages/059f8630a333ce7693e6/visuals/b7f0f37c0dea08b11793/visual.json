@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b7f0f37c0dea08b11793",
+  "position": {
+    "x": 1426.6666666666667,
+    "y": 186.66666666666666,
+    "z": 6000,
+    "height": 414.44444444444446,
+    "width": 440,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "operating income",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Operating Income section: Operating Income column chart and latest value KPI card'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

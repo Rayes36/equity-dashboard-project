@@ -365,16 +365,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "price": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
 			          "cost": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -442,6 +432,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "use": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
 			          }
 			        }
 			      ]
@@ -1362,16 +1362,6 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.475
-			          }
-			        },
-			        {
-			          "Amount": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -2385,16 +2375,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "price": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
 			          "cost": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -2462,6 +2442,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "use": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
 			          }
 			        }
 			      ]
@@ -3282,16 +3272,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "price": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
 			          "cost": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -3359,6 +3339,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "use": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
 			          }
 			        }
 			      ]
@@ -4179,16 +4169,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "price": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
 			          "cost": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -4256,6 +4236,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "use": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
 			          }
 			        }
 			      ]
@@ -6193,16 +6183,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "price": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
 			          "cost": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -6270,6 +6250,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "use": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
 			          }
 			        }
 			      ]
@@ -7137,16 +7127,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "price": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
 			          "cost": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -7214,6 +7194,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "use": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
 			          }
 			        }
 			      ]
@@ -11680,16 +11670,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "price": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
 			          "cost": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -11757,6 +11737,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "use": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
 			          }
 			        }
 			      ]
@@ -13546,16 +13536,6 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "price": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
 			          "cost": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -13623,6 +13603,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "use": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
 			          }
 			        }
 			      ]
@@ -17882,9 +17872,1697 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "fct_efficiency_overview_ttm.period_sort": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_efficiency_overview_ttm",
+			          "ConceptualProperty": "period_sort"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "period sort": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "period_sort": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "period category": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "period genus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "period species": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "period variety": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "period nature": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "period kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "period class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "period type": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "period ilk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "period order": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "fct_efficiency_overview_ttm.EF_latest_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_efficiency_overview_ttm",
+			          "ConceptualProperty": "EF Latest Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "EF latest value": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "latest value": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ef latest assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "latest assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "ef latest worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "ef latest price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "ef latest cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "ef latest charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "ef latest rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "latest worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "latest price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "latest cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "pt chart": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "pt_chart": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "pt diagram": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "pt plan": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "pt graph": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "pt table": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "pt map": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.ticker": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "ticker"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "ticker": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "pt_chart.date.date_hierarchy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "VariationSource": "date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date hierarchy": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "pt_chart.date.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "VariationSource": "date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "moment year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "pt_chart.date.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "VariationSource": "date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.833
+			          }
+			        },
+			        {
+			          "qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
+			          "moment quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "pt_chart.date.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "VariationSource": "date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "moment month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "pt_chart.date.day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "VariationSource": "date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "pt_chart.close": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "close"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "close": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "local": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "neighboring": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "intimate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "familiar": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "dear": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "loving": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "friendly": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "warm": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.target_high": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "target_high"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "target high": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "target_high": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "focus high": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "goal high": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "objective high": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.target_mean": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "target_mean"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "target mean": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "target_mean": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "mean": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "focus mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "goal mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "objective mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "nasty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "poor": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.target_low": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "target_low"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "target low": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "target_low": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "focus low": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "goal low": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "objective low": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.current_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "current_price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "current price": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "current_price": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "price": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "latest price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "contemporary price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "present price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "current value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "current worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "current fee": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "current charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "current amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "current bill": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "current rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.PT_target_mean": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "PT Target Mean"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PT target mean": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "mean": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "pt focus mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "pt goal mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "pt objective mean": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "nasty": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "poor": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.PT_current_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "PT Current Price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PT current price": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "price": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "pt latest price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "pt contemporary price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "pt present price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "pt current value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "pt current worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "pt current fee": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "pt current charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "pt current amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "pt current bill": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "pt current rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.PT_upside": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "PT Upside"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PT upside": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "upside": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "advantage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "benefit": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "plus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "positive": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.PT_badge_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "PT Badge Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PT badge text": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "text": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "badge text": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "pt badge manuscript": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "pt badge transcript": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "pt badge typescript": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "pt badge edition": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "pt badge version": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "badge manuscript": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "badge transcript": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "badge typescript": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "badge edition": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "badge version": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.PT_badge_fill": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "PT Badge Fill"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PT badge fill": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fill": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "badge fill": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.PT_badge_font_color": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "PT Badge Font Color"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PT badge font color": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "font color": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "badge font color": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "pt badge font hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "badge font hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "font hue": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "pt badge font tint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "pt badge font shade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "pt badge font dye": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "pt badge font paint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "pt badge font pigment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "badge font tint": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "badge font shade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "pt_chart.PT_from_today_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pt_chart",
+			          "ConceptualProperty": "PT From Today Text"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PT from today text": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "pt_chart_date_date_hierarchy_has_pt_chart_date_year": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "pt_chart.date.date_hierarchy"
+			          }
+			        },
+			        "pt_chart.date.year": {
+			          "Target": {
+			            "Entity": "pt_chart.date.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.date.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_years"
+			        }
+			      ]
+			    },
+			    "pt_chart_date_has_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart.date": {
+			          "Target": {
+			            "Entity": "pt_chart.date"
+			          }
+			        },
+			        "pt_chart.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "pt_chart.date.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart.date"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.date.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dates_have_date_hierarchies"
+			        }
+			      ]
+			    },
+			    "fct_earnings_waterfall_data_updated_at_date_hierarchy_has_fct_earnings_waterfall_data_updated_at_day": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_earnings_waterfall"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			          }
+			        },
+			        "fct_earnings_waterfall.data_updated_at.day": {
+			          "Target": {
+			            "Entity": "fct_earnings_waterfall.data_updated_at.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "fct_earnings_waterfall.data_updated_at.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day"
+			        }
+			      ]
+			    },
 			    "fct_earnings_waterfall_data_updated_at_date_hierarchy_has_fct_earnings_waterfall_data_updated_at_month": {
 			      "Binding": {
 			        "ConceptualEntity": "fct_earnings_waterfall"
@@ -18046,7 +19724,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day1"
 			        }
 			      ]
 			    },
@@ -18211,7 +19889,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day1"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day2"
 			        }
 			      ]
 			    },
@@ -18541,7 +20219,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day2"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day3"
 			        }
 			      ]
 			    },
@@ -18706,7 +20384,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day3"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day4"
 			        }
 			      ]
 			    },
@@ -18970,7 +20648,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "date_hierarchies_have_years"
+			          "ID": "date_hierarchies_have_years1"
 			        }
 			      ]
 			    },
@@ -19003,7 +20681,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "dates_have_date_hierarchies"
+			          "ID": "dates_have_date_hierarchies1"
 			        }
 			      ]
 			    },
@@ -19036,7 +20714,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day4"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day5"
 			        }
 			      ]
 			    },
@@ -19201,7 +20879,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day5"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day6"
 			        }
 			      ]
 			    },
@@ -19366,7 +21044,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day6"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day7"
 			        }
 			      ]
 			    },
@@ -19531,7 +21209,7 @@ cultureInfo en-US
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day7"
+			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day8"
 			        }
 			      ]
 			    },
@@ -19664,6 +21342,59 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "data_updated_at_have_data_updated_at_date_hierarchy8"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_mart_security_snapshot": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "mart_security_snapshot": {
+			          "Target": {
+			            "Entity": "mart_security_snapshot"
+			          },
+			          "Nouns": [
+			            {
+			              "ticker": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "mart_security_snapshot"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_mart_security_snapshots"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_security_snapshot"
+			            },
+			            "Object": {
+			              "Role": "pt_chart"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_security_snapshots_have_pt_charts"
 			        }
 			      ]
 			    },
@@ -20233,6 +21964,555 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_security_snapshots_have_fct_balance_sheet_decomposition_quarterlies"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_PT_from_today_text": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.PT_from_today_text": {
+			          "Target": {
+			            "Entity": "pt_chart.PT_from_today_text"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.PT_from_today_text"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_PT_from_today_text"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_PT_badge_font_color": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.PT_badge_font_color": {
+			          "Target": {
+			            "Entity": "pt_chart.PT_badge_font_color"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.PT_badge_font_color"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_PT_badge_font_color"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_PT_badge_fill": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.PT_badge_fill": {
+			          "Target": {
+			            "Entity": "pt_chart.PT_badge_fill"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.PT_badge_fill"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_PT_badge_fill"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_PT_badge_text": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.PT_badge_text": {
+			          "Target": {
+			            "Entity": "pt_chart.PT_badge_text"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.PT_badge_text"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_PT_badge_text"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_PT_upside": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.PT_upside": {
+			          "Target": {
+			            "Entity": "pt_chart.PT_upside"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.PT_upside"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_PT_upside"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_PT_current_price": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.PT_current_price": {
+			          "Target": {
+			            "Entity": "pt_chart.PT_current_price"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.PT_current_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_PT_current_price"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "pt_chart.PT_current_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "PT_current_price_indicates_how_expensive_pt_charts_are"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_PT_target_mean": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.PT_target_mean": {
+			          "Target": {
+			            "Entity": "pt_chart.PT_target_mean"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.PT_target_mean"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_PT_target_mean"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_current_price": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.current_price": {
+			          "Target": {
+			            "Entity": "pt_chart.current_price"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.current_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_current_prices"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "pt_chart.current_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "current_price_indicates_how_expensive_pt_charts_are"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_target_low": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.target_low": {
+			          "Target": {
+			            "Entity": "pt_chart.target_low"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.target_low"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_target_lows"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_target_mean": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.target_mean": {
+			          "Target": {
+			            "Entity": "pt_chart.target_mean"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.target_mean"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_target_means"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_target_high": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.target_high": {
+			          "Target": {
+			            "Entity": "pt_chart.target_high"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.target_high"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_target_highs"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_close": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.close": {
+			          "Target": {
+			            "Entity": "pt_chart.close"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.close"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_closes"
+			        }
+			      ]
+			    },
+			    "pt_chart_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart": {
+			          "Target": {
+			            "Entity": "pt_chart"
+			          }
+			        },
+			        "pt_chart.date": {
+			          "Target": {
+			            "Entity": "pt_chart.date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "pt_charts_have_dates"
+			        }
+			      ]
+			    },
+			    "fct_efficiency_overview_ttm_has_EF_latest_value": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_efficiency_overview_ttm"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_efficiency_overview_ttm": {
+			          "Target": {
+			            "Entity": "fct_efficiency_overview_ttm"
+			          }
+			        },
+			        "fct_efficiency_overview_ttm.EF_latest_value": {
+			          "Target": {
+			            "Entity": "fct_efficiency_overview_ttm.EF_latest_value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_efficiency_overview_ttm"
+			            },
+			            "Object": {
+			              "Role": "fct_efficiency_overview_ttm.EF_latest_value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_efficiency_overview_ttms_have_EF_latest_value"
+			        }
+			      ]
+			    },
+			    "fct_efficiency_overview_ttm_has_period_sort": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_efficiency_overview_ttm"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_efficiency_overview_ttm": {
+			          "Target": {
+			            "Entity": "fct_efficiency_overview_ttm"
+			          }
+			        },
+			        "fct_efficiency_overview_ttm.period_sort": {
+			          "Target": {
+			            "Entity": "fct_efficiency_overview_ttm.period_sort"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_efficiency_overview_ttm"
+			            },
+			            "Object": {
+			              "Role": "fct_efficiency_overview_ttm.period_sort"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_efficiency_overview_ttms_have_period_sorts"
 			        }
 			      ]
 			    },
@@ -26323,20 +28603,20 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "fct_earnings_waterfall_data_updated_at_date_hierarchy_has_fct_earnings_waterfall_data_updated_at_day": {
+			    "pt_chart_date_date_hierarchy_has_pt_chart_date_quarter": {
 			      "Binding": {
-			        "ConceptualEntity": "fct_earnings_waterfall"
+			        "ConceptualEntity": "pt_chart"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "fct_earnings_waterfall.data_updated_at.date_hierarchy": {
+			        "pt_chart.date.date_hierarchy": {
 			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			            "Entity": "pt_chart.date.date_hierarchy"
 			          }
 			        },
-			        "fct_earnings_waterfall.data_updated_at.day": {
+			        "pt_chart.date.quarter": {
 			          "Target": {
-			            "Entity": "fct_earnings_waterfall.data_updated_at.day"
+			            "Entity": "pt_chart.date.quarter"
 			          }
 			        }
 			      },
@@ -26344,15 +28624,81 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "fct_earnings_waterfall.data_updated_at.date_hierarchy"
+			              "Role": "pt_chart.date.date_hierarchy"
 			            },
 			            "Object": {
-			              "Role": "fct_earnings_waterfall.data_updated_at.day"
+			              "Role": "pt_chart.date.quarter"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "data_updated_at_date_hierarchy_have_data_updated_at_day8"
+			          "ID": "date_hierarchies_have_quarters1"
+			        }
+			      ]
+			    },
+			    "pt_chart_date_date_hierarchy_has_pt_chart_date_month": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "pt_chart.date.date_hierarchy"
+			          }
+			        },
+			        "pt_chart.date.month": {
+			          "Target": {
+			            "Entity": "pt_chart.date.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.date.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_months1"
+			        }
+			      ]
+			    },
+			    "pt_chart_date_date_hierarchy_has_pt_chart_date_day": {
+			      "Binding": {
+			        "ConceptualEntity": "pt_chart"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "pt_chart.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "pt_chart.date.date_hierarchy"
+			          }
+			        },
+			        "pt_chart.date.day": {
+			          "Target": {
+			            "Entity": "pt_chart.date.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "pt_chart.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "pt_chart.date.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_days1"
 			        }
 			      ]
 			    }

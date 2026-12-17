@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "8fd391bed0e9342d74c0",
+  "position": {
+    "x": 44.285714285714292,
+    "y": 621.42857142857144,
+    "z": 7000,
+    "height": 414.28571428571433,
+    "width": 440,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "revenue",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue section: Revenue column chart and latest value KPI card'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
