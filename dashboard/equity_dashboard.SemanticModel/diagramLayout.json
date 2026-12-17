@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 827.76446321985873,
-        "y": 635.20066171794667
+        "x": 1175.7575248027165,
+        "y": 0
       },
       "nodes": [
         {
@@ -172,6 +172,32 @@
           "nodeIndex": "pt_chart",
           "size": {
             "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2999.0492202175587,
+            "y": 0
+          },
+          "nodeIndex": "fct_revenue_expenses_breakdown",
+          "nodeLineageTag": "9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c7d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3394.8464603507718,
+            "y": 128.48280487918367
+          },
+          "nodeIndex": "re_items",
+          "nodeLineageTag": "8a1f3b2c-4d5e-4f6a-9b0c-1d2e3f4a5b6c",
+          "size": {
+            "height": 128,
             "width": 234
           },
           "zIndex": 0

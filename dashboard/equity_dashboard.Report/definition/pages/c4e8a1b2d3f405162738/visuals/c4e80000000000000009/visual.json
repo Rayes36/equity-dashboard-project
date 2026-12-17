@@ -1,0 +1,246 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c4e80000000000000009",
+  "position": {
+    "x": 31.666666666666668,
+    "y": 345,
+    "z": 1000,
+    "height": 690,
+    "width": 1888.3333333333335,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "re_items"
+                    }
+                  },
+                  "Property": "label"
+                }
+              },
+              "queryRef": "re_items.label",
+              "nativeQueryRef": "label"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_revenue_expenses_breakdown"
+                    }
+                  },
+                  "Property": "RE Value"
+                }
+              },
+              "queryRef": "fct_revenue_expenses_breakdown.RE Value",
+              "nativeQueryRef": "value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_revenue_expenses_breakdown"
+                    }
+                  },
+                  "Property": "RE % of Revenue"
+                }
+              },
+              "queryRef": "fct_revenue_expenses_breakdown.RE % of Revenue",
+              "nativeQueryRef": "pct_rev"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_revenue_expenses_breakdown"
+                    }
+                  },
+                  "Property": "RE Active Period"
+                }
+              },
+              "queryRef": "fct_revenue_expenses_breakdown.RE Active Period",
+              "nativeQueryRef": "active_period"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_revenue_expenses_breakdown"
+                    }
+                  },
+                  "Property": "RE Active View"
+                }
+              },
+              "queryRef": "fct_revenue_expenses_breakdown.RE Active View",
+              "nativeQueryRef": "active_view"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"vals\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum[''RE Value''] != null\"\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"ops\": [\n            \"max\",\n            \"max\"\n          ],\n          \"fields\": [\n            \"RE Active Period\",\n            \"RE Active View\"\n          ],\n          \"as\": [\n            \"p_label\",\n            \"v_label\"\n          ]\n        },\n        {\n          \"type\": \"pivot\",\n          \"groupby\": [\n            \"p_label\",\n            \"v_label\"\n          ],\n          \"field\": \"label\",\n          \"value\": \"RE Value\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum[\\\"Revenue\\\"] || 0\",\n          \"as\": \"rev\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum[\\\"Gross Profit\\\"] != null ? datum[\\\"Gross Profit\\\"] : (datum[\\\"Cost of Revenue\\\"] != null ? datum.rev - datum[\\\"Cost of Revenue\\\"] : null)\",\n          \"as\": \"gp_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum[\\\"Cost of Revenue\\\"] != null ? datum[\\\"Cost of Revenue\\\"] : (datum.gp_raw != null ? datum.rev - datum.gp_raw : null)\",\n          \"as\": \"cor_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum[\\\"Net Income\\\"] || 0\",\n          \"as\": \"ni_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum[\\\"Operating Expenses\\\"] != null ? datum[\\\"Operating Expenses\\\"] : ((datum[\\\"SG&A\\\"] || 0) + (datum[\\\"R&D\\\"] || 0) + (datum[\\\"Other\\\"] || 0))\",\n          \"as\": \"opex_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum[\\\"SG&A\\\"] || 0\",\n          \"as\": \"sgna_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum[\\\"R&D\\\"] || 0\",\n          \"as\": \"rnd_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum[\\\"Other\\\"] || 0\",\n          \"as\": \"oth_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.gp_raw != null ? 1 : 0\",\n          \"as\": \"has_gp\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"max(abs(datum.rev), 1)\",\n          \"as\": \"scale_base\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.has_gp ? (datum.gp_raw - datum.ni_raw) : (datum.rev - datum.ni_raw)\",\n          \"as\": \"exp_total_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.exp_total_raw - datum.opex_raw\",\n          \"as\": \"tax_nonop_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.opex_raw - (datum.sgna_raw + datum.rnd_raw + datum.oth_raw)\",\n          \"as\": \"opex_unalloc_raw\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"(height - 80) / max(1, max(datum.rev, max(abs(datum.gp_raw || 0) + abs(datum.cor_raw || 0), abs(datum.ni_raw) + abs(datum.exp_total_raw))))\",\n          \"as\": \"pxPerDollar\"\n        }\n      ]\n    },\n    {\n      \"name\": \"nodes\",\n      \"source\": \"vals\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"expr\": \"[{id: ''rev'', col: 0, order: 1, name: ''Revenue'', val: datum.rev, absVal: abs(datum.rev), color: ''#2F66CC'', pill: true, pillColor: ''#1E293B''}, datum.has_gp ? {id: ''gp'', col: 1, order: 1, name: ''Gross Profit'', val: datum.gp_raw, absVal: abs(datum.gp_raw), color: datum.gp_raw < 0 ? ''#C0394D'' : ''#60A5FA'', pill: false, pillColor: ''''} : null, datum.has_gp ? {id: ''cor'', col: 1, order: 2, name: ''Cost of Revenue'', val: datum.cor_raw, absVal: abs(datum.cor_raw), color: ''#F28B82'', pill: false, pillColor: ''''} : null, {id: ''ni'', col: 2, order: 1, name: datum.ni_raw < 0 ? ''Net Loss'' : ''Net Income'', val: datum.ni_raw, absVal: abs(datum.ni_raw), color: datum.ni_raw < 0 ? ''#C0394D'' : ''#22C55E'', pill: true, pillColor: datum.ni_raw < 0 ? ''#C0394D'' : ''#16803C''}, datum.exp_total_raw > 0 ? {id: ''exp'', col: 2, order: 2, name: ''Expenses'', val: datum.exp_total_raw, absVal: abs(datum.exp_total_raw), color: ''#F28B82'', pill: false, pillColor: ''''} : null, datum.sgna_raw != 0 ? {id: ''sgna'', col: 3, order: 1, name: ''SG&A'', val: datum.sgna_raw, absVal: abs(datum.sgna_raw), color: ''#F59E0B'', pill: false, pillColor: ''''} : null, datum.rnd_raw != 0 ? {id: ''rnd'', col: 3, order: 2, name: ''R&D'', val: datum.rnd_raw, absVal: abs(datum.rnd_raw), color: ''#F59E0B'', pill: false, pillColor: ''''} : null, datum.oth_raw != 0 ? {id: ''oth'', col: 3, order: 3, name: ''Other OpEx'', val: datum.oth_raw, absVal: abs(datum.oth_raw), color: ''#FBBF24'', pill: false, pillColor: ''''} : null, abs(datum.opex_unalloc_raw) > 1000 ? {id: ''unalloc'', col: 3, order: 4, name: ''Other S&M / Unalloc'', val: datum.opex_unalloc_raw, absVal: abs(datum.opex_unalloc_raw), color: ''#FDBA74'', pill: false, pillColor: ''''} : null, abs(datum.tax_nonop_raw) > 1000 ? {id: ''tax'', col: 3, order: 5, name: datum.tax_nonop_raw >= 0 ? ''Tax & Non-Op'' : ''Tax Benefit / Non-Op'', val: datum.tax_nonop_raw, absVal: abs(datum.tax_nonop_raw), color: datum.tax_nonop_raw >= 0 ? ''#FB923C'' : ''#34D399'', pill: false, pillColor: ''''} : null]\",\n          \"as\": \"nodeList\"\n        },\n        {\n          \"type\": \"flatten\",\n          \"fields\": [\n            \"nodeList\"\n          ],\n          \"as\": [\n            \"n\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.n != null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.n.id\",\n          \"as\": \"id\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.n.col\",\n          \"as\": \"col\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.n.order\",\n          \"as\": \"order\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.n.name\",\n          \"as\": \"name\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.n.val\",\n          \"as\": \"val\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.n.absVal\",\n          \"as\": \"absVal\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.n.color\",\n          \"as\": \"color\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.n.pill\",\n          \"as\": \"pill\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.n.pillColor\",\n          \"as\": \"pillColor\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.val / datum.scale_base\",\n          \"as\": \"pctRev\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"max(datum.absVal * datum.pxPerDollar, 5)\",\n          \"as\": \"nodeH\"\n        },\n        {\n          \"type\": \"stack\",\n          \"groupby\": [\n            \"col\"\n          ],\n          \"field\": \"nodeH\",\n          \"sort\": {\n            \"field\": \"order\",\n            \"order\": \"ascending\"\n          },\n          \"as\": [\n            \"sy0\",\n            \"sy1\"\n          ]\n        },\n        {\n          \"type\": \"window\",\n          \"groupby\": [\n            \"col\"\n          ],\n          \"sort\": {\n            \"field\": \"order\",\n            \"order\": \"ascending\"\n          },\n          \"ops\": [\n            \"row_number\"\n          ],\n          \"as\": [\n            \"colIdx\"\n          ]\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"groupby\": [\n            \"col\"\n          ],\n          \"ops\": [\n            \"sum\",\n            \"count\"\n          ],\n          \"fields\": [\n            \"nodeH\",\n            \"id\"\n          ],\n          \"as\": [\n            \"colNodeHSum\",\n            \"colCount\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.colNodeHSum + (datum.colCount - 1) * gapPx\",\n          \"as\": \"colTotalH\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.col == 3 ? max(40, height - datum.colTotalH - 40) : max(20, (height - datum.colTotalH) / 2)\",\n          \"as\": \"colOffset\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.colOffset + datum.sy0 + (datum.colIdx - 1) * gapPx\",\n          \"as\": \"y0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.colOffset + datum.sy1 + (datum.colIdx - 1) * gapPx\",\n          \"as\": \"y1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"(datum.y0 + datum.y1) / 2\",\n          \"as\": \"ymid\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.col == 0 ? col0X : datum.col == 1 ? col1X : datum.col == 2 ? col2X : col3X\",\n          \"as\": \"x\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"(datum.val < 0 ? ''-$'' : ''$'') + (abs(datum.val) >= 1e12 ? format(abs(datum.val)/1e12, '',.2f'') + ''T'' : abs(datum.val) >= 1e9 ? format(abs(datum.val)/1e9, '',.1f'') + ''B'' : abs(datum.val) >= 1e6 ? format(abs(datum.val)/1e6, '',.1f'') + ''M'' : format(abs(datum.val), '',.0f''))\",\n          \"as\": \"valText\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"format(datum.pctRev, ''.1%'')\",\n          \"as\": \"pctText\"\n        },\n        {\n          \"type\": \"window\",\n          \"groupby\": [\n            \"col\"\n          ],\n          \"sort\": {\n            \"field\": \"order\",\n            \"order\": \"ascending\"\n          },\n          \"ops\": [\n            \"lag\"\n          ],\n          \"fields\": [\n            \"ymid\"\n          ],\n          \"as\": [\n            \"prevYmid\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.col == 3 && datum.prevYmid != null && (datum.ymid - datum.prevYmid) < 28 ? datum.prevYmid + 28 : datum.ymid\",\n          \"as\": \"labelY\"\n        }\n      ]\n    },\n    {\n      \"name\": \"links\",\n      \"source\": \"vals\",\n      \"transform\": [\n        {\n          \"type\": \"formula\",\n          \"expr\": \"[datum.has_gp ? {src: ''rev'', tgt: ''gp'', val: datum.gp_raw, color: ''#93C5FD''} : null, datum.has_gp ? {src: ''rev'', tgt: ''cor'', val: datum.cor_raw, color: ''#FCA5A5''} : null, datum.has_gp && datum.ni_raw >= 0 ? {src: ''gp'', tgt: ''ni'', val: datum.ni_raw, color: ''#86EFAC''} : null, datum.has_gp && datum.exp_total_raw > 0 ? {src: ''gp'', tgt: ''exp'', val: min(datum.gp_raw, datum.exp_total_raw), color: ''#FCA5A5''} : null, !datum.has_gp && datum.ni_raw >= 0 ? {src: ''rev'', tgt: ''ni'', val: datum.ni_raw, color: ''#86EFAC''} : null, !datum.has_gp && datum.exp_total_raw > 0 ? {src: ''rev'', tgt: ''exp'', val: datum.exp_total_raw, color: ''#FCA5A5''} : null, datum.exp_total_raw > 0 && datum.sgna_raw != 0 ? {src: ''exp'', tgt: ''sgna'', val: datum.sgna_raw, color: ''#FCD34D''} : null, datum.exp_total_raw > 0 && datum.rnd_raw != 0 ? {src: ''exp'', tgt: ''rnd'', val: datum.rnd_raw, color: ''#FCD34D''} : null, datum.exp_total_raw > 0 && datum.oth_raw != 0 ? {src: ''exp'', tgt: ''oth'', val: datum.oth_raw, color: ''#FDE68A''} : null, datum.exp_total_raw > 0 && abs(datum.opex_unalloc_raw) > 1000 ? {src: ''exp'', tgt: ''unalloc'', val: datum.opex_unalloc_raw, color: ''#FED7AA''} : null, datum.exp_total_raw > 0 && abs(datum.tax_nonop_raw) > 1000 ? {src: ''exp'', tgt: ''tax'', val: datum.tax_nonop_raw, color: datum.tax_nonop_raw >= 0 ? ''#FDBA74'' : ''#6EE7B7''} : null]\",\n          \"as\": \"linkList\"\n        },\n        {\n          \"type\": \"flatten\",\n          \"fields\": [\n            \"linkList\"\n          ],\n          \"as\": [\n            \"l\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.l != null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.l.src\",\n          \"as\": \"src\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.l.tgt\",\n          \"as\": \"tgt\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.l.val\",\n          \"as\": \"val\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.l.color\",\n          \"as\": \"color\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"abs(datum.val) * datum.pxPerDollar\",\n          \"as\": \"linkH\"\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"nodes\",\n          \"key\": \"id\",\n          \"fields\": [\n            \"src\"\n          ],\n          \"as\": [\n            \"sNode\"\n          ]\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"nodes\",\n          \"key\": \"id\",\n          \"fields\": [\n            \"tgt\"\n          ],\n          \"as\": [\n            \"tNode\"\n          ]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.sNode != null && datum.tNode != null\"\n        },\n        {\n          \"type\": \"stack\",\n          \"groupby\": [\n            \"src\"\n          ],\n          \"field\": \"linkH\",\n          \"sort\": {\n            \"field\": \"tNode.order\",\n            \"order\": \"ascending\"\n          },\n          \"as\": [\n            \"sOff0\",\n            \"sOff1\"\n          ]\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.sNode.x + barW\",\n          \"as\": \"x0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.tNode.x\",\n          \"as\": \"x1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"(datum.x0 + datum.x1) / 2\",\n          \"as\": \"xm\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"min(datum.sNode.y0 + datum.sOff0, datum.sNode.y1)\",\n          \"as\": \"sy0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"min(datum.sNode.y0 + datum.sOff1, datum.sNode.y1)\",\n          \"as\": \"sy1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.tNode.y0\",\n          \"as\": \"ty0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.tNode.y1\",\n          \"as\": \"ty1\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"''M'' + datum.x0 + '','' + datum.sy0 + '' C'' + datum.xm + '','' + datum.sy0 + '' '' + datum.xm + '','' + datum.ty0 + '' '' + datum.x1 + '','' + datum.ty0 + '' L'' + datum.x1 + '','' + datum.ty1 + '' C'' + datum.xm + '','' + datum.ty1 + '' '' + datum.xm + '','' + datum.sy1 + '' '' + datum.x0 + '','' + datum.sy1 + '' Z''\",\n          \"as\": \"path\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"(datum.val < 0 ? ''-$'' : ''$'') + (abs(datum.val) >= 1e12 ? format(abs(datum.val)/1e12, '',.2f'') + ''T'' : abs(datum.val) >= 1e9 ? format(abs(datum.val)/1e9, '',.1f'') + ''B'' : abs(datum.val) >= 1e6 ? format(abs(datum.val)/1e6, '',.1f'') + ''M'' : format(abs(datum.val), '',.0f''))\",\n          \"as\": \"valText\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"format(datum.val / datum.scale_base, ''.1%'')\",\n          \"as\": \"pctText\"\n        }\n      ]\n    }\n  ],\n  \"padding\": {\n    \"left\": 20,\n    \"right\": 0,\n    \"top\": 20,\n    \"bottom\": 20\n  },\n  \"autosize\": {\n    \"type\": \"none\",\n    \"contains\": \"padding\"\n  },\n  \"signals\": [\n    {\n      \"name\": \"barW\",\n      \"value\": 24\n    },\n    {\n      \"name\": \"gapPx\",\n      \"value\": 26\n    },\n    {\n      \"name\": \"col0X\",\n      \"update\": \"70\"\n    },\n    {\n      \"name\": \"col1X\",\n      \"update\": \"round(width * 0.30)\"\n    },\n    {\n      \"name\": \"col2X\",\n      \"update\": \"round(width * 0.57)\"\n    },\n    {\n      \"name\": \"col3X\",\n      \"update\": \"round(width * 0.80)\"\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"path\",\n      \"from\": {\n        \"data\": \"links\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"path\": {\n            \"field\": \"path\"\n          },\n          \"fill\": {\n            \"field\": \"color\"\n          },\n          \"fillOpacity\": {\n            \"value\": 0.45\n          },\n          \"tooltip\": {\n            \"signal\": \"{''Flow'': datum.sNode.name + '' → '' + datum.tNode.name, ''Amount'': datum.valText, ''% of Revenue'': datum.pctText, ''Period'': datum.p_label + '' ('' + datum.v_label + '')''}\"\n          }\n        },\n        \"hover\": {\n          \"fillOpacity\": {\n            \"value\": 0.72\n          }\n        },\n        \"update\": {\n          \"fillOpacity\": {\n            \"value\": 0.45\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"from\": {\n        \"data\": \"nodes\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"field\": \"x\"\n          },\n          \"width\": {\n            \"signal\": \"barW\"\n          },\n          \"y\": {\n            \"field\": \"y0\"\n          },\n          \"y2\": {\n            \"field\": \"y1\"\n          },\n          \"fill\": {\n            \"field\": \"color\"\n          },\n          \"cornerRadius\": {\n            \"value\": 4\n          },\n          \"tooltip\": {\n            \"signal\": \"{''Line Item'': datum.name, ''Amount'': datum.valText, ''% of Revenue'': datum.pctText, ''Period'': datum.p_label + '' ('' + datum.v_label + '')''}\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"from\": {\n        \"data\": \"nodes\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"signal\": \"datum.x + barW / 2 - 58\"\n          },\n          \"y\": {\n            \"signal\": \"datum.labelY - 24\"\n          },\n          \"width\": {\n            \"value\": 116\n          },\n          \"height\": {\n            \"value\": 48\n          },\n          \"cornerRadius\": {\n            \"value\": 8\n          },\n          \"fill\": {\n            \"field\": \"pillColor\"\n          },\n          \"fillOpacity\": {\n            \"signal\": \"datum.pill ? 1 : 0\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"nodes\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"signal\": \"datum.x + barW / 2\"\n          },\n          \"y\": {\n            \"signal\": \"datum.labelY - 8\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"datum.pill ? datum.name : \\\"\\\"\"\n          },\n          \"fontSize\": {\n            \"value\": 13\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#FFFFFF\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"nodes\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"signal\": \"datum.x + barW / 2\"\n          },\n          \"y\": {\n            \"signal\": \"datum.labelY + 11\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"datum.pill ? datum.valText : \\\"\\\"\"\n          },\n          \"fontSize\": {\n            \"value\": 14\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#FFFFFF\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"nodes\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"signal\": \"datum.x + barW / 2\"\n          },\n          \"y\": {\n            \"signal\": \"datum.labelY - 8\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"(!datum.pill && datum.col < 3) ? datum.name : \\\"\\\"\"\n          },\n          \"fontSize\": {\n            \"value\": 13\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#000000\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"nodes\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"signal\": \"datum.x + barW / 2\"\n          },\n          \"y\": {\n            \"signal\": \"datum.labelY + 10\"\n          },\n          \"align\": {\n            \"value\": \"center\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"(!datum.pill && datum.col < 3) ? datum.valText : \\\"\\\"\"\n          },\n          \"fontSize\": {\n            \"value\": 13\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#000000\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\n        \"data\": \"nodes\"\n      },\n      \"encode\": {\n        \"enter\": {\n          \"x\": {\n            \"signal\": \"datum.x + barW + 12\"\n          },\n          \"y\": {\n            \"field\": \"labelY\"\n          },\n          \"align\": {\n            \"value\": \"left\"\n          },\n          \"baseline\": {\n            \"value\": \"middle\"\n          },\n          \"text\": {\n            \"signal\": \"datum.col == 3 ? (datum.name + ''  '' + datum.valText + '' ('' + datum.pctText + '')'') : ''''\"\n          },\n          \"fontSize\": {\n            \"value\": 13\n          },\n          \"fontWeight\": {\n            \"value\": \"bold\"\n          },\n          \"fill\": {\n            \"value\": \"#202937\"\n          }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "660D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1856D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

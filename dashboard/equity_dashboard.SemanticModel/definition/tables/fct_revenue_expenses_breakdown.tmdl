@@ -1,0 +1,209 @@
+table fct_revenue_expenses_breakdown
+	lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c7d
+
+	measure 'RE Period Sort' = ```
+			
+			        VAR SelectedPS =
+			            CALCULATE (
+			                MAX ( fct_revenue_expenses_breakdown[period_sort] ),
+			                REMOVEFILTERS ( re_items )
+			            )
+			        VAR FallbackPS =
+			            CALCULATE (
+			                MAX ( fct_revenue_expenses_breakdown[period_sort] ),
+			                REMOVEFILTERS ( fct_revenue_expenses_breakdown[period] ),
+			                REMOVEFILTERS ( re_items )
+			            )
+			        RETURN
+			            COALESCE ( SelectedPS, FallbackPS )
+			```
+		formatString: 0
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c7e
+
+	measure 'RE Value' = ```
+			
+			        VAR ps = [RE Period Sort]
+			        RETURN
+			            CALCULATE (
+			                SUM ( fct_revenue_expenses_breakdown[value] ),
+			                fct_revenue_expenses_breakdown[period_sort] = ps,
+			                REMOVEFILTERS ( fct_revenue_expenses_breakdown[period] )
+			            )
+			```
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c7f
+
+		formatStringDefinition =
+				SWITCH (
+				    TRUE (),
+				    ABS ( [RE Value] ) >= 1e12, "#,0,,,,.0""T""",
+				    ABS ( [RE Value] ) >= 1e9,  "#,0,,,.0""B""",
+				    ABS ( [RE Value] ) >= 1e6,  "#,0,,.0""M""",
+				    "#,0"
+				)
+
+	measure 'RE Revenue' = ```
+			
+			        VAR ps = [RE Period Sort]
+			        RETURN
+			            CALCULATE (
+			                SUM ( fct_revenue_expenses_breakdown[value] ),
+			                fct_revenue_expenses_breakdown[label] = "Revenue",
+			                fct_revenue_expenses_breakdown[period_sort] = ps,
+			                REMOVEFILTERS ( fct_revenue_expenses_breakdown[period] ),
+			                REMOVEFILTERS ( re_items )
+			            )
+			```
+		formatString: 0
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c80
+
+	measure 'RE % of Revenue' = ```
+			
+			        DIVIDE ( [RE Value], [RE Revenue] )
+			```
+		formatString: 0.0%
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c81
+
+	measure 'RE Active Period' = ```
+			
+			        VAR ps = [RE Period Sort]
+			        RETURN
+			            CALCULATE (
+			                MAX ( fct_revenue_expenses_breakdown[period] ),
+			                fct_revenue_expenses_breakdown[period_sort] = ps,
+			                REMOVEFILTERS ( fct_revenue_expenses_breakdown[period] ),
+			                REMOVEFILTERS ( re_items )
+			            )
+			```
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c82
+
+	measure 'RE Active View' = ```
+			
+			        CALCULATE (
+			            SELECTEDVALUE ( fct_revenue_expenses_breakdown[view], "Quarterly" ),
+			            REMOVEFILTERS ( fct_revenue_expenses_breakdown[period] ),
+			            REMOVEFILTERS ( re_items )
+			        )
+			```
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c83
+
+	measure 'RE Subtitle' = ```
+			
+			VAR ActivePeriod = [RE Active Period]
+			VAR ActiveView = [RE Active View]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ActivePeriod ),
+			        ActiveView & " · " & ActivePeriod,
+			        BLANK ()
+			    )
+			
+			```
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c84
+
+	measure 'RE Title' = ```
+			
+			VAR Ticker =
+			    SELECTEDVALUE ( mart_security_snapshot[ticker], "" )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Ticker ) && Ticker <> "",
+			        "Inside " & Ticker & "’s income statement",
+			        "Revenue & expenses breakdown"
+			    )
+			
+			```
+		lineageTag: 5be106ea-f01a-4ca5-9aec-e8d5d3f96376
+
+	column ticker
+		dataType: string
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c85
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c86
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c87
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: period_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c88
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c89
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c8a
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c8b
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column view
+		dataType: string
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c8c
+		summarizeBy: none
+		sourceColumn: view
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b2e4c3d-5e6f-4a7b-8c1d-2e3f4a5b6c8d
+		summarizeBy: sum
+		sourceColumn: period_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_revenue_expenses_breakdown = m
+		mode: import
+		source =
+				let
+				    Quarterly  = Table.AddColumn(fct_revenue_expenses_breakdown_quarterly, "view", each "Quarterly", type text),
+				    TTM        = Table.AddColumn(fct_revenue_expenses_breakdown_ttm,       "view", each "TTM",       type text),
+				    Combined   = Table.Combine({Quarterly, TTM}),
+				    AddSortKey = Table.AddColumn(Combined, "period_sort", each [year] * 4 + [quarter], Int64.Type)
+				in
+				    AddSortKey
+
+	annotation PBI_ResultType = Table
+

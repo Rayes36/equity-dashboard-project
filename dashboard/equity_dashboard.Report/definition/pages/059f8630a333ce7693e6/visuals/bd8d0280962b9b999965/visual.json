@@ -214,20 +214,6 @@
         },
         "howCreated": "User",
         "isLockedInViewMode": true
-      },
-      {
-        "name": "bcae6a397357ecbb3014",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fct_efficiency_overview_ttm"
-              }
-            },
-            "Property": "EF Latest Value"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

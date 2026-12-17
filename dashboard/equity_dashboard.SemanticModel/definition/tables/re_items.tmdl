@@ -1,0 +1,43 @@
+table re_items
+	lineageTag: 8a1f3b2c-4d5e-4f6a-9b0c-1d2e3f4a5b6c
+
+	column label
+		dataType: string
+		lineageTag: 8a1f3b2c-4d5e-4f6a-9b0c-1d2e3f4a5b6d
+		summarizeBy: none
+		sourceColumn: label
+		sortByColumn: order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a1f3b2c-4d5e-4f6a-9b0c-1d2e3f4a5b6e
+		summarizeBy: none
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition re_items = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows({
+				    {"Revenue", 1},
+				    {"Cost of Revenue", 2},
+				    {"Gross Profit", 3},
+				    {"Net Income", 4},
+				    {"Operating Expenses", 5},
+				    {"SG&A", 6},
+				    {"R&D", 7},
+				    {"Other", 8}
+				  }, {"label", "order"}),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"label", type text}, {"order", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

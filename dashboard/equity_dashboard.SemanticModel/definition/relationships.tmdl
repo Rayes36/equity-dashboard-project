@@ -106,3 +106,11 @@ relationship AutoDetected_36e7c96d-b887-4c0e-b9fa-4001d8f2e745
 	fromColumn: pt_chart.ticker
 	toColumn: mart_security_snapshot.ticker
 
+relationship 7c3d5e91-8a2b-4f10-9e6d-3b4c5d6e7f8a
+	fromColumn: fct_revenue_expenses_breakdown.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship 7c3d5e91-8a2b-4f10-9e6d-3b4c5d6e7f8b
+	fromColumn: fct_revenue_expenses_breakdown.label
+	toColumn: re_items.label
+

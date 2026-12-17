@@ -299,39 +299,6 @@
         },
         "howCreated": "User",
         "isLockedInViewMode": true
-      },
-      {
-        "name": "d9e9246e14bcd0d8ea30",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fct_efficiency_overview_ttm"
-              }
-            },
-            "Property": "period"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a6db72d287a080d2e415",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fct_efficiency_overview_ttm"
-                  }
-                },
-                "Property": "value"
-              }
-            },
-            "Function": 4
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }
