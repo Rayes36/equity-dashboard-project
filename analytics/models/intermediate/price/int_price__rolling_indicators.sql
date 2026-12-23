@@ -5,14 +5,38 @@ WITH price_daily AS(
     {{ ref('stg_price__price_daily') }}
 ),
 
+price_with_previous AS(
+  SELECT
+    *,
+    LAG(high) OVER(
+      PARTITION BY ticker
+      ORDER BY date ASC
+    ) AS previous_high,
+    LAG(low) OVER(
+      PARTITION BY ticker
+      ORDER BY date ASC
+    ) AS previous_low,
+    LAG(close) OVER(
+      PARTITION BY ticker
+      ORDER BY date ASC
+    ) AS previous_close
+  FROM
+    price_daily
+),
+
 calculation AS(
   SELECT
     ticker,
     date,
+    high,
+    low,
     close,
     adj_close,
     volume,
     ingested_at,
+    previous_high,
+    previous_low,
+    previous_close,
 
     -- daily_change_pct
     (close - LAG(close) OVER(
@@ -24,6 +48,16 @@ calculation AS(
     ) * 100 AS daily_change_pct,
 
     -- SMA
+    AVG(close) OVER(
+      PARTITION BY ticker
+      ORDER BY date ASC
+      ROWS BETWEEN 9 PRECEDING AND CURRENT ROW
+    ) AS sma_10,
+    AVG(close) OVER(
+      PARTITION BY ticker
+      ORDER BY date ASC
+      ROWS BETWEEN 19 PRECEDING AND CURRENT ROW
+    ) AS sma_20,
     AVG(close) OVER(
       PARTITION BY ticker
       ORDER BY date ASC
@@ -59,16 +93,28 @@ calculation AS(
       ROWS BETWEEN 251 PRECEDING AND CURRENT ROW
     ) AS low_52w
   FROM
-    price_daily
+    price_with_previous
+),
+
+pivot_calculation AS(
+  SELECT
+    *,
+    (previous_high + previous_low + previous_close) / 3.0 AS pivot_point_unrounded
+  FROM
+    calculation
 )
 
 SELECT
   ticker,
   date,
+  high,
+  low,
   close,
   adj_close,
   volume,
   daily_change_pct,
+  sma_10,
+  sma_20,
   sma_50,
   sma_100,
   sma_200,
@@ -82,9 +128,16 @@ SELECT
   high_52w,
   low_52w,
   {{ dbt_utils.safe_divide('close - low_52w', 'high_52w - low_52w') }} AS range_position_52w,
+  ROUND(pivot_point_unrounded, 2) AS pivot_point,
+  ROUND((2 * pivot_point_unrounded) - previous_low, 2) AS resistance_1,
+  ROUND(pivot_point_unrounded + (previous_high - previous_low), 2) AS resistance_2,
+  ROUND(previous_high + 2 * (pivot_point_unrounded - previous_low), 2) AS resistance_3,
+  ROUND((2 * pivot_point_unrounded) - previous_high, 2) AS support_1,
+  ROUND(pivot_point_unrounded - (previous_high - previous_low), 2) AS support_2,
+  ROUND(previous_low - 2 * (previous_high - pivot_point_unrounded), 2) AS support_3,
   ingested_at AS data_updated_at
 FROM
-  calculation
+  pivot_calculation
 ORDER BY
   ticker,
   date DESC

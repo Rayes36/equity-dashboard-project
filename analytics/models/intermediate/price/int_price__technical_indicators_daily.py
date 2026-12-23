@@ -9,7 +9,7 @@ def model(dbt, session):
     indicator_close = indicator_df.groupby('ticker')['close']
 
     # ema
-    for n in(50, 100, 200):
+    for n in (10, 20, 50, 100, 200):
         indicator_df[f'ema_{n}'] = indicator_close.transform(lambda s: s.ewm(span=n, adjust=False).mean())
 
     # rsi

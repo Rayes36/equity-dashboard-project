@@ -16,6 +16,10 @@ models:
         description: Trading date.
         data_tests:
           - not_null
+      - name: high
+        description: Highest traded price for the day.
+      - name: low
+        description: Lowest traded price for the day.
       - name: close
         description: Closing price, adjusted for splits but not dividends.
         data_tests:
@@ -26,6 +30,10 @@ models:
         description: Number of shares traded.
       - name: daily_change_pct
         description: Percent change in close versus the previous trading day.
+      - name: sma_10
+        description: Average close over the last 10 trading days.
+      - name: sma_20
+        description: Average close over the last 20 trading days.
       - name: sma_50
         description: Average close over the last 50 trading days.
       - name: sma_100
@@ -46,6 +54,20 @@ models:
         description: Lowest close over the last 252 trading days.
       - name: range_position_52w
         description: Where close sits between the 52-week low (0) and high (1).
+      - name: pivot_point
+        description: Classic pivot point using the previous trading day's high, low, and close, rounded to two decimals.
+      - name: resistance_1
+        description: First resistance level based on the previous trading day's classic pivot point.
+      - name: resistance_2
+        description: Second resistance level based on the previous trading day's high-low range and pivot point.
+      - name: resistance_3
+        description: Third resistance level based on the previous trading day's high, low, and pivot point.
+      - name: support_1
+        description: First support level based on the previous trading day's classic pivot point.
+      - name: support_2
+        description: Second support level based on the previous trading day's high-low range and pivot point.
+      - name: support_3
+        description: Third support level based on the previous trading day's high, low, and pivot point.
       - name: data_updated_at
         description: UTC time the extract run loaded the data.
 
@@ -69,6 +91,10 @@ models:
         description: Trading date.
         data_tests:
           - not_null
+      - name: high
+        description: Highest traded price for the day.
+      - name: low
+        description: Lowest traded price for the day.
       - name: close
         description: Closing price, adjusted for splits but not dividends.
         data_tests:
@@ -79,6 +105,10 @@ models:
         description: Number of shares traded.
       - name: daily_change_pct
         description: Percent change in close versus the previous trading day.
+      - name: sma_10
+        description: Average close over the last 10 trading days.
+      - name: sma_20
+        description: Average close over the last 20 trading days.
       - name: sma_50
         description: Average close over the last 50 trading days.
       - name: sma_100
@@ -104,6 +134,24 @@ models:
               arguments:
                 min_value: 0
                 max_value: 1
+      - name: pivot_point
+        description: Classic pivot point using the previous trading day's high, low, and close, rounded to two decimals.
+      - name: resistance_1
+        description: First resistance level based on the previous trading day's classic pivot point.
+      - name: resistance_2
+        description: Second resistance level based on the previous trading day's high-low range and pivot point.
+      - name: resistance_3
+        description: Third resistance level based on the previous trading day's high, low, and pivot point.
+      - name: support_1
+        description: First support level based on the previous trading day's classic pivot point.
+      - name: support_2
+        description: Second support level based on the previous trading day's high-low range and pivot point.
+      - name: support_3
+        description: Third support level based on the previous trading day's high, low, and pivot point.
+      - name: ema_10
+        description: Exponential moving average of close over 10 days.
+      - name: ema_20
+        description: Exponential moving average of close over 20 days.
       - name: ema_50
         description: Exponential moving average of close over 50 days.
       - name: ema_100
@@ -139,6 +187,10 @@ models:
         description: Date of the latest close.
         data_tests:
           - not_null
+      - name: high
+        description: Highest traded price on the latest trading day.
+      - name: low
+        description: Lowest traded price on the latest trading day.
       - name: close
         description: Latest closing price.
       - name: prev_close
@@ -153,18 +205,40 @@ models:
         description: Lowest close over the last 252 trading days.
       - name: range_position_52w
         description: Where close sits between the 52-week low (0) and high (1).
+      - name: sma_10
+        description: Average close over the last 10 trading days.
+      - name: sma_20
+        description: Average close over the last 20 trading days.
       - name: sma_50
         description: Average close over the last 50 trading days.
       - name: sma_100
         description: Average close over the last 100 trading days.
       - name: sma_200
         description: Average close over the last 200 trading days.
+      - name: ema_10
+        description: Exponential moving average of close over 10 days.
+      - name: ema_20
+        description: Exponential moving average of close over 20 days.
       - name: ema_50
         description: Exponential moving average of close over 50 days.
       - name: ema_100
         description: Exponential moving average of close over 100 days.
       - name: ema_200
         description: Exponential moving average of close over 200 days.
+      - name: pivot_point
+        description: Classic pivot point using the previous trading day's high, low, and close, rounded to two decimals.
+      - name: resistance_1
+        description: First resistance level based on the previous trading day's classic pivot point.
+      - name: resistance_2
+        description: Second resistance level based on the previous trading day's high-low range and pivot point.
+      - name: resistance_3
+        description: Third resistance level based on the previous trading day's high, low, and pivot point.
+      - name: support_1
+        description: First support level based on the previous trading day's classic pivot point.
+      - name: support_2
+        description: Second support level based on the previous trading day's high-low range and pivot point.
+      - name: support_3
+        description: Third support level based on the previous trading day's high, low, and pivot point.
       - name: pct_from_sma_200
         description: Percent distance of close from the 200-day SMA.
       - name: rsi_14
@@ -266,6 +340,10 @@ models:
         description: Date of the latest close in this row.
         data_tests:
           - not_null
+      - name: high
+        description: Highest traded price on the latest trading day.
+      - name: low
+        description: Lowest traded price on the latest trading day.
       - name: close
         description: Latest closing price.
       - name: prev_close
@@ -285,12 +363,20 @@ models:
               arguments:
                 min_value: 0
                 max_value: 1
+      - name: sma_10
+        description: Average close over the last 10 trading days.
+      - name: sma_20
+        description: Average close over the last 20 trading days.
       - name: sma_50
         description: Average close over the last 50 trading days.
       - name: sma_100
         description: Average close over the last 100 trading days.
       - name: sma_200
         description: Average close over the last 200 trading days.
+      - name: ema_10
+        description: Exponential moving average of close over 10 days.
+      - name: ema_20
+        description: Exponential moving average of close over 20 days.
       - name: ema_50
         description: Exponential moving average of close over 50 days.
       - name: ema_100
@@ -322,3 +408,17 @@ models:
         description: Exponential moving average of weekly closes over 200 weeks.
       - name: pct_from_sma_200w
         description: Percent distance of close from the 200-week SMA.
+      - name: pivot_point
+        description: Classic pivot point using the previous trading day's high, low, and close, rounded to two decimals.
+      - name: resistance_1
+        description: First resistance level based on the previous trading day's classic pivot point.
+      - name: resistance_2
+        description: Second resistance level based on the previous trading day's high-low range and pivot point.
+      - name: resistance_3
+        description: Third resistance level based on the previous trading day's high, low, and pivot point.
+      - name: support_1
+        description: First support level based on the previous trading day's classic pivot point.
+      - name: support_2
+        description: Second support level based on the previous trading day's high-low range and pivot point.
+      - name: support_3
+        description: Third support level based on the previous trading day's high, low, and pivot point.
