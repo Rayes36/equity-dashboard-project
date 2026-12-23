@@ -1,0 +1,344 @@
+table fct_free_cash_flow_analysis
+	lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000001
+
+	measure 'FCF Period Sort' = ```
+			
+			        VAR SelectedPS =
+			            CALCULATE (
+			                MAX ( fct_free_cash_flow_analysis[period_sort] ),
+			                REMOVEFILTERS ( fcf_structure )
+			            )
+			        VAR FallbackPS =
+			            CALCULATE (
+			                MAX ( fct_free_cash_flow_analysis[period_sort] ),
+			                REMOVEFILTERS ( fct_free_cash_flow_analysis[period] ),
+			                REMOVEFILTERS ( fcf_structure )
+			            )
+			        RETURN
+			            COALESCE ( SelectedPS, FallbackPS )
+			```
+		formatString: 0
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000002
+
+	measure 'FCF Latest Period Sort' = ```
+			
+			        CALCULATE (
+			            MAX ( fct_free_cash_flow_analysis[period_sort] ),
+			            fct_free_cash_flow_analysis[label] = "Free Cash Flow",
+			            REMOVEFILTERS ( fct_free_cash_flow_analysis[period] ),
+			            REMOVEFILTERS ( fcf_structure )
+			        )
+			```
+		formatString: 0
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000003
+
+	measure 'FCF Series Value' = ```
+			
+			        CALCULATE (
+			            SUM ( fct_free_cash_flow_analysis[value] ),
+			            fct_free_cash_flow_analysis[label] = "Free Cash Flow",
+			            REMOVEFILTERS ( fcf_structure )
+			        )
+			```
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000004
+
+		formatStringDefinition =
+				SWITCH (
+				    TRUE (),
+				    ABS ( [FCF Series Value] ) >= 1e12, "#,0,,,,.0""T""",
+				    ABS ( [FCF Series Value] ) >= 1e9,  "#,0,,,.0""B""",
+				    ABS ( [FCF Series Value] ) >= 1e6,  "#,0,,.0""M""",
+				    "#,0"
+				)
+
+	measure 'FCF Series Bar Color' = ```
+			
+			        IF ( [FCF Series Value] < 0, "#D8808A", "#94A3B8" )
+			```
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000005
+
+	measure 'FCF Last Value' = ```
+			
+			        VAR ps = [FCF Period Sort]
+			        RETURN
+			            CALCULATE (
+			                SUM ( fct_free_cash_flow_analysis[value] ),
+			                fct_free_cash_flow_analysis[label] = "Free Cash Flow",
+			                fct_free_cash_flow_analysis[period_sort] = ps,
+			                REMOVEFILTERS ( fct_free_cash_flow_analysis[period] ),
+			                REMOVEFILTERS ( fcf_structure )
+			            )
+			
+			```
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000006
+
+		formatStringDefinition = ```
+				VAR ps = [FCF Period Sort]
+				VAR v =
+				    IF (
+				        NOT ISBLANK ( ps ),
+				        CALCULATE (
+				            SUM ( fct_free_cash_flow_analysis[value] ),
+				            fct_free_cash_flow_analysis[label] = "Free Cash Flow",
+				            fct_free_cash_flow_analysis[period_sort] = ps,
+				            REMOVEFILTERS ( fct_free_cash_flow_analysis[period] ),
+				            REMOVEFILTERS ( fcf_structure )
+				        ),
+				        BLANK ()
+				    )
+				RETURN
+				    SWITCH (
+				        TRUE (),
+				        ISBLANK ( v ), "--",
+				        ABS ( v ) >= 1e12, IF ( v < 0, "-$", "$" ) & FORMAT ( ABS ( v ) / 1e12, "#,0.0" ) & "T",
+				        ABS ( v ) >= 1e9,  IF ( v < 0, "-$", "$" ) & FORMAT ( ABS ( v ) / 1e9,  "#,0.0" ) & "B",
+				        ABS ( v ) >= 1e6,  IF ( v < 0, "-$", "$" ) & FORMAT ( ABS ( v ) / 1e6,  "#,0.0" ) & "M",
+				        IF ( v < 0, "-$", "$" ) & FORMAT ( ABS ( v ), "#,0" )
+				    )
+				
+				```
+
+	measure 'FCF 3Y Average Card' = ```
+			
+			VAR ps = [FCF Period Sort]
+			VAR v =
+			    IF (
+			        NOT ISBLANK ( ps ),
+			        CALCULATE (
+			            AVERAGE ( fct_free_cash_flow_analysis[value] ),
+			            fct_free_cash_flow_analysis[label] = "Free Cash Flow",
+			            fct_free_cash_flow_analysis[period_sort] >= ps - 11,
+			            fct_free_cash_flow_analysis[period_sort] <= ps,
+			            REMOVEFILTERS ( fct_free_cash_flow_analysis[period] ),
+			            REMOVEFILTERS ( fcf_structure )
+			        ),
+			        BLANK ()
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        ABS ( v ) >= 1e12, IF ( v < 0, "-$", "$" ) & FORMAT ( ABS ( v ) / 1e12, "#,0.0" ) & "T",
+			        ABS ( v ) >= 1e9,  IF ( v < 0, "-$", "$" ) & FORMAT ( ABS ( v ) / 1e9,  "#,0.0" ) & "B",
+			        ABS ( v ) >= 1e6,  IF ( v < 0, "-$", "$" ) & FORMAT ( ABS ( v ) / 1e6,  "#,0.0" ) & "M",
+			        IF ( v < 0, "-$", "$" ) & FORMAT ( ABS ( v ), "#,0" )
+			    )
+			
+			```
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000007
+
+	measure 'FCF Margin' = ```
+			
+			        VAR ps = [FCF Period Sort]
+			        VAR v =
+			            CALCULATE (
+			                SELECTEDVALUE ( fct_free_cash_flow_analysis[view], "Quarterly" ),
+			                REMOVEFILTERS ( fct_free_cash_flow_analysis[period] ),
+			                REMOVEFILTERS ( fcf_structure )
+			            )
+			        VAR Rev =
+			            CALCULATE (
+			                SUM ( fct_revenue_expenses_breakdown[value] ),
+			                fct_revenue_expenses_breakdown[label] = "Revenue",
+			                fct_revenue_expenses_breakdown[period_sort] = ps,
+			                fct_revenue_expenses_breakdown[view] = v,
+			                REMOVEFILTERS ( fct_revenue_expenses_breakdown[period] )
+			            )
+			        RETURN
+			            DIVIDE ( [FCF Last Value], Rev )
+			```
+		formatString: 0%
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000008
+
+	measure 'FCF Conversion Rate' = ```
+			
+			        VAR ps = [FCF Period Sort]
+			        VAR NI =
+			            CALCULATE (
+			                SUM ( fct_free_cash_flow_analysis[value] ),
+			                fct_free_cash_flow_analysis[label] = "Net Income",
+			                fct_free_cash_flow_analysis[period_sort] = ps,
+			                REMOVEFILTERS ( fct_free_cash_flow_analysis[period] ),
+			                REMOVEFILTERS ( fcf_structure )
+			            )
+			        RETURN
+			            IF ( NI > 0, DIVIDE ( [FCF Last Value], NI ), BLANK () )
+			```
+		formatString: 0%
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000009
+
+	measure 'FCF Breakdown Value' = ```
+			
+			        VAR ps = [FCF Period Sort]
+			        VAR lbl = SELECTEDVALUE ( fcf_structure[label] )
+			        VAR RawVal =
+			            CALCULATE (
+			                SUM ( fct_free_cash_flow_analysis[value] ),
+			                fct_free_cash_flow_analysis[period_sort] = ps,
+			                REMOVEFILTERS ( fct_free_cash_flow_analysis[period] )
+			            )
+			        RETURN
+			            IF ( lbl = "Capital Expenditures", -RawVal, RawVal )
+			```
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-00000000000a
+
+		formatStringDefinition =
+				SWITCH (
+				    TRUE (),
+				    ABS ( [FCF Breakdown Value] ) >= 1e12, "#,0,,,,.0""T""",
+				    ABS ( [FCF Breakdown Value] ) >= 1e9,  "#,0,,,.0""B""",
+				    ABS ( [FCF Breakdown Value] ) >= 1e6,  "#,0,,.0""M""",
+				    "#,0"
+				)
+
+	measure 'FCF Pie Value' = ```
+			
+			        VAR lbl = SELECTEDVALUE ( fcf_structure[label] )
+			        RETURN
+			            IF ( lbl <> "Free Cash Flow", ABS ( [FCF Breakdown Value] ), BLANK () )
+			```
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-00000000000b
+
+		formatStringDefinition =
+				SWITCH (
+				    TRUE (),
+				    ABS ( [FCF Pie Value] ) >= 1e12, "#,0,,,,.0""T""",
+				    ABS ( [FCF Pie Value] ) >= 1e9,  "#,0,,,.0""B""",
+				    ABS ( [FCF Pie Value] ) >= 1e6,  "#,0,,.0""M""",
+				    "#,0"
+				)
+
+	measure 'FCF Breakdown Font Color' = ```
+			
+			        IF ( [FCF Breakdown Value] < 0, "#C0394D", "#202937" )
+			```
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-00000000000c
+
+	measure 'FCF Banner Text' = ```
+			
+			        VAR CompanyName =
+			            SELECTEDVALUE (
+			                mart_security_snapshot[company_name],
+			                SELECTEDVALUE ( mart_security_snapshot[ticker], "the company" )
+			            )
+			        VAR AvgVal = [FCF 3Y Average Card]
+			        VAR StatusWord = IF ( AvgVal >= 0, "positive", "negative" )
+			        RETURN
+			            "For the last 3 years cumulatively, " & CompanyName & " has a " & StatusWord & " free cash flow."
+			```
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-00000000000d
+
+	measure 'FCF Subtitle' = ```
+			
+			        VAR ps = [FCF Period Sort]
+			        VAR ActivePeriod =
+			            CALCULATE (
+			                MAX ( fct_free_cash_flow_analysis[period] ),
+			                fct_free_cash_flow_analysis[period_sort] = ps,
+			                REMOVEFILTERS ( fct_free_cash_flow_analysis[period] ),
+			                REMOVEFILTERS ( fcf_structure )
+			            )
+			        VAR ActiveView =
+			            CALCULATE (
+			                SELECTEDVALUE ( fct_free_cash_flow_analysis[view], "Quarterly" ),
+			                REMOVEFILTERS ( fct_free_cash_flow_analysis[period] ),
+			                REMOVEFILTERS ( fcf_structure )
+			            )
+			        RETURN
+			            IF ( NOT ISBLANK ( ActivePeriod ), ActiveView & " · " & ActivePeriod, BLANK () )
+			```
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-00000000000e
+
+	column ticker
+		dataType: string
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-00000000000f
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column label
+		dataType: string
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000010
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000011
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: period_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000012
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000013
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000014
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000015
+		summarizeBy: none
+		sourceColumn: data_updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column view
+		dataType: string
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000016
+		summarizeBy: none
+		sourceColumn: view
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: f2a2b3c4-d5e6-4789-9abc-000000000017
+		summarizeBy: sum
+		sourceColumn: period_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_free_cash_flow_analysis = m
+		mode: import
+		source =
+				let
+				    Quarterly  = Table.AddColumn(fct_free_cash_flow_analysis_quarterly, "view", each "Quarterly", type text),
+				    TTM        = Table.AddColumn(fct_free_cash_flow_analysis_ttm,       "view", each "TTM",       type text),
+				    Combined   = Table.Combine({Quarterly, TTM}),
+				    AddSortKey = Table.AddColumn(Combined, "period_sort", each [year] * 4 + [quarter], Int64.Type)
+				in
+				    AddSortKey
+
+	annotation PBI_ResultType = Table
+

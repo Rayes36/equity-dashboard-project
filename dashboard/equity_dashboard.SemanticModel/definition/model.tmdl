@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["fct_balance_sheet_decomposition_quarterly","fct_earnings_waterfall_quarterly","fct_earnings_waterfall_ttm","fct_efficiency_overview_ttm","fct_financial_overview_quarterly","fct_financial_overview_ttm","fct_financial_overview_yearly","fct_free_cash_flow_analysis_quarterly","fct_free_cash_flow_analysis_ttm","fct_price_daily","fct_revenue_expenses_breakdown_quarterly","fct_revenue_expenses_breakdown_ttm","mart_security_snapshot","fct_financial_overview","fct_earnings_waterfall","wf_steps","bs_structure","pt_chart","fct_revenue_expenses_breakdown","re_items"]
+annotation PBI_QueryOrder = ["fct_balance_sheet_decomposition_quarterly","fct_earnings_waterfall_quarterly","fct_earnings_waterfall_ttm","fct_efficiency_overview_ttm","fct_financial_overview_quarterly","fct_financial_overview_ttm","fct_financial_overview_yearly","fct_free_cash_flow_analysis_quarterly","fct_free_cash_flow_analysis_ttm","fct_price_daily","fct_revenue_expenses_breakdown_quarterly","fct_revenue_expenses_breakdown_ttm","mart_security_snapshot","fct_financial_overview","fct_earnings_waterfall","wf_steps","bs_structure","pt_chart","fct_revenue_expenses_breakdown","re_items","fct_free_cash_flow_analysis","fcf_structure","trend_anchor_mode"]
 
 annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
@@ -41,6 +41,9 @@ ref table pt_chart
 ref table LocalDateTable_175a6865-3d87-4d8c-87b5-0555ef51a27c
 ref table fct_revenue_expenses_breakdown
 ref table re_items
+ref table fct_free_cash_flow_analysis
+ref table fcf_structure
+ref table trend_anchor_mode
 
 ref cultureInfo en-US
 

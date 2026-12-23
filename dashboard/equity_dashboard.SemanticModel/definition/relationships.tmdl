@@ -114,3 +114,11 @@ relationship 7c3d5e91-8a2b-4f10-9e6d-3b4c5d6e7f8b
 	fromColumn: fct_revenue_expenses_breakdown.label
 	toColumn: re_items.label
 
+relationship f3a2b3c4-d5e6-4789-9abc-000000000001
+	fromColumn: fct_free_cash_flow_analysis.ticker
+	toColumn: mart_security_snapshot.ticker
+
+relationship f3a2b3c4-d5e6-4789-9abc-000000000002
+	fromColumn: fct_free_cash_flow_analysis.label
+	toColumn: fcf_structure.label
+

@@ -244,5 +244,5 @@ table fct_price_daily
 				in
 				  #"Navigation 3"
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

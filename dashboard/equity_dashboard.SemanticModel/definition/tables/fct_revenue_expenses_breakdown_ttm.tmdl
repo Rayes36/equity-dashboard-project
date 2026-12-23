@@ -77,5 +77,5 @@ table fct_revenue_expenses_breakdown_ttm
 				in
 				  #"Navigation 3"
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

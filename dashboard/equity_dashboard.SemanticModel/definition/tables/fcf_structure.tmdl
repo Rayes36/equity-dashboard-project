@@ -1,0 +1,66 @@
+table fcf_structure
+	lineageTag: f1a2b3c4-d5e6-4789-9abc-000000000001
+
+	column label
+		dataType: string
+		lineageTag: f1a2b3c4-d5e6-4789-9abc-000000000002
+		summarizeBy: none
+		sourceColumn: label
+
+		annotation SummarizationSetBy = Automatic
+
+	column display
+		dataType: string
+		lineageTag: f1a2b3c4-d5e6-4789-9abc-000000000003
+		summarizeBy: none
+		sourceColumn: display
+		sortByColumn: order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		dataType: int64
+		formatString: 0
+		lineageTag: f1a2b3c4-d5e6-4789-9abc-000000000004
+		summarizeBy: none
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_total
+		dataType: boolean
+		lineageTag: f1a2b3c4-d5e6-4789-9abc-000000000005
+		summarizeBy: none
+		sourceColumn: is_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: f1a2b3c4-d5e6-4789-9abc-000000000006
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fcf_structure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows({
+				        {"Net Income", "Net Income", 1, false, "#2F66CC"},
+				        {"D&A", "Depreciation & Amortization", 2, false, "#7F9FE0"},
+				        {"Capital Expenditures", "Capital Expenditures", 3, false, "#C0394D"},
+				        {"Share-Based Compensation", "Stock-Based Compensation", 4, false, "#5585D6"},
+				        {"Working Capital", "Change in Working Capital", 5, false, "#A9BEEA"},
+				        {"Others", "Others", 6, false, "#8AA8E4"},
+				        {"Free Cash Flow", "Free Cash Flow", 7, true, "#202937"}
+				    }, {"label", "display", "order", "is_total", "color"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"label", type text}, {"display", type text}, {"order", Int64.Type}, {"is_total", type logical}, {"color", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

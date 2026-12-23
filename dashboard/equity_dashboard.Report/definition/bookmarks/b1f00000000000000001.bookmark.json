@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "FCF Table View",
+  "name": "b1f00000000000000001",
+  "options": {
+    "targetVisualNames": [
+      "f4a80000000000000017",
+      "f4a80000000000000018",
+      "f4a80000000000000019",
+      "f4a80000000000000020"
+    ],
+    "suppressData": true,
+    "preserveNewVisualVisibility": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "f4a8b1c2d3e405162739",
+    "sections": {
+      "f4a8b1c2d3e405162739": {
+        "visualContainers": {
+          "f4a80000000000000017": {
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "f4a80000000000000018": {
+            "singleVisual": {
+              "visualType": "pieChart",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "f4a80000000000000019": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "f4a80000000000000020": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "08c0ee233a18d041ede0",
+  "position": {
+    "x": 87.142857142857153,
+    "y": 478.57142857142861,
+    "z": 11500,
+    "height": 521.42857142857144,
+    "width": 1125.7142857142858,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_free_cash_flow_analysis"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "fct_free_cash_flow_analysis.period",
+              "nativeQueryRef": "period"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_free_cash_flow_analysis"
+                    }
+                  },
+                  "Property": "period_sort"
+                }
+              },
+              "queryRef": "Sum(fct_free_cash_flow_analysis.period_sort)",
+              "nativeQueryRef": "period_sort"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_free_cash_flow_analysis"
+                    }
+                  },
+                  "Property": "quarter"
+                }
+              },
+              "queryRef": "Sum(fct_free_cash_flow_analysis.quarter)",
+              "nativeQueryRef": "quarter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_free_cash_flow_analysis"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "Sum(fct_free_cash_flow_analysis.year)",
+              "nativeQueryRef": "year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_free_cash_flow_analysis"
+                    }
+                  },
+                  "Property": "FCF Series Value"
+                }
+              },
+              "queryRef": "fct_free_cash_flow_analysis.FCF Series Value",
+              "nativeQueryRef": "FCF Series Value"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": { \"name\": \"dataset\" },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": { \"left\": 8, \"right\": 12, \"top\": 12, \"bottom\": 8 },\n  \"config\": {\n    \"view\": { \"stroke\": null }\n  },\n  \"transform\": [\n    {\n      \"joinaggregate\": [\n        { \"op\": \"min\", \"field\": \"FCF Series Value\", \"as\": \"min_val\" }\n      ]\n    },\n    {\n      \"calculate\": \"datum.min_val < 0 ? datum.min_val * 1.05 : 0\",\n      \"as\": \"y_neg_floor\"\n    },\n    {\n      \"calculate\": \"datum[''FCF Series Value''] < 0 ? ''-$'' + replace(format(abs(datum[''FCF Series Value'']), ''.2s''), ''G'', ''B'') : ''$'' + replace(format(datum[''FCF Series Value''], ''.2s''), ''G'', ''B'')\",\n      \"as\": \"fcf_tooltip\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"data\": { \"values\": [{}] },\n      \"transform\": [\n        { \"calculate\": \"0\", \"as\": \"y_top\" }\n      ],\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": \"#FDF2F2\",\n        \"opacity\": 0.9\n      },\n      \"encoding\": {\n        \"y\": { \"field\": \"y_top\", \"type\": \"quantitative\" },\n        \"y2\": { \"value\": \"height\" }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"point\",\n        \"opacity\": 0\n      },\n      \"encoding\": {\n        \"y\": {\n          \"field\": \"y_neg_floor\",\n          \"type\": \"quantitative\",\n          \"scale\": { \"nice\": false }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#E5E7EB\",\n        \"strokeWidth\": 1\n      },\n      \"encoding\": {\n        \"y\": { \"datum\": 0 }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"bar\",\n        \"size\": 15,\n        \"cornerRadiusTopLeft\": 4,\n        \"cornerRadiusTopRight\": 4,\n        \"cornerRadiusBottomLeft\": 4,\n        \"cornerRadiusBottomRight\": 4\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"period\",\n          \"type\": \"ordinal\",\n          \"sort\": { \"field\": \"period_sort\", \"order\": \"ascending\" },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelColor\": \"#8FA0B5\",\n            \"labelFontSize\": 11,\n            \"tickColor\": \"#D1D5DB\",\n            \"tickSize\": 6,\n            \"domainColor\": \"#E5E7EB\",\n            \"labelExpr\": \"datum.value && split(datum.value, '' '')[0] == ''Q1'' ? split(datum.value, '' '')[1] : ''''\",\n            \"tickOpacity\": {\n              \"condition\": {\n                \"test\": \"split(datum.value, '' '')[0] == ''Q1''\",\n                \"value\": 1\n              },\n              \"value\": 0\n            }\n          }\n        },\n        \"y\": {\n          \"field\": \"FCF Series Value\",\n          \"type\": \"quantitative\",\n          \"scale\": { \"nice\": false },\n          \"axis\": {\n            \"orient\": \"right\",\n            \"title\": null,\n            \"grid\": true,\n            \"gridDash\": [3, 3],\n            \"gridColor\": \"#E5E7EB\",\n            \"domain\": false,\n            \"ticks\": false,\n            \"labelColor\": \"#8FA0B5\",\n            \"labelFontSize\": 11,\n            \"labelPadding\": 8,\n            \"tickCount\": 5,\n            \"labelExpr\": \"datum.value == 0 ? ''0'' : replace(format(datum.value, ''.1s''), ''G'', ''B'')\"\n          }\n        },\n        \"color\": {\n          \"condition\": {\n            \"test\": \"datum[''FCF Series Value''] < 0\",\n            \"value\": \"#E08080\"\n          },\n          \"value\": {\n            \"gradient\": \"linear\",\n            \"x1\": 0,\n            \"y1\": 0,\n            \"x2\": 0,\n            \"y2\": 1,\n            \"stops\": [\n              { \"offset\": 0, \"color\": \"#8E9DB5\" },\n              { \"offset\": 1, \"color\": \"#CBD5E1\" }\n            ]\n          }\n        },\n        \"tooltip\": [\n          { \"field\": \"period\", \"type\": \"ordinal\", \"title\": \"Period\" },\n          { \"field\": \"fcf_tooltip\", \"type\": \"nominal\", \"title\": \"Free Cash Flow\" }\n        ]\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "491D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1094D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,6 +1,56 @@
 table mart_security_snapshot
 	lineageTag: 961b2b33-b2d1-454a-b70a-696efd121047
 
+	measure 'SS Anchor Mode' = SELECTEDVALUE ( trend_anchor_mode[mode], "200W SMA" )
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-000000000001
+
+	measure 'SS Anchor Pct' = IF ( [SS Anchor Mode] = "200D SMA", AVERAGE ( mart_security_snapshot[pct_from_sma_200] ), AVERAGE ( mart_security_snapshot[pct_from_sma_200w] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-000000000002
+
+	measure 'SS Anchor SMA' = IF ( [SS Anchor Mode] = "200D SMA", AVERAGE ( mart_security_snapshot[sma_200] ), AVERAGE ( mart_security_snapshot[sma_200w] ) )
+		formatString: $#,0.00
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-000000000003
+
+	measure 'SS Anchor Status' = IF ( [SS Anchor Pct] >= 0, "Above anchor", "Below anchor" )
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-000000000004
+
+	measure 'SS 52w Position' = AVERAGE ( mart_security_snapshot[range_position_52w] )
+		formatString: 0.0%
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-000000000005
+
+	measure 'SS Market Cap' = SUM ( mart_security_snapshot[market_cap] )
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-000000000006
+
+		formatStringDefinition =
+				SWITCH (
+				    TRUE (),
+				    ABS ( [SS Market Cap] ) >= 1e12, "$#,0,,,,.00""T""",
+				    ABS ( [SS Market Cap] ) >= 1e9,  "$#,0,,,.0""B""",
+				    ABS ( [SS Market Cap] ) >= 1e6,  "$#,0,,.0""M""",
+				    "$#,0"
+				)
+
+	measure 'SS Trailing PE' = AVERAGE ( mart_security_snapshot[pe] )
+		formatString: 0.0"x"
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-000000000007
+
+	measure 'SS Forward PE' = AVERAGE ( mart_security_snapshot[forward_pe] )
+		formatString: 0.0"x"
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-000000000008
+
+	measure 'SS Scatter Title' = "52w Position vs " & IF ( [SS Anchor Mode] = "200D SMA", "200D", "200W" ) & " Trend Anchor"
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-000000000009
+
+	measure 'SS Scatter Subtitle' = "Vertical: 52w range position (0–100%) · Horizontal: % distance from " & IF ( [SS Anchor Mode] = "200D SMA", "200-day", "200-week" ) & " SMA (dot size scaled gently by market cap)"
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-00000000000a
+
+	measure 'SS Page Subtitle' = "Cross-ticker screener · " & FORMAT ( MAX ( mart_security_snapshot[as_of_date] ), "yyyy-MM-dd" )
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-00000000000b
+
+	measure 'SS Footer Right' = "as_of_date: " & FORMAT ( MAX ( mart_security_snapshot[as_of_date] ), "yyyy-MM-dd" ) & " · data_updated_at: " & FORMAT ( MAX ( mart_security_snapshot[data_updated_at] ), "yyyy-MM-dd HH:mm:ss" )
+		lineageTag: d2a2b3c4-e5f6-4789-abcd-00000000000c
+
 	column ticker
 		dataType: string
 		lineageTag: 7610136d-3c7e-4ff1-a9d9-3cd75882429f
@@ -471,5 +521,5 @@ table mart_security_snapshot
 				in
 				  #"Navigation 3"
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

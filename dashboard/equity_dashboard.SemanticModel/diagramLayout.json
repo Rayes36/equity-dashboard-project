@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 1175.7575248027165,
+        "x": 1175.5952545227669,
         "y": 0
       },
       "nodes": [
@@ -198,6 +198,26 @@
           "nodeLineageTag": "8a1f3b2c-4d5e-4f6a-9b0c-1d2e3f4a5b6c",
           "size": {
             "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "fcf_structure",
+          "nodeLineageTag": "f1a2b3c4-d5e6-4789-9abc-000000000001",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "fct_free_cash_flow_analysis",
+          "nodeLineageTag": "f2a2b3c4-d5e6-4789-9abc-000000000001",
+          "size": {
+            "height": 300,
             "width": 234
           },
           "zIndex": 0
