@@ -105,7 +105,7 @@ capex_source AS(
   WHERE
     s.fact_kind = 'duration'
     AND s.value IS NOT NULL
-    AND s.label IN(
+    AND s.label IN (
       {%- for label in var('labels')['cash_flow']['capex'] %}
       '{{ label }}'{% if not loop.last %},{% endif %}
       {%- endfor %}
@@ -178,28 +178,28 @@ mapped_capex_quarters AS(
     AND m.end_date = c.end_date
 ),
 
-ranked_capex_quarters AS(
-  SELECT
-    *,
-    ROW_NUMBER() OVER(
-      PARTITION BY ticker, label, fq, fy
-      ORDER BY end_date DESC
-    ) AS rn
-  FROM
-    mapped_capex_quarters
-),
-
 quarter_sized_spans AS(
   SELECT
     *
   FROM
-    ranked_capex_quarters
+    mapped_capex_quarters
   WHERE
     (prev_end_date IS NULL AND datediff(end_date, start_date) <= 120)
     OR (
       prev_end_date IS NOT NULL
       AND datediff(end_date, prev_end_date) <= 120
     )
+),
+
+ranked_capex_quarters AS(
+  SELECT
+    *,
+    ROW_NUMBER() OVER(
+      PARTITION BY ticker, label, fq, fy
+      ORDER BY end_date DESC, start_date DESC
+    ) AS rn
+  FROM
+    quarter_sized_spans
 ),
 
 supplement AS(
@@ -216,7 +216,7 @@ supplement AS(
     quarter_value AS value,
     ingested_at AS data_updated_at
   FROM
-    quarter_sized_spans
+    ranked_capex_quarters
   WHERE
     rn = 1
     AND quarter_value >= 0
