@@ -199,5 +199,6 @@
     "drillFilterOtherVisuals": true
   },
   "parentGroupName": "b66cdff830523184f8bf",
+  "isHidden": true,
   "howCreated": "InsertVisualButton"
 }

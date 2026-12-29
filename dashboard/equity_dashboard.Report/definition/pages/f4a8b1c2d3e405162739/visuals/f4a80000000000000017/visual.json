@@ -3,11 +3,11 @@
   "name": "f4a80000000000000017",
   "position": {
     "x": 1212.8571428571429,
-    "y": 478.57142857142861,
-    "z": 6000,
-    "height": 520,
-    "width": 642.85714285714289,
-    "tabOrder": 6000
+    "y": 394.28571428571433,
+    "z": 5000,
+    "height": 604.28571428571433,
+    "width": 632.85714285714289,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "tableEx",
@@ -189,10 +189,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "fct_earnings_waterfall"
+                          "Entity": "fct_free_cash_flow_analysis"
                         }
                       },
-                      "Property": "WF Value Font Color"
+                      "Property": "FCF Breakdown Font Color"
                     }
                   }
                 }
@@ -207,7 +207,7 @@
                 }
               }
             ],
-            "metadata": "fct_earnings_waterfall.WF Step Value"
+            "metadata": "fct_free_cash_flow_analysis.FCF Breakdown Value"
           }
         },
         {
@@ -220,7 +220,7 @@
                 }
               }
             ],
-            "metadata": "wf_steps.row_label"
+            "metadata": "fcf_structure.display"
           }
         }
       ],
@@ -270,7 +270,7 @@
             }
           },
           "selector": {
-            "metadata": "wf_steps.row_label"
+            "metadata": "fcf_structure.display"
           }
         },
         {
@@ -298,7 +298,7 @@
             }
           },
           "selector": {
-            "metadata": "fct_earnings_waterfall.WF Step Value"
+            "metadata": "fct_free_cash_flow_analysis.FCF Breakdown Value"
           }
         }
       ]

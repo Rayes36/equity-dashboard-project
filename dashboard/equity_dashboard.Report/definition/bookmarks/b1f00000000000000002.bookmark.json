@@ -32,18 +32,6 @@
               "visualType": "pieChart",
               "objects": {}
             }
-          },
-          "f4a80000000000000019": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "f4a80000000000000020": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
           }
         }
       }

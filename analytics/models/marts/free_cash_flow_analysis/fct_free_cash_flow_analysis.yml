@@ -49,8 +49,8 @@ models:
   - name: fct_free_cash_flow_analysis_ttm
     description: >
       Trailing twelve month fact table for free cash flow analysis charts.
-      Includes Net Income, Operating Cash Flow, Capital Expenditures,
-      and Free Cash Flow.
+      Includes net income, D&A, share-based compensation, working capital,
+      operating cash flow, capital expenditures, Others, and free cash flow.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:

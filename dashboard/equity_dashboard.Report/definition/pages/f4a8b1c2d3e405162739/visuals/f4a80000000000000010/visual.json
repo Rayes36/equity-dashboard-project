@@ -4,10 +4,10 @@
   "position": {
     "x": 1212.8571428571429,
     "y": 41.666666666666671,
-    "z": 12000,
+    "z": 10000,
     "height": 118.33333333333333,
     "width": 207.14285714285711,
-    "tabOrder": 13000
+    "tabOrder": 10000
   },
   "visualGroup": {
     "displayName": "ticker selector",

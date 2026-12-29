@@ -4,10 +4,10 @@
   "position": {
     "x": 1224.2857142857144,
     "y": 516,
-    "z": 7000,
+    "z": 6000,
     "height": 520,
     "width": 642.85714285714289,
-    "tabOrder": 7000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "pieChart",

@@ -864,5 +864,6 @@
         "isLockedInViewMode": true
       }
     ]
-  }
+  },
+  "isHidden": true
 }

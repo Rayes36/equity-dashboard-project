@@ -12,5 +12,6 @@
   "visualGroup": {
     "displayName": "assets donut",
     "groupMode": "ScaleMode"
-  }
+  },
+  "isHidden": true
 }
