@@ -233,6 +233,136 @@ table fct_price_daily
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column high
+		dataType: double
+		lineageTag: 88fb062e-8979-4f3f-be31-1f044b3bce4e
+		summarizeBy: sum
+		sourceColumn: high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low
+		dataType: double
+		lineageTag: fcc87947-bb53-4981-9c95-5709b9cbf4ca
+		summarizeBy: sum
+		sourceColumn: low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_10
+		dataType: double
+		lineageTag: ce93b391-1f57-418f-88bf-1c4c1075573b
+		summarizeBy: sum
+		sourceColumn: sma_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_20
+		dataType: double
+		lineageTag: d2055fbc-6113-488f-9062-f657bcc9f9e7
+		summarizeBy: sum
+		sourceColumn: sma_20
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_10
+		dataType: double
+		lineageTag: 2d4cc4db-3ccc-40d1-9097-ecf37ec40b41
+		summarizeBy: sum
+		sourceColumn: ema_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_20
+		dataType: double
+		lineageTag: 75cdca71-c69a-4fca-98af-3b8261678fbf
+		summarizeBy: sum
+		sourceColumn: ema_20
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pivot_point
+		dataType: double
+		lineageTag: a92d4fb1-3aab-4fda-9962-dd8aaa368ff7
+		summarizeBy: sum
+		sourceColumn: pivot_point
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column resistance_1
+		dataType: double
+		lineageTag: 62aede77-2440-47f6-b95a-d415deff32fa
+		summarizeBy: sum
+		sourceColumn: resistance_1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column resistance_2
+		dataType: double
+		lineageTag: c6f6f518-ba94-4c40-9076-293dc906ee36
+		summarizeBy: sum
+		sourceColumn: resistance_2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column resistance_3
+		dataType: double
+		lineageTag: 5d271d71-a116-4d28-ba1c-70bbba26ef9d
+		summarizeBy: sum
+		sourceColumn: resistance_3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column support_1
+		dataType: double
+		lineageTag: a400c816-c020-4723-b5e0-1bd5cb472801
+		summarizeBy: sum
+		sourceColumn: support_1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column support_2
+		dataType: double
+		lineageTag: d38235fb-8218-4f4f-a70d-aa4ae9ecbe3a
+		summarizeBy: sum
+		sourceColumn: support_2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column support_3
+		dataType: double
+		lineageTag: a67df59d-195b-4e59-97ec-33fb25b32130
+		summarizeBy: sum
+		sourceColumn: support_3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition fct_price_daily = m
 		mode: import
 		source =

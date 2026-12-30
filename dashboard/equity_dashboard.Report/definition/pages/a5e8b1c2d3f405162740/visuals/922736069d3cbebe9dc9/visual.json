@@ -1,0 +1,209 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "922736069d3cbebe9dc9",
+  "position": {
+    "x": 54.285714285714292,
+    "y": 161.42857142857144,
+    "z": 2003,
+    "height": 454.28571428571433,
+    "width": 1811.4285714285716,
+    "tabOrder": 2003
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_price_daily"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "fct_price_daily.date",
+              "nativeQueryRef": "date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_price_daily"
+                    }
+                  },
+                  "Property": "close"
+                }
+              },
+              "queryRef": "Sum(fct_price_daily.close)",
+              "nativeQueryRef": "close"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_price_daily"
+                    }
+                  },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "fct_price_daily.ticker",
+              "nativeQueryRef": "ticker"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fct_price_daily"
+                  }
+                },
+                "Property": "date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"Interactive Price Line/Area Chart with Hold & Drag Comparison and 1D–10Y Range Selector (Vega v5)\",\n  \"autosize\": {\n    \"type\": \"none\",\n    \"contains\": \"padding\"\n  },\n  \"padding\": {\n    \"left\": 20,\n    \"right\": 36,\n    \"top\": 18,\n    \"bottom\": 0\n  },\n  \"background\": \"#FFFFFF\",\n  \"signals\": [\n    {\n      \"name\": \"chartTop\",\n      \"value\": 98\n    },\n    {\n      \"name\": \"barAreaH\",\n      \"value\": 40\n    },\n    {\n      \"name\": \"chartH\",\n      \"update\": \"max(130, height - chartTop - 28 - barAreaH)\"\n    },\n    {\n      \"name\": \"plotW\",\n      \"update\": \"max(420, width - 74)\"\n    },\n    {\n      \"name\": \"selectedRange\",\n      \"value\": \"1M\",\n      \"on\": [\n        {\n          \"events\": \"@rangeBtnBg:click, @rangeBtnText:click\",\n          \"update\": \"datum.id\"\n        }\n      ]\n    },\n    {\n      \"name\": \"isDragging\",\n      \"value\": false,\n      \"on\": [\n        {\n          \"events\": \"@hitArea:pointerdown\",\n          \"update\": \"true\"\n        },\n        {\n          \"events\": \"window:pointerup\",\n          \"update\": \"false\"\n        },\n        {\n          \"events\": \"@rangeBtnBg:click, @rangeBtnText:click\",\n          \"update\": \"false\"\n        }\n      ]\n    },\n    {\n      \"name\": \"anchorX\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@hitArea:pointerdown\",\n          \"update\": \"clamp(x(), 0, plotW)\"\n        },\n        {\n          \"events\": \"window:pointerup\",\n          \"update\": \"null\"\n        }\n      ]\n    },\n    {\n      \"name\": \"currentX\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@hitArea:pointerdown\",\n          \"update\": \"clamp(x(), 0, plotW)\"\n        },\n        {\n          \"events\": \"window:pointermove\",\n          \"update\": \"isDragging ? clamp(x(), 0, plotW) : currentX\"\n        },\n        {\n          \"events\": \"window:pointerup\",\n          \"update\": \"null\"\n        }\n      ]\n    },\n    {\n      \"name\": \"maxDateMs\",\n      \"update\": \"length(data(''allSorted'')) > 0 ? data(''allSorted'')[length(data(''allSorted'')) - 1].date_ms : 0\"\n    },\n    {\n      \"name\": \"rangeCutoffMs\",\n      \"update\": \"selectedRange === ''1W'' ? maxDateMs - 7 * 86400000 : selectedRange === ''1M'' ? maxDateMs - 30 * 86400000 : selectedRange === ''6M'' ? maxDateMs - 183 * 86400000 : selectedRange === ''YTD'' ? +datetime(year(toDate(maxDateMs)), 0, 1) : selectedRange === ''1Y'' ? maxDateMs - 365 * 86400000 : selectedRange === ''2Y'' ? maxDateMs - 730 * 86400000 : selectedRange === ''3Y'' ? maxDateMs - 1095 * 86400000 : selectedRange === ''5Y'' ? maxDateMs - 1826 * 86400000 : selectedRange === ''10Y'' ? maxDateMs - 3652 * 86400000 : 0\"\n    },\n    {\n      \"name\": \"hasSelection\",\n      \"update\": \"isDragging && anchorX != null && currentX != null && abs(currentX - anchorX) > 4\"\n    },\n    {\n      \"name\": \"selDateA\",\n      \"update\": \"hasSelection ? invert(''xScale'', min(anchorX, currentX)) : null\"\n    },\n    {\n      \"name\": \"selDateB\",\n      \"update\": \"hasSelection ? invert(''xScale'', max(anchorX, currentX)) : null\"\n    },\n    {\n      \"name\": \"selStartDatum\",\n      \"update\": \"hasSelection && length(data(''selectedPoints'')) > 0 ? data(''selectedPoints'')[0] : null\"\n    },\n    {\n      \"name\": \"selEndDatum\",\n      \"update\": \"hasSelection && length(data(''selectedPoints'')) > 0 ? data(''selectedPoints'')[length(data(''selectedPoints'')) - 1] : null\"\n    },\n    {\n      \"name\": \"firstDatum\",\n      \"update\": \"length(data(''sorted'')) > 0 ? data(''sorted'')[0] : null\"\n    },\n    {\n      \"name\": \"lastDatum\",\n      \"update\": \"length(data(''sorted'')) > 0 ? data(''sorted'')[length(data(''sorted'')) - 1] : null\"\n    },\n    {\n      \"name\": \"baseClose\",\n      \"update\": \"firstDatum != null ? firstDatum.close : 0\"\n    },\n    {\n      \"name\": \"headlineClose\",\n      \"update\": \"hasSelection && selEndDatum != null ? selEndDatum.close : (lastDatum != null ? lastDatum.close : 0)\"\n    },\n    {\n      \"name\": \"headlineDiff\",\n      \"update\": \"hasSelection && selStartDatum != null && selEndDatum != null ? selEndDatum.close - selStartDatum.close : (lastDatum != null && firstDatum != null ? lastDatum.close - firstDatum.close : 0)\"\n    },\n    {\n      \"name\": \"headlinePct\",\n      \"update\": \"hasSelection && selStartDatum != null && selStartDatum.close > 0 ? ((selEndDatum.close - selStartDatum.close) / selStartDatum.close) * 100 : (firstDatum != null && firstDatum.close > 0 ? ((lastDatum.close - firstDatum.close) / firstDatum.close) * 100 : 0)\"\n    },\n    {\n      \"name\": \"isPositive\",\n      \"update\": \"headlineDiff >= 0\"\n    },\n    {\n      \"name\": \"activeColor\",\n      \"update\": \"isPositive ? ''#059669'' : ''#c45b5b''\"\n    },\n    {\n      \"name\": \"pillBgColor\",\n      \"update\": \"isPositive ? ''#065f46'' : ''#991b1b''\"\n    },\n    {\n      \"name\": \"bandBgColor\",\n      \"update\": \"isPositive ? ''rgba(16, 185, 129, 0.08)'' : ''rgba(220, 38, 38, 0.08)''\"\n    },\n    {\n      \"name\": \"headlineDiffText\",\n      \"update\": \"(headlineDiff >= 0 ? ''+$'' : ''-$'') + format(abs(headlineDiff), '',.2f'') + '' ('' + (headlinePct >= 0 ? ''+'' : '''') + format(headlinePct, ''.2f'') + ''%)''\"\n    },\n    {\n      \"name\": \"dragRangeText\",\n      \"update\": \"hasSelection && selStartDatum != null && selEndDatum != null ? timeFormat(selStartDatum.date_dt, ''%b %-d'') + '' → '' + timeFormat(selEndDatum.date_dt, ''%b %-d'') : ''''\"\n    },\n    {\n      \"name\": \"selX1\",\n      \"update\": \"hasSelection && selStartDatum != null ? scale(''xScale'', selStartDatum.date_dt) : 0\"\n    },\n    {\n      \"name\": \"selX2\",\n      \"update\": \"hasSelection && selEndDatum != null ? scale(''xScale'', selEndDatum.date_dt) : 0\"\n    },\n    {\n      \"name\": \"selMidX\",\n      \"update\": \"clamp((selX1 + selX2) / 2, 92, plotW - 92)\"\n    },\n    {\n      \"name\": \"btnY\",\n      \"update\": \"chartTop + chartH + 34\"\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"rangeButtons\",\n      \"values\": [\n        { \"id\": \"1D\", \"label\": \"1D\", \"idx\": 0 },\n        { \"id\": \"1W\", \"label\": \"1W\", \"idx\": 1 },\n        { \"id\": \"1M\", \"label\": \"1M\", \"idx\": 2 },\n        { \"id\": \"6M\", \"label\": \"6M\", \"idx\": 3 },\n        { \"id\": \"YTD\", \"label\": \"YTD\", \"idx\": 4 },\n        { \"id\": \"1Y\", \"label\": \"1Y\", \"idx\": 5 },\n        { \"id\": \"2Y\", \"label\": \"2Y\", \"idx\": 6 },\n        { \"id\": \"3Y\", \"label\": \"3Y\", \"idx\": 7 },\n        { \"id\": \"5Y\", \"label\": \"5Y\", \"idx\": 8 },\n        { \"id\": \"10Y\", \"label\": \"10Y\", \"idx\": 9 }\n      ]\n    },\n    {\n      \"name\": \"allSorted\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.date != null && datum.close != null\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"toDate(datum.date)\",\n          \"as\": \"date_dt\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"+datum.date_dt\",\n          \"as\": \"date_ms\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": \"date_ms\",\n            \"order\": \"ascending\"\n          }\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\"row_number\"],\n          \"as\": [\"row_idx\"]\n        },\n        {\n          \"type\": \"joinaggregate\",\n          \"ops\": [\"count\"],\n          \"as\": [\"total_rows\"]\n        }\n      ]\n    },\n    {\n      \"name\": \"sorted\",\n      \"source\": \"allSorted\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"selectedRange === ''1D'' ? (datum.row_idx >= datum.total_rows - 1) : (datum.date_ms >= rangeCutoffMs)\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": \"date_ms\",\n            \"order\": \"ascending\"\n          }\n        }\n      ]\n    },\n    {\n      \"name\": \"selectedPoints\",\n      \"source\": \"sorted\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"hasSelection && datum.date_dt >= selDateA && datum.date_dt <= selDateB\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": \"date_ms\",\n            \"order\": \"ascending\"\n          }\n        }\n      ]\n    },\n    {\n      \"name\": \"stats\",\n      \"source\": \"sorted\",\n      \"transform\": [\n        {\n          \"type\": \"aggregate\",\n          \"ops\": [\"min\", \"max\"],\n          \"fields\": [\"close\", \"close\"],\n          \"as\": [\"min_close\", \"max_close\"]\n        }\n      ]\n    },\n    {\n      \"name\": \"hiPoint\",\n      \"source\": \"sorted\",\n      \"transform\": [\n        {\n          \"type\": \"joinaggregate\",\n          \"ops\": [\"max\"],\n          \"fields\": [\"close\"],\n          \"as\": [\"max_c\"]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.close === datum.max_c\"\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\"row_number\"],\n          \"as\": [\"rn\"]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.rn === 1\"\n        }\n      ]\n    },\n    {\n      \"name\": \"loPoint\",\n      \"source\": \"sorted\",\n      \"transform\": [\n        {\n          \"type\": \"joinaggregate\",\n          \"ops\": [\"min\"],\n          \"fields\": [\"close\"],\n          \"as\": [\"min_c\"]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.close === datum.min_c\"\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\"row_number\"],\n          \"as\": [\"rn\"]\n        },\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.rn === 1\"\n        }\n      ]\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"xScale\",\n      \"type\": \"time\",\n      \"domain\": {\n        \"data\": \"sorted\",\n        \"field\": \"date_dt\"\n      },\n      \"range\": [0, { \"signal\": \"plotW\" }]\n    },\n    {\n      \"name\": \"yScale\",\n      \"type\": \"linear\",\n      \"domain\": {\n        \"data\": \"sorted\",\n        \"field\": \"close\"\n      },\n      \"domainMin\": {\n        \"signal\": \"length(data(''stats'')) > 0 ? data(''stats'')[0].min_close - max(1, data(''stats'')[0].max_close - data(''stats'')[0].min_close) * 0.14 : 0\"\n      },\n      \"domainMax\": {\n        \"signal\": \"length(data(''stats'')) > 0 ? data(''stats'')[0].max_close + max(1, data(''stats'')[0].max_close - data(''stats'')[0].min_close) * 0.12 : 100\"\n      },\n      \"nice\": true,\n      \"range\": [{ \"signal\": \"chartTop + chartH\" }, { \"signal\": \"chartTop\" }]\n    }\n  ],\n  \"axes\": [\n    {\n      \"orient\": \"bottom\",\n      \"scale\": \"xScale\",\n      \"tickCount\": 4,\n      \"format\": \"%b %-d\",\n      \"domain\": false,\n      \"ticks\": false,\n      \"labelColor\": \"#64748b\",\n      \"labelFont\": \"Inter, Segoe UI, sans-serif\",\n      \"labelFontSize\": 12.5,\n      \"labelPadding\": 10,\n      \"offset\": { \"signal\": \"-(height - (chartTop + chartH))\" }\n    },\n    {\n      \"orient\": \"right\",\n      \"scale\": \"yScale\",\n      \"tickCount\": 4,\n      \"format\": \"$,.0f\",\n      \"domain\": false,\n      \"ticks\": false,\n      \"grid\": true,\n      \"gridColor\": \"#f1f5f9\",\n      \"gridWidth\": 1,\n      \"labelColor\": \"#64748b\",\n      \"labelFont\": \"Inter, Segoe UI, sans-serif\",\n      \"labelFontSize\": 12.5,\n      \"labelPadding\": 10,\n      \"offset\": { \"signal\": \"plotW - width\" }\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 2 },\n          \"text\": {\n            \"signal\": \"firstDatum != null && firstDatum.ticker ? firstDatum.ticker : ''AMD''\"\n          },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 20 },\n          \"fontWeight\": { \"value\": 700 },\n          \"fill\": { \"value\": \"#0f172a\" },\n          \"baseline\": { \"value\": \"top\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 56 },\n          \"y\": { \"value\": 6 },\n          \"text\": {\n            \"signal\": \"firstDatum != null && firstDatum.company_name ? firstDatum.company_name : ''''\"\n          },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 15 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"top\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 0 },\n          \"y\": { \"value\": 30 },\n          \"text\": { \"signal\": \"''$'' + format(headlineClose, '',.2f'')\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 38 },\n          \"fontWeight\": { \"value\": 700 },\n          \"fill\": { \"value\": \"#0f172a\" },\n          \"baseline\": { \"value\": \"top\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 172 },\n          \"y\": { \"value\": 49 },\n          \"text\": { \"signal\": \"headlineDiffText\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 17 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"signal\": \"activeColor\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 365 },\n          \"y\": { \"value\": 49 },\n          \"text\": { \"signal\": \"dragRangeText\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 15 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 0 },\n          \"x2\": { \"signal\": \"plotW\" },\n          \"y\": { \"scale\": \"yScale\", \"signal\": \"baseClose\" },\n          \"stroke\": { \"value\": \"#cbd5e1\" },\n          \"strokeWidth\": { \"value\": 1 },\n          \"strokeDash\": { \"value\": [4, 4] }\n        }\n      }\n    },\n    {\n      \"type\": \"area\",\n      \"from\": { \"data\": \"sorted\" },\n      \"sort\": { \"field\": \"datum.date_ms\", \"order\": \"ascending\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\" },\n          \"y2\": { \"signal\": \"chartTop + chartH\" },\n          \"fill\": {\n            \"value\": {\n              \"gradient\": \"linear\",\n              \"x1\": 0,\n              \"y1\": 0,\n              \"x2\": 0,\n              \"y2\": 1,\n              \"stops\": [\n                { \"offset\": 0, \"color\": \"rgba(16, 185, 129, 0.22)\" },\n                { \"offset\": 1, \"color\": \"rgba(255, 255, 255, 0)\" }\n              ]\n            }\n          },\n          \"fillOpacity\": { \"signal\": \"!hasSelection && isPositive ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"area\",\n      \"from\": { \"data\": \"sorted\" },\n      \"sort\": { \"field\": \"datum.date_ms\", \"order\": \"ascending\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\" },\n          \"y2\": { \"signal\": \"chartTop + chartH\" },\n          \"fill\": {\n            \"value\": {\n              \"gradient\": \"linear\",\n              \"x1\": 0,\n              \"y1\": 0,\n              \"x2\": 0,\n              \"y2\": 1,\n              \"stops\": [\n                { \"offset\": 0, \"color\": \"rgba(220, 38, 38, 0.18)\" },\n                { \"offset\": 1, \"color\": \"rgba(255, 255, 255, 0)\" }\n              ]\n            }\n          },\n          \"fillOpacity\": { \"signal\": \"!hasSelection && !isPositive ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"area\",\n      \"from\": { \"data\": \"sorted\" },\n      \"sort\": { \"field\": \"datum.date_ms\", \"order\": \"ascending\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\" },\n          \"y2\": { \"signal\": \"chartTop + chartH\" },\n          \"fill\": {\n            \"value\": {\n              \"gradient\": \"linear\",\n              \"x1\": 0,\n              \"y1\": 0,\n              \"x2\": 0,\n              \"y2\": 1,\n              \"stops\": [\n                { \"offset\": 0, \"color\": \"rgba(148, 163, 184, 0.18)\" },\n                { \"offset\": 1, \"color\": \"rgba(255, 255, 255, 0)\" }\n              ]\n            }\n          },\n          \"fillOpacity\": { \"signal\": \"hasSelection ? 0.65 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"line\",\n      \"from\": { \"data\": \"sorted\" },\n      \"sort\": { \"field\": \"datum.date_ms\", \"order\": \"ascending\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\" },\n          \"stroke\": { \"signal\": \"hasSelection ? ''#cbd5e1'' : activeColor\" },\n          \"strokeWidth\": { \"value\": 1.8 }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"selX1\" },\n          \"width\": { \"signal\": \"hasSelection ? max(0, selX2 - selX1) : 0\" },\n          \"y\": { \"signal\": \"chartTop\" },\n          \"height\": { \"signal\": \"chartH\" },\n          \"fill\": { \"signal\": \"bandBgColor\" },\n          \"opacity\": { \"signal\": \"hasSelection ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"area\",\n      \"from\": { \"data\": \"selectedPoints\" },\n      \"sort\": { \"field\": \"datum.date_ms\", \"order\": \"ascending\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\" },\n          \"y2\": { \"signal\": \"chartTop + chartH\" },\n          \"fill\": {\n            \"value\": {\n              \"gradient\": \"linear\",\n              \"x1\": 0,\n              \"y1\": 0,\n              \"x2\": 0,\n              \"y2\": 1,\n              \"stops\": [\n                { \"offset\": 0, \"color\": \"rgba(16, 185, 129, 0.28)\" },\n                { \"offset\": 1, \"color\": \"rgba(16, 185, 129, 0.02)\" }\n              ]\n            }\n          },\n          \"fillOpacity\": { \"signal\": \"hasSelection && isPositive ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"area\",\n      \"from\": { \"data\": \"selectedPoints\" },\n      \"sort\": { \"field\": \"datum.date_ms\", \"order\": \"ascending\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\" },\n          \"y2\": { \"signal\": \"chartTop + chartH\" },\n          \"fill\": {\n            \"value\": {\n              \"gradient\": \"linear\",\n              \"x1\": 0,\n              \"y1\": 0,\n              \"x2\": 0,\n              \"y2\": 1,\n              \"stops\": [\n                { \"offset\": 0, \"color\": \"rgba(220, 38, 38, 0.24)\" },\n                { \"offset\": 1, \"color\": \"rgba(220, 38, 38, 0.02)\" }\n              ]\n            }\n          },\n          \"fillOpacity\": { \"signal\": \"hasSelection && !isPositive ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"selX1\" },\n          \"y\": { \"signal\": \"chartTop\" },\n          \"y2\": { \"signal\": \"chartTop + chartH\" },\n          \"stroke\": { \"signal\": \"activeColor\" },\n          \"strokeWidth\": { \"value\": 1.2 },\n          \"strokeDash\": { \"value\": [3, 3] },\n          \"opacity\": { \"signal\": \"hasSelection ? 0.9 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"selX2\" },\n          \"y\": { \"signal\": \"chartTop\" },\n          \"y2\": { \"signal\": \"chartTop + chartH\" },\n          \"stroke\": { \"signal\": \"activeColor\" },\n          \"strokeWidth\": { \"value\": 1.2 },\n          \"strokeDash\": { \"value\": [3, 3] },\n          \"opacity\": { \"signal\": \"hasSelection ? 0.9 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"line\",\n      \"from\": { \"data\": \"selectedPoints\" },\n      \"sort\": { \"field\": \"datum.date_ms\", \"order\": \"ascending\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\" },\n          \"stroke\": { \"signal\": \"activeColor\" },\n          \"strokeWidth\": { \"value\": 2.4 },\n          \"opacity\": { \"signal\": \"hasSelection ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"symbol\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"selX1\" },\n          \"y\": {\n            \"signal\": \"selStartDatum != null ? scale(''yScale'', selStartDatum.close) : 0\"\n          },\n          \"size\": { \"value\": 90 },\n          \"fill\": { \"value\": \"#ffffff\" },\n          \"stroke\": { \"signal\": \"activeColor\" },\n          \"strokeWidth\": { \"value\": 2.4 },\n          \"opacity\": { \"signal\": \"hasSelection && selStartDatum != null ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"symbol\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"selX2\" },\n          \"y\": {\n            \"signal\": \"selEndDatum != null ? scale(''yScale'', selEndDatum.close) : 0\"\n          },\n          \"size\": { \"value\": 90 },\n          \"fill\": { \"value\": \"#ffffff\" },\n          \"stroke\": { \"signal\": \"activeColor\" },\n          \"strokeWidth\": { \"value\": 2.4 },\n          \"opacity\": { \"signal\": \"hasSelection && selEndDatum != null ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"encode\": {\n        \"update\": {\n          \"xc\": { \"signal\": \"selMidX\" },\n          \"y\": { \"signal\": \"chartTop - 30\" },\n          \"width\": { \"value\": 176 },\n          \"height\": { \"value\": 28 },\n          \"cornerRadius\": { \"value\": 6 },\n          \"fill\": { \"signal\": \"pillBgColor\" },\n          \"opacity\": { \"signal\": \"hasSelection ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"selMidX\" },\n          \"y\": { \"signal\": \"chartTop - 16\" },\n          \"text\": { \"signal\": \"headlineDiffText\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 13.5 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#ffffff\" },\n          \"opacity\": { \"signal\": \"hasSelection ? 1 : 0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"symbol\",\n      \"from\": { \"data\": \"hiPoint\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\" },\n          \"size\": { \"value\": 42 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"stroke\": { \"value\": \"#ffffff\" },\n          \"strokeWidth\": { \"value\": 1.2 },\n          \"opacity\": { \"signal\": \"hasSelection ? 0 : 1\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"hiPoint\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\", \"offset\": -10 },\n          \"text\": { \"signal\": \"''$'' + format(datum.close, '',.2f'')\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"bottom\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 13 },\n          \"fontWeight\": { \"value\": 500 },\n          \"fill\": { \"value\": \"#334155\" },\n          \"opacity\": { \"signal\": \"hasSelection ? 0 : 1\" }\n        }\n      }\n    },\n    {\n      \"type\": \"symbol\",\n      \"from\": { \"data\": \"loPoint\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\" },\n          \"size\": { \"value\": 42 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"stroke\": { \"value\": \"#ffffff\" },\n          \"strokeWidth\": { \"value\": 1.2 },\n          \"opacity\": { \"signal\": \"hasSelection ? 0 : 1\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"loPoint\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"scale\": \"xScale\", \"field\": \"date_dt\" },\n          \"y\": { \"scale\": \"yScale\", \"field\": \"close\", \"offset\": 11 },\n          \"text\": { \"signal\": \"''$'' + format(datum.close, '',.2f'')\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"top\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 13 },\n          \"fontWeight\": { \"value\": 500 },\n          \"fill\": { \"value\": \"#334155\" },\n          \"opacity\": { \"signal\": \"hasSelection ? 0 : 1\" }\n        }\n      }\n    },\n    {\n      \"name\": \"hitArea\",\n      \"type\": \"rect\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 0 },\n          \"width\": { \"signal\": \"plotW\" },\n          \"y\": { \"signal\": \"chartTop\" },\n          \"height\": { \"signal\": \"chartH\" },\n          \"fill\": { \"value\": \"transparent\" },\n          \"cursor\": { \"value\": \"crosshair\" }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 0 },\n          \"x2\": { \"signal\": \"plotW + 54\" },\n          \"y\": { \"signal\": \"btnY - 8\" },\n          \"stroke\": { \"value\": \"#f1f5f9\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"name\": \"rangeBtnBg\",\n      \"type\": \"rect\",\n      \"from\": { \"data\": \"rangeButtons\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"datum.idx * 50\" },\n          \"y\": { \"signal\": \"btnY\" },\n          \"width\": { \"value\": 44 },\n          \"height\": { \"value\": 28 },\n          \"cornerRadius\": { \"value\": 6 },\n          \"fill\": {\n            \"signal\": \"selectedRange === datum.id ? ''#0f172a'' : ''transparent''\"\n          },\n          \"cursor\": { \"value\": \"pointer\" }\n        },\n        \"hover\": {\n          \"fill\": {\n            \"signal\": \"selectedRange === datum.id ? ''#0f172a'' : ''#f1f5f9''\"\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"rangeBtnText\",\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rangeButtons\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"datum.idx * 50 + 22\" },\n          \"y\": { \"signal\": \"btnY + 14\" },\n          \"text\": { \"field\": \"label\" },\n          \"align\": { \"value\": \"center\" },\n          \"baseline\": { \"value\": \"middle\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 13 },\n          \"fontWeight\": {\n            \"signal\": \"selectedRange === datum.id ? 600 : 500\"\n          },\n          \"fill\": {\n            \"signal\": \"selectedRange === datum.id ? ''#ffffff'' : ''#64748b''\"\n          },\n          \"cursor\": { \"value\": \"pointer\" }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"contains\": \"padding\",\n    \"type\": \"fit\"\n  }\n}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "422D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1777D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

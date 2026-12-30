@@ -178,7 +178,11 @@ table fct_free_cash_flow_analysis
 			                REMOVEFILTERS ( fct_free_cash_flow_analysis[period] )
 			            )
 			        RETURN
-			            IF ( lbl = "Capital Expenditures", -RawVal, RawVal )
+			            IF (
+			                ISBLANK ( lbl ),
+			                BLANK (),
+			                IF ( lbl = "Capital Expenditures", -RawVal, RawVal )
+			            )
 			```
 		lineageTag: f2a2b3c4-d5e6-4789-9abc-00000000000a
 

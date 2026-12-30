@@ -1,0 +1,711 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b12bcc006060b03e6718",
+  "position": {
+    "x": 54.285714285714292,
+    "y": 635.71428571428578,
+    "z": 2002,
+    "height": 391.42857142857144,
+    "width": 1811.4285714285716,
+    "tabOrder": 2002
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "mart_security_snapshot.ticker",
+              "nativeQueryRef": "ticker"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "company_name"
+                }
+              },
+              "queryRef": "mart_security_snapshot.company_name",
+              "nativeQueryRef": "company_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "sector"
+                }
+              },
+              "queryRef": "mart_security_snapshot.sector",
+              "nativeQueryRef": "sector"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "industry"
+                }
+              },
+              "queryRef": "mart_security_snapshot.industry",
+              "nativeQueryRef": "industry"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "market_cap"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.market_cap)",
+              "nativeQueryRef": "market_cap"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "dividend_yield"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.dividend_yield)",
+              "nativeQueryRef": "dividend_yield"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "close"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.close)",
+              "nativeQueryRef": "close"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "change_pct"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.change_pct)",
+              "nativeQueryRef": "change_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "target_median"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.target_median)",
+              "nativeQueryRef": "target_median"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "low_52w"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.low_52w)",
+              "nativeQueryRef": "low_52w"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "high_52w"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.high_52w)",
+              "nativeQueryRef": "high_52w"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "pivot_point"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.pivot_point)",
+              "nativeQueryRef": "pivot_point"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "sma_100"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.sma_100)",
+              "nativeQueryRef": "sma_100"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "sma_200w"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.sma_200w)",
+              "nativeQueryRef": "sma_200w"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "avg_vol_50"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.avg_vol_50)",
+              "nativeQueryRef": "avg_vol_50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "rel_vol"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.rel_vol)",
+              "nativeQueryRef": "rel_vol"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "analyst_rating_mean"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.analyst_rating_mean)",
+              "nativeQueryRef": "analyst_rating_mean"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "pct_from_sma_200w"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.pct_from_sma_200w)",
+              "nativeQueryRef": "pct_from_sma_200w"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "eps"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.eps)",
+              "nativeQueryRef": "eps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "forward_eps"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.forward_eps)",
+              "nativeQueryRef": "forward_eps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "range_position_52w"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.range_position_52w)",
+              "nativeQueryRef": "range_position_52w"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "beta"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.beta)",
+              "nativeQueryRef": "beta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "pe"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.pe)",
+              "nativeQueryRef": "pe"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "forward_pe"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.forward_pe)",
+              "nativeQueryRef": "forward_pe"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "peg_ratio"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.peg_ratio)",
+              "nativeQueryRef": "peg_ratio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "sma_50"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.sma_50)",
+              "nativeQueryRef": "sma_50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "sma_200"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.sma_200)",
+              "nativeQueryRef": "sma_200"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "pct_from_sma_200"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.pct_from_sma_200)",
+              "nativeQueryRef": "pct_from_sma_200"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "rsi_14"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.rsi_14)",
+              "nativeQueryRef": "rsi_14"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "macd_hist"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.macd_hist)",
+              "nativeQueryRef": "macd_hist"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "target_mean"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.target_mean)",
+              "nativeQueryRef": "target_mean"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "analyst_rating"
+                }
+              },
+              "queryRef": "mart_security_snapshot.analyst_rating",
+              "nativeQueryRef": "analyst_rating"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_security_snapshot"
+                    }
+                  },
+                  "Property": "analyst_count"
+                }
+              },
+              "queryRef": "Sum(mart_security_snapshot.analyst_count)",
+              "nativeQueryRef": "analyst_count"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "mart_security_snapshot"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "as_of_date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Year"
+                }
+              },
+              "queryRef": "mart_security_snapshot.as_of_date.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "as_of_date Year"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "mart_security_snapshot"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "as_of_date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Quarter"
+                }
+              },
+              "queryRef": "mart_security_snapshot.as_of_date.Variation.Date Hierarchy.Quarter",
+              "nativeQueryRef": "as_of_date Quarter"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "mart_security_snapshot"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "as_of_date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Month"
+                }
+              },
+              "queryRef": "mart_security_snapshot.as_of_date.Variation.Date Hierarchy.Month",
+              "nativeQueryRef": "as_of_date Month"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "mart_security_snapshot"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "as_of_date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Day"
+                }
+              },
+              "queryRef": "mart_security_snapshot.as_of_date.Variation.Date Hierarchy.Day",
+              "nativeQueryRef": "as_of_date Day"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"description\": \"Ticker tracker table for mart_security_snapshot (Vega v5)\",\n  \"autosize\": {\n    \"type\": \"none\",\n    \"contains\": \"padding\"\n  },\n  \"padding\": {\n    \"left\": 20,\n    \"right\": 20,\n    \"top\": 14,\n    \"bottom\": 14\n  },\n  \"background\": \"#FFFFFF\",\n  \"signals\": [\n    {\n      \"name\": \"headerY\",\n      \"value\": 14\n    },\n    {\n      \"name\": \"rowStartY\",\n      \"value\": 32\n    },\n    {\n      \"name\": \"rowH\",\n      \"value\": 62\n    },\n    {\n      \"name\": \"tableW\",\n      \"update\": \"max(980, width)\"\n    },\n    {\n      \"name\": \"colTicker\",\n      \"update\": \"0\"\n    },\n    {\n      \"name\": \"colSector\",\n      \"update\": \"round(tableW * 0.17)\"\n    },\n    {\n      \"name\": \"colMcap\",\n      \"update\": \"round(tableW * 0.37)\"\n    },\n    {\n      \"name\": \"colPrice\",\n      \"update\": \"round(tableW * 0.45)\"\n    },\n    {\n      \"name\": \"colRangeL\",\n      \"update\": \"round(tableW * 0.48)\"\n    },\n    {\n      \"name\": \"colRangeW\",\n      \"update\": \"round(tableW * 0.11)\"\n    },\n    {\n      \"name\": \"colPe\",\n      \"update\": \"round(tableW * 0.69)\"\n    },\n    {\n      \"name\": \"colSma\",\n      \"update\": \"round(tableW * 0.78)\"\n    },\n    {\n      \"name\": \"colRsi\",\n      \"update\": \"round(tableW * 0.855)\"\n    },\n    {\n      \"name\": \"colTarget\",\n      \"update\": \"tableW\"\n    },\n    {\n      \"name\": \"hoveredTicker\",\n      \"value\": null,\n      \"on\": [\n        {\n          \"events\": \"@rowBg:mouseover\",\n          \"update\": \"datum.ticker\"\n        },\n        {\n          \"events\": \"@rowBg:mouseout\",\n          \"update\": \"null\"\n        }\n      ]\n    },\n    {\n      \"name\": \"height\",\n      \"update\": \"max(220, rowStartY + length(data(''rows'')) * rowH + 12)\"\n    }\n  ],\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"rows\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.ticker != null\"\n        },\n        {\n          \"type\": \"collect\",\n          \"sort\": {\n            \"field\": \"market_cap\",\n            \"order\": \"descending\"\n          }\n        },\n        {\n          \"type\": \"window\",\n          \"ops\": [\"row_number\"],\n          \"as\": [\"row_num\"]\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"rowStartY + (datum.row_num - 1) * rowH\",\n          \"as\": \"y0\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.y0 + rowH / 2\",\n          \"as\": \"ym\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.market_cap == null ? ''—'' : (datum.market_cap >= 1e12 ? ''$'' + format(datum.market_cap / 1e12, ''.2f'') + ''T'' : datum.market_cap >= 1e9 ? ''$'' + format(datum.market_cap / 1e9, ''.1f'') + ''B'' : ''$'' + format(datum.market_cap / 1e6, ''.0f'') + ''M'')\",\n          \"as\": \"mcap_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.dividend_yield != null && datum.dividend_yield > 0 ? ''Div '' + format(datum.dividend_yield > 1 ? datum.dividend_yield : datum.dividend_yield * 100, ''.2f'') + ''%'' : ''—''\",\n          \"as\": \"div_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.close == null ? ''—'' : ''$'' + format(datum.close, '',.2f'')\",\n          \"as\": \"close_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.change_pct == null ? 0 : (abs(datum.change_pct) > 1 ? datum.change_pct : datum.change_pct * 100)\",\n          \"as\": \"chg_pct_norm\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"(datum.chg_pct_norm >= 0 ? ''+'' : '''') + format(datum.chg_pct_norm, ''.2f'') + ''% today''\",\n          \"as\": \"chg_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.range_position_52w != null ? clamp(datum.range_position_52w > 1 ? datum.range_position_52w / 100 : datum.range_position_52w, 0, 1) : (datum.high_52w > datum.low_52w ? clamp((datum.close - datum.low_52w) / (datum.high_52w - datum.low_52w), 0, 1) : 0.5)\",\n          \"as\": \"range_pos\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.low_52w == null ? ''—'' : ''$'' + format(datum.low_52w, '',.0f'')\",\n          \"as\": \"low52_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.high_52w == null ? ''—'' : ''$'' + format(datum.high_52w, '',.0f'')\",\n          \"as\": \"high52_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"(datum.pe != null ? format(datum.pe, ''.1f'') + ''x'' : ''—'') + '' / '' + (datum.forward_pe != null ? format(datum.forward_pe, ''.1f'') + ''x'' : ''—'')\",\n          \"as\": \"pe_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.peg_ratio != null ? ''PEG '' + format(datum.peg_ratio, ''.2f'') + ''x'' : ''PEG —''\",\n          \"as\": \"peg_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.pe != null && datum.pe > 0 && datum.forward_pe != null ? ((datum.forward_pe - datum.pe) / datum.pe) * 100 : null\",\n          \"as\": \"pe_comp_pct\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.pct_from_sma_200 != null ? (abs(datum.pct_from_sma_200) > 1 ? datum.pct_from_sma_200 : datum.pct_from_sma_200 * 100) : (datum.sma_200 > 0 ? ((datum.close - datum.sma_200) / datum.sma_200) * 100 : null)\",\n          \"as\": \"pct_200_norm\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.pct_200_norm == null ? ''—'' : (datum.pct_200_norm >= 0 ? ''+'' : '''') + format(datum.pct_200_norm, ''.1f'') + ''%''\",\n          \"as\": \"pct_200_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.sma_50 > 0 ? ((datum.close - datum.sma_50) / datum.sma_50) * 100 : null\",\n          \"as\": \"pct_50_norm\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.pct_50_norm == null ? ''vs. 50D —'' : ''vs. 50D '' + (datum.pct_50_norm >= 0 ? ''+'' : '''') + format(datum.pct_50_norm, ''.1f'') + ''%''\",\n          \"as\": \"pct_50_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.sma_100 > 0 ? ((datum.close - datum.sma_100) / datum.sma_100) * 100 : null\",\n          \"as\": \"pct_100_norm\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.pct_from_sma_200w != null ? (abs(datum.pct_from_sma_200w) > 1 ? datum.pct_from_sma_200w : datum.pct_from_sma_200w * 100) : null\",\n          \"as\": \"pct_200w_norm\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.rsi_14 != null ? format(datum.rsi_14, ''.1f'') : ''—''\",\n          \"as\": \"rsi_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.macd_hist == null ? ''MACD —'' : (datum.macd_hist >= 0 ? ''MACD +'' : ''MACD −'')\",\n          \"as\": \"macd_label\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.target_mean != null && datum.close > 0 ? ((datum.target_mean - datum.close) / datum.close) * 100 : null\",\n          \"as\": \"upside_pct\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"datum.target_mean != null ? ''$'' + format(datum.target_mean, '',.2f'') : ''—''\",\n          \"as\": \"target_text\"\n        },\n        {\n          \"type\": \"formula\",\n          \"expr\": \"(datum.upside_pct != null ? (datum.upside_pct >= 0 ? ''+'' : '''') + format(datum.upside_pct, ''.1f'') + ''% · '' : '''') + (datum.analyst_rating || ''—'') + (datum.analyst_count != null ? '' ('' + datum.analyst_count + '')'' : '''')\",\n          \"as\": \"target_sub_text\"\n        }\n      ]\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colTicker\" },\n          \"y\": { \"signal\": \"headerY\" },\n          \"text\": { \"value\": \"TICKER\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#64748b\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colSector\" },\n          \"y\": { \"signal\": \"headerY\" },\n          \"text\": { \"value\": \"SECTOR\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#64748b\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colMcap\" },\n          \"y\": { \"signal\": \"headerY\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"value\": \"MARKET CAP\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#64748b\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colPrice\" },\n          \"y\": { \"signal\": \"headerY\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"value\": \"PRICE\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#64748b\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colRangeL\" },\n          \"y\": { \"signal\": \"headerY\" },\n          \"text\": { \"value\": \"52W RANGE\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#64748b\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colPe\" },\n          \"y\": { \"signal\": \"headerY\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"value\": \"PE/FORWARD PE\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#64748b\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colSma\" },\n          \"y\": { \"signal\": \"headerY\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"value\": \"VS. SMA 200\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#64748b\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colRsi\" },\n          \"y\": { \"signal\": \"headerY\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"value\": \"RSI (14)\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#64748b\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colTarget\" },\n          \"y\": { \"signal\": \"headerY\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"value\": \"AVERAGE ANALYST TARGET\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#64748b\" }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 0 },\n          \"x2\": { \"signal\": \"tableW\" },\n          \"y\": { \"signal\": \"rowStartY - 1\" },\n          \"stroke\": { \"value\": \"#e2e8f0\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"name\": \"rowBg\",\n      \"type\": \"rect\",\n      \"from\": { \"data\": \"rows\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": -6 },\n          \"x2\": { \"signal\": \"tableW + 6\" },\n          \"y\": { \"field\": \"y0\" },\n          \"height\": { \"signal\": \"rowH\" },\n          \"fill\": {\n            \"signal\": \"hoveredTicker === datum.ticker ? ''#f8fafc'' : ''#ffffff''\"\n          },\n          \"cornerRadius\": { \"value\": 6 },\n          \"cursor\": { \"value\": \"pointer\" },\n          \"tooltip\": {\n            \"signal\": \"{''Security'': datum.ticker + '' — '' + (datum.company_name || '''') + (datum.exchange ? '' ('' + datum.exchange + '')'' : ''''), ''Beta'': datum.beta != null ? format(datum.beta, ''.2f'') : ''—'', ''EPS / Fwd EPS'': (datum.eps != null ? ''$'' + format(datum.eps, ''.2f'') : ''—'') + '' / '' + (datum.forward_eps != null ? ''$'' + format(datum.forward_eps, ''.2f'') : ''—''), ''PEG (multi-yr)'': datum.peg_ratio != null ? format(datum.peg_ratio, ''.2f'') + ''x'' : ''—'', ''P/E Compression'': datum.pe_comp_pct != null ? format(datum.pe_comp_pct, ''.1f'') + ''%'' : ''—'', ''SMA 50D'': datum.sma_50 != null ? ''$'' + format(datum.sma_50, '',.2f'') + (datum.pct_50_norm != null ? '' ('' + (datum.pct_50_norm >= 0 ? ''+'' : '''') + format(datum.pct_50_norm, ''.1f'') + ''%)'' : '''') : ''—'', ''SMA 100D'': datum.sma_100 != null ? ''$'' + format(datum.sma_100, '',.2f'') + (datum.pct_100_norm != null ? '' ('' + (datum.pct_100_norm >= 0 ? ''+'' : '''') + format(datum.pct_100_norm, ''.1f'') + ''%)'' : '''') : ''—'', ''SMA 200D'': datum.sma_200 != null ? ''$'' + format(datum.sma_200, '',.2f'') + (datum.pct_200_norm != null ? '' ('' + (datum.pct_200_norm >= 0 ? ''+'' : '''') + format(datum.pct_200_norm, ''.1f'') + ''%)'' : '''') : ''—'', ''SMA 200W'': datum.sma_200w != null ? ''$'' + format(datum.sma_200w, '',.2f'') + (datum.pct_200w_norm != null ? '' ('' + (datum.pct_200w_norm >= 0 ? ''+'' : '''') + format(datum.pct_200w_norm, ''.1f'') + ''%)'' : '' (—)'') : ''—'', ''MACD Hist'': datum.macd_hist != null ? format(datum.macd_hist, ''+.2f'') : ''—'', ''Avg Vol 50D / Rel'': (datum.avg_vol_50 != null ? format(datum.avg_vol_50 / 1e6, ''.1f'') + ''M'' : ''—'') + '' ('' + (datum.rel_vol != null ? format(datum.rel_vol, ''.2f'') + ''x'' : ''—'') + '')''}\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"rule\",\n      \"from\": { \"data\": \"rows\" },\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"value\": 0 },\n          \"x2\": { \"signal\": \"tableW\" },\n          \"y\": { \"signal\": \"datum.y0 + rowH\" },\n          \"stroke\": { \"value\": \"#f1f5f9\" },\n          \"strokeWidth\": { \"value\": 1 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colTicker\" },\n          \"y\": { \"signal\": \"datum.ym - 10\" },\n          \"text\": { \"field\": \"ticker\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 14 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#0f172a\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colTicker\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"text\": { \"signal\": \"datum.company_name || ''''\" },\n          \"limit\": { \"signal\": \"colSector - colTicker - 12\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12.5 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colSector\" },\n          \"y\": { \"signal\": \"datum.ym - 10\" },\n          \"text\": { \"signal\": \"datum.sector || ''—''\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 14 },\n          \"fill\": { \"value\": \"#0f172a\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colSector\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"text\": { \"signal\": \"datum.industry || ''''\" },\n          \"limit\": { \"signal\": \"colMcap - colSector - 64\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12.5 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colMcap\" },\n          \"y\": { \"signal\": \"datum.ym - 10\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"mcap_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 14 },\n          \"fontWeight\": { \"value\": 500 },\n          \"fill\": { \"value\": \"#0f172a\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colMcap\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"div_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12.5 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colPrice\" },\n          \"y\": { \"signal\": \"datum.ym - 10\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"close_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 14 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#0f172a\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colPrice\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"chg_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12.5 },\n          \"fill\": {\n            \"signal\": \"datum.chg_pct_norm >= 0 ? ''#0d9488'' : ''#c45b5b''\"\n          },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"rect\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colRangeL\" },\n          \"width\": { \"signal\": \"colRangeW\" },\n          \"y\": { \"signal\": \"datum.ym - 10\" },\n          \"height\": { \"value\": 6 },\n          \"cornerRadius\": { \"value\": 3 },\n          \"fill\": { \"value\": \"#e2e8f0\" }\n        }\n      }\n    },\n    {\n      \"type\": \"symbol\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colRangeL + datum.range_pos * colRangeW\" },\n          \"y\": { \"signal\": \"datum.ym - 7\" },\n          \"size\": { \"value\": 100 },\n          \"fill\": { \"value\": \"#2563eb\" },\n          \"stroke\": { \"value\": \"#ffffff\" },\n          \"strokeWidth\": { \"value\": 2 }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colRangeL\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"text\": { \"field\": \"low52_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colRangeL + colRangeW\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"high52_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colPe\" },\n          \"y\": { \"signal\": \"datum.ym - 10\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"pe_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 14 },\n          \"fontWeight\": { \"value\": 500 },\n          \"fill\": { \"value\": \"#0f172a\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colPe\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"peg_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12.5 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colSma\" },\n          \"y\": { \"signal\": \"datum.ym - 10\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"pct_200_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 14 },\n          \"fontWeight\": { \"value\": 500 },\n          \"fill\": {\n            \"signal\": \"datum.pct_200_norm == null ? ''#64748b'' : (datum.pct_200_norm >= 0 ? ''#0d9488'' : ''#c45b5b'')\"\n          },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colSma\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"pct_50_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12.5 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colRsi\" },\n          \"y\": { \"signal\": \"datum.ym - 10\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"rsi_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 14 },\n          \"fontWeight\": { \"value\": 500 },\n          \"fill\": { \"value\": \"#0f172a\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colRsi\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"macd_label\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12.5 },\n          \"fontWeight\": { \"value\": 500 },\n          \"fill\": {\n            \"signal\": \"datum.macd_hist == null ? ''#64748b'' : (datum.macd_hist >= 0 ? ''#0d9488'' : ''#c45b5b'')\"\n          },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colTarget\" },\n          \"y\": { \"signal\": \"datum.ym - 10\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"target_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 14 },\n          \"fontWeight\": { \"value\": 600 },\n          \"fill\": { \"value\": \"#2563eb\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": { \"data\": \"rows\" },\n      \"interactive\": false,\n      \"encode\": {\n        \"update\": {\n          \"x\": { \"signal\": \"colTarget\" },\n          \"y\": { \"signal\": \"datum.ym + 11\" },\n          \"align\": { \"value\": \"right\" },\n          \"text\": { \"field\": \"target_sub_text\" },\n          \"font\": { \"value\": \"Inter, Segoe UI, sans-serif\" },\n          \"fontSize\": { \"value\": 12.5 },\n          \"fill\": { \"value\": \"#64748b\" },\n          \"baseline\": { \"value\": \"middle\" }\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"contains\": \"padding\",\n    \"type\": \"fit\"\n  }\n}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "359D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1777D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

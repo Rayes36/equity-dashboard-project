@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "a5e8b1c2d3f405162740",
-  "displayName": "Security Snapshot",
+  "displayName": "Ticker Tracker",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
@@ -15,6 +15,26 @@
       "source": "a5e80000000000000004",
       "target": "c3b6bdd22e352b6e7dd1",
       "type": "NoFilter"
+    },
+    {
+      "source": "c3b6bdd22e352b6e7dd1",
+      "target": "b12bcc006060b03e6718",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a5e80000000000000004",
+      "target": "922736069d3cbebe9dc9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b12bcc006060b03e6718",
+      "target": "c3b6bdd22e352b6e7dd1",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b12bcc006060b03e6718",
+      "target": "08c2cb3a6ecea710c05c",
+      "type": "DataFilter"
     }
   ]
 }

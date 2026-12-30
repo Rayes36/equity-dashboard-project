@@ -68,7 +68,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Security Snapshot'"
+                  "Value": "'Ticker Tracker'"
                 }
               }
             },

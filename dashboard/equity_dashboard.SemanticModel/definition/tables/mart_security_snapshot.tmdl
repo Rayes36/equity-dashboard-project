@@ -510,6 +510,136 @@ table mart_security_snapshot
 
 		annotation SummarizationSetBy = Automatic
 
+	column high
+		dataType: double
+		lineageTag: 072df886-74dd-4954-a68a-b7ebb28124c9
+		summarizeBy: sum
+		sourceColumn: high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low
+		dataType: double
+		lineageTag: 42a39300-93a7-4184-8040-969a6ec7b790
+		summarizeBy: sum
+		sourceColumn: low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_10
+		dataType: double
+		lineageTag: b58f74e5-df9d-4e39-b4d1-fdaad7927da0
+		summarizeBy: sum
+		sourceColumn: sma_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sma_20
+		dataType: double
+		lineageTag: 40d15761-a3a1-42d8-af01-f4280349851a
+		summarizeBy: sum
+		sourceColumn: sma_20
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_10
+		dataType: double
+		lineageTag: 3ca82169-ee0a-4bd8-9b36-74fbe2ae013c
+		summarizeBy: sum
+		sourceColumn: ema_10
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ema_20
+		dataType: double
+		lineageTag: 97191fac-1735-46d8-baf5-7993740780f9
+		summarizeBy: sum
+		sourceColumn: ema_20
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pivot_point
+		dataType: double
+		lineageTag: 8c69b1e8-bb0f-4cf6-9220-efc4c046f421
+		summarizeBy: sum
+		sourceColumn: pivot_point
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column resistance_1
+		dataType: double
+		lineageTag: 48d02a05-b414-4e9e-a792-bbb6a2664cb3
+		summarizeBy: sum
+		sourceColumn: resistance_1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column resistance_2
+		dataType: double
+		lineageTag: 7915852e-6004-481e-930c-e2095fe17971
+		summarizeBy: sum
+		sourceColumn: resistance_2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column resistance_3
+		dataType: double
+		lineageTag: 665254a5-d9e1-4047-9c59-6b516345171d
+		summarizeBy: sum
+		sourceColumn: resistance_3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column support_1
+		dataType: double
+		lineageTag: cd60fbc2-6081-43bf-a2aa-9046d5ef3afa
+		summarizeBy: sum
+		sourceColumn: support_1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column support_2
+		dataType: double
+		lineageTag: 3365fa35-ed81-4f54-863c-5f623f0261ff
+		summarizeBy: sum
+		sourceColumn: support_2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column support_3
+		dataType: double
+		lineageTag: 3b9565bd-729d-4d8b-b6d1-03468ea1a14c
+		summarizeBy: sum
+		sourceColumn: support_3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition mart_security_snapshot = m
 		mode: import
 		source =

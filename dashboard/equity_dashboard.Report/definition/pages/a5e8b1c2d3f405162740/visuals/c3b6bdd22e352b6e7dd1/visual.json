@@ -6,8 +6,7 @@
     "y": 38.333333333333329,
     "z": 0,
     "height": 80,
-    "width": 207.14285714285717,
-    "tabOrder": 11001
+    "width": 207.14285714285717
   },
   "visual": {
     "visualType": "listSlicer",
@@ -98,7 +97,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'CMCSA'"
+                                "Value": "'AAPL'"
                               }
                             }
                           ]
