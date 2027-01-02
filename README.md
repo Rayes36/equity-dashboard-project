@@ -19,9 +19,9 @@ The notebooks collect raw data and write it to Databricks. dbt then transforms t
 
 | Stage | What happens | Main tools |
 | --- | --- | --- |
-| **Extract** | Collect SEC filing facts and market data for the configured tickers | [`edgartools`](https://edgartools.readthedocs.io/en/latest/), [`yfinance`](https://ranaroussi.github.io/yfinance/#), pandas |
+| **Extract** | Collect SEC filing facts and market data for the configured tickers | Python, [`edgartools`](https://edgartools.readthedocs.io/en/latest/), [`yfinance`](https://ranaroussi.github.io/yfinance/#), pandas |
 | **Load** | Write Parquet files and create raw tables in Databricks Unity Catalog | Databricks Volumes, Spark |
-| **Transform** | Clean and organize source data through staging and intermediate models | dbt |
+| **Transform** | Clean and organize source data through staging and intermediate models | DBT |
 | **Visualized** | Build dashboard for financial and price analysis | PowerBI |
 
 The extraction notebooks write to the `raw` catalog:
@@ -35,7 +35,7 @@ The dbt project separates models into `staging`, `intermediate`, and `marts` sch
 
 | Folder / file | What it is |
 | --- | --- |
-| [`scripts/`](scripts/) | Databricks notebooks for extracting SEC EDGAR and Yahoo Finance data |
+| [`scripts/`](scripts/) | Python notebooks for extracting SEC EDGAR and Yahoo Finance data |
 | [`analytics/`](analytics/) | dbt project for transforming the raw source tables |
 | [`dashboard/`](dashboard/) | Power BI dashboard files (`PBIP` for dev, `PBIX` for interactive viewing, `PDF` preview) |
 | [`analytics/models/staging/`](analytics/models/staging/) | Initial cleaning and standardization of financial and price data |
