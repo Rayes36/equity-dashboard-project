@@ -37,6 +37,7 @@ The dbt project separates models into `staging`, `intermediate`, and `marts` sch
 | --- | --- |
 | [`scripts/`](scripts/) | Databricks notebooks for extracting SEC EDGAR and Yahoo Finance data |
 | [`analytics/`](analytics/) | dbt project for transforming the raw source tables |
+| [`dashboard/`](dashboard/) | Power BI dashboard files (`PBIP` for dev, `PBIX` for interactive viewing, `PDF` preview) |
 | [`analytics/models/staging/`](analytics/models/staging/) | Initial cleaning and standardization of financial and price data |
 | [`analytics/models/intermediate/`](analytics/models/intermediate/) | Intermediate models that prepare data for analysis |
 | [`analytics/models/marts/`](analytics/models/marts/) | Analysis-focused models, organized by topic |
@@ -108,6 +109,22 @@ The marts are grouped by analysis topic:
 | `price` | Security and price analysis |
 
 Financial statement labels can vary across companies and filings. The project centralizes label mappings in [`analytics/vars.yml`](analytics/vars.yml) so the dbt models can map XBRL labels into consistent analytical fields.
+
+## 🖥️ Dashboard
+
+The finished Power BI dashboard brings together fundamentals, cash flow, valuation, and technical indicators in one interactive report:
+
+![Power BI Equity Dashboard](img/pbi_dashboard.png)
+
+> **Explore the dashboard:** Download [`equity_dashboard.pbix`](dashboard/equity_dashboard.pbix) for full interactive filtering in **Power BI Desktop**, or preview [`equity_dashboard_example.pdf`](dashboard/equity_dashboard_example.pdf) without installing Power BI.
+
+| Format | Best for | Details |
+| --- | --- | --- |
+| [`dashboard/equity_dashboard.pbix`](dashboard/equity_dashboard.pbix) | **Full viewing** | Interactive slicers, filters, and cross-filtering (requires Power BI Desktop) |
+| [`dashboard/equity_dashboard_example.pdf`](dashboard/equity_dashboard_example.pdf) | **Limited viewing** | Static PDF preview for quick reference without Power BI |
+| [`dashboard/dev/equity_dashboard.pbip`](dashboard/dev/equity_dashboard.pbip) | **Development** | Source-controlled Power BI Project (report + semantic model) |
+
+See [`dashboard/`](dashboard/) for the full list of report pages and folder layout.
 
 ## 🔗 Data lineage
 
