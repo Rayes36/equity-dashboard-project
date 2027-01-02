@@ -12,5 +12,6 @@
   "visualGroup": {
     "displayName": "liabilities donut",
     "groupMode": "ScaleMode"
-  }
+  },
+  "isHidden": true
 }

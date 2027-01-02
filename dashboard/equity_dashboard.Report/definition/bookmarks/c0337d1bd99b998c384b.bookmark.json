@@ -1,0 +1,783 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "SMA MA",
+  "name": "c0337d1bd99b998c384b",
+  "options": {
+    "targetVisualNames": [
+      "d6140000000000000008"
+    ],
+    "preserveNewVisualVisibility": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "d614657e6380271a0cb4",
+    "sections": {
+      "d614657e6380271a0cb4": {
+        "visualContainers": {
+          "2c2c7e61e730150b9236": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "5e3fec25a593ed6203e9": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "5f16b7c3a6b4d28debd1": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6ff2987013ceec03e80e": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "8e68cdb667e567280733": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "908544f8a9902bd79a69": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "d6140000000000000001": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "d6140000000000000003": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "d6140000000000000004": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "5f02f626ee0c107c3151",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "ticker"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "listSlicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "m",
+                                "Entity": "mart_security_snapshot",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "m"
+                                            }
+                                          },
+                                          "Property": "ticker"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'AAPL'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "ticker"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Values"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "mart_security_snapshot.ticker"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "mart_security_snapshot"
+                              }
+                            },
+                            "Property": "ticker"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": []
+                  }
+                }
+              ]
+            }
+          },
+          "d6140000000000000005": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "932807b8b6b0357533b8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ti_sr_levels"
+                        }
+                      },
+                      "Property": "level"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bf18717a32d0a620bb01",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "TI SR Price"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "274d79d55a7cb9470405",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "TI SR Vs Close"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ti_sr_levels"
+                        }
+                      },
+                      "Property": "order"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "d6140000000000000006": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9629d377d78cac55b065",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ti_ma_periods"
+                        }
+                      },
+                      "Property": "period"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2807a8c0b3bb71b42b62",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "TI SMA Value"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "03ca54a003306c082994",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "TI SMA Vs Close"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cdd9fcfc40b50017027c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "TI SMA Signal"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ti_ma_periods"
+                        }
+                      },
+                      "Property": "order"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "d6140000000000000007": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3d8bc5968db0978cca8e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ti_ma_periods"
+                        }
+                      },
+                      "Property": "period"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "de027b495eec30c5ec77",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "TI EMA Value"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "26972301e22d4753b0aa",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "TI EMA Vs Close"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ab7d25c07c2a195c8226",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart_security_snapshot"
+                        }
+                      },
+                      "Property": "TI EMA Signal"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ti_ma_periods"
+                        }
+                      },
+                      "Property": "order"
+                    }
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d6140000000000000008": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1b381eee076861dee90b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "060a5cb930a5ca2ea70c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "close"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2bfa3d681b0ce51de4d2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "sma_10"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3cf034f6db84eadb4906",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "sma_20"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2d24f19836693e985053",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "sma_50"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4ff73376ac675a8ae465",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "sma_100"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c1df14096b98d05b5ddb",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "sma_200"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+              "objects": {}
+            }
+          },
+          "d6140000000000000009": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "231034d91c0c4b109d70",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fd2b84215c8cb42b650a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "close"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "68669766ae3c97c8369b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "ema_10"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "da5716fc3b8edaabecc1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "ema_20"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a65ff5152a47004be9de",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "ema_50"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "885bdd1446e03980c4ec",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "ema_100"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f3050149b0294cb0474c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "ema_200"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d614000000000000000a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c0e30cd4a50accb60669",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "713e1a520ecb6cc440d0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "macd"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c4943088e0c2d6c88059",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "macd_signal"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b848b470969128c34388",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_price_daily"
+                        }
+                      },
+                      "Property": "macd_hist"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+              "objects": {}
+            }
+          },
+          "ee55e12a67789939b4dd": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "f2e989a80b2a03db721e": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

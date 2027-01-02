@@ -1,0 +1,41 @@
+table ti_ma_periods
+	lineageTag: f1b2c3d4-f5a6-4789-9bcd-000000000001
+
+	column period
+		dataType: string
+		lineageTag: f1b2c3d4-f5a6-4789-9bcd-000000000002
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		dataType: int64
+		formatString: 0
+		lineageTag: f1b2c3d4-f5a6-4789-9bcd-000000000003
+		summarizeBy: none
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ti_ma_periods = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows({
+				        {"10-Day",   1},
+				        {"20-Day",   2},
+				        {"50-Day",   3},
+				        {"100-Day",  4},
+				        {"200-Day",  5},
+				        {"200-Week", 6}
+				    }, {"period", "order"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"period", type text}, {"order", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

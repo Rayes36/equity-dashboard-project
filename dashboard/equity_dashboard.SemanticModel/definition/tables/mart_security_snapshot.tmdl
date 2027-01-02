@@ -51,6 +51,119 @@ table mart_security_snapshot
 	measure 'SS Footer Right' = "as_of_date: " & FORMAT ( MAX ( mart_security_snapshot[as_of_date] ), "yyyy-MM-dd" ) & " · data_updated_at: " & FORMAT ( MAX ( mart_security_snapshot[data_updated_at] ), "yyyy-MM-dd HH:mm:ss" )
 		lineageTag: d2a2b3c4-e5f6-4789-abcd-00000000000c
 
+	measure 'TI Close' = AVERAGE ( mart_security_snapshot[close] )
+		formatString: $#,0.00
+		lineageTag: e2b2c3d4-f5a6-4789-9bcd-000000000001
+
+	measure 'TI SR Price' =
+			SWITCH (
+			    SELECTEDVALUE ( ti_sr_levels[level] ),
+			    "R3", AVERAGE ( mart_security_snapshot[resistance_3] ),
+			    "R2", AVERAGE ( mart_security_snapshot[resistance_2] ),
+			    "R1", AVERAGE ( mart_security_snapshot[resistance_1] ),
+			    "P",  AVERAGE ( mart_security_snapshot[pivot_point] ),
+			    "S1", AVERAGE ( mart_security_snapshot[support_1] ),
+			    "S2", AVERAGE ( mart_security_snapshot[support_2] ),
+			    "S3", AVERAGE ( mart_security_snapshot[support_3] )
+			)
+		formatString: $#,0.00
+		lineageTag: e2b2c3d4-f5a6-4789-9bcd-000000000002
+
+	measure 'TI SR Vs Close' =
+			VAR c = [TI Close]
+			VAR p = [TI SR Price]
+			RETURN
+			    IF ( NOT ISBLANK ( c ) && c <> 0 && NOT ISBLANK ( p ), DIVIDE ( p - c, c ), BLANK () )
+		formatString: +0.0%;-0.0%;+0.0%
+		lineageTag: e2b2c3d4-f5a6-4789-9bcd-000000000003
+
+	measure 'TI SR Font Color' = SELECTEDVALUE ( ti_sr_levels[color], "#202937" )
+		lineageTag: e2b2c3d4-f5a6-4789-9bcd-000000000004
+
+	measure 'TI SMA Value' =
+			SWITCH (
+			    SELECTEDVALUE ( ti_ma_periods[period] ),
+			    "10-Day",   AVERAGE ( mart_security_snapshot[sma_10] ),
+			    "20-Day",   AVERAGE ( mart_security_snapshot[sma_20] ),
+			    "50-Day",   AVERAGE ( mart_security_snapshot[sma_50] ),
+			    "100-Day",  AVERAGE ( mart_security_snapshot[sma_100] ),
+			    "200-Day",  AVERAGE ( mart_security_snapshot[sma_200] ),
+			    "200-Week", AVERAGE ( mart_security_snapshot[sma_200w] )
+			)
+		formatString: $#,0.00
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-000000000001
+
+	measure 'TI SMA Vs Close' =
+			VAR c = [TI Close]
+			VAR v = [TI SMA Value]
+			RETURN
+			    IF ( NOT ISBLANK ( c ) && NOT ISBLANK ( v ) && v <> 0, DIVIDE ( c - v, v ), BLANK () )
+		formatString: +0.0%;-0.0%;+0.0%
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-000000000002
+
+	measure 'TI SMA Signal' =
+			VAR c = [TI Close]
+			VAR v = [TI SMA Value]
+			RETURN
+			    IF ( NOT ISBLANK ( c ) && NOT ISBLANK ( v ), IF ( c >= v, "Buy", "Sell" ), BLANK () )
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-000000000003
+
+	measure 'TI SMA Color' =
+			VAR c = [TI Close]
+			VAR v = [TI SMA Value]
+			RETURN
+			    IF ( NOT ISBLANK ( c ) && NOT ISBLANK ( v ), IF ( c >= v, "#1E7B4B", "#C0394D" ), "#202937" )
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-000000000004
+
+	measure 'TI SMA Signal Bg' =
+			VAR c = [TI Close]
+			VAR v = [TI SMA Value]
+			RETURN
+			    IF ( NOT ISBLANK ( c ) && NOT ISBLANK ( v ), IF ( c >= v, "#E3F4EA", "#FBE4E7" ), BLANK () )
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-000000000005
+
+	measure 'TI EMA Value' =
+			SWITCH (
+			    SELECTEDVALUE ( ti_ma_periods[period] ),
+			    "10-Day",   AVERAGE ( mart_security_snapshot[ema_10] ),
+			    "20-Day",   AVERAGE ( mart_security_snapshot[ema_20] ),
+			    "50-Day",   AVERAGE ( mart_security_snapshot[ema_50] ),
+			    "100-Day",  AVERAGE ( mart_security_snapshot[ema_100] ),
+			    "200-Day",  AVERAGE ( mart_security_snapshot[ema_200] ),
+			    "200-Week", AVERAGE ( mart_security_snapshot[ema_200w] )
+			)
+		formatString: $#,0.00
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-000000000006
+
+	measure 'TI EMA Vs Close' =
+			VAR c = [TI Close]
+			VAR v = [TI EMA Value]
+			RETURN
+			    IF ( NOT ISBLANK ( c ) && NOT ISBLANK ( v ) && v <> 0, DIVIDE ( c - v, v ), BLANK () )
+		formatString: +0.0%;-0.0%;+0.0%
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-000000000007
+
+	measure 'TI EMA Signal' =
+			VAR c = [TI Close]
+			VAR v = [TI EMA Value]
+			RETURN
+			    IF ( NOT ISBLANK ( c ) && NOT ISBLANK ( v ), IF ( c >= v, "Buy", "Sell" ), BLANK () )
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-000000000008
+
+	measure 'TI EMA Color' =
+			VAR c = [TI Close]
+			VAR v = [TI EMA Value]
+			RETURN
+			    IF ( NOT ISBLANK ( c ) && NOT ISBLANK ( v ), IF ( c >= v, "#1E7B4B", "#C0394D" ), "#202937" )
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-000000000009
+
+	measure 'TI EMA Signal Bg' =
+			VAR c = [TI Close]
+			VAR v = [TI EMA Value]
+			RETURN
+			    IF ( NOT ISBLANK ( c ) && NOT ISBLANK ( v ), IF ( c >= v, "#E3F4EA", "#FBE4E7" ), BLANK () )
+		lineageTag: f2b2c3d4-f5a6-4789-9bcd-00000000000a
+
 	column ticker
 		dataType: string
 		lineageTag: 7610136d-3c7e-4ff1-a9d9-3cd75882429f

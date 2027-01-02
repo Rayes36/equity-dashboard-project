@@ -1,0 +1,58 @@
+table ti_sr_levels
+	lineageTag: e1b2c3d4-f5a6-4789-9bcd-000000000001
+
+	column level
+		dataType: string
+		lineageTag: e1b2c3d4-f5a6-4789-9bcd-000000000002
+		summarizeBy: none
+		sourceColumn: level
+		sortByColumn: order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		dataType: int64
+		formatString: 0
+		lineageTag: e1b2c3d4-f5a6-4789-9bcd-000000000003
+		summarizeBy: none
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_type
+		dataType: string
+		lineageTag: e1b2c3d4-f5a6-4789-9bcd-000000000004
+		summarizeBy: none
+		sourceColumn: level_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: e1b2c3d4-f5a6-4789-9bcd-000000000005
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ti_sr_levels = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows({
+				        {"R3", 1, "resistance", "#1E7B4B"},
+				        {"R2", 2, "resistance", "#1E7B4B"},
+				        {"R1", 3, "resistance", "#1E7B4B"},
+				        {"P",  4, "pivot",      "#202937"},
+				        {"S1", 5, "support",    "#C0394D"},
+				        {"S2", 6, "support",    "#C0394D"},
+				        {"S3", 7, "support",    "#C0394D"}
+				    }, {"level", "order", "level_type", "color"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"level", type text}, {"order", Int64.Type}, {"level_type", type text}, {"color", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

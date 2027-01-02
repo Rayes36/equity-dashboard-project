@@ -4,7 +4,7 @@
   "position": {
     "x": 439.41176470588238,
     "y": 274.70588235294116,
-    "z": 7000,
+    "z": 12500,
     "height": 86.25,
     "width": 346.875,
     "tabOrder": 1000
@@ -45,7 +45,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -337,6 +337,5 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "isHidden": true,
   "howCreated": "InsertVisualButton"
 }
