@@ -2,6 +2,8 @@
 
 This folder contains the Power BI dashboard files built on top of the dbt marts in [`analytics/`](../analytics/). It provides three formats depending on whether you are developing the report, exploring it interactively, or viewing it without Power BI.
 
+![Power BI Equity Dashboard](img/pbi_dashboard.png)
+
 ---
 
 ## 📦 Files Overview
